@@ -65,6 +65,7 @@ export interface Transaction {
   paymentMethod: string;
   date: string;
   competenceDate?: string | null;
+  receivableDate?: string | null;
   account?: Pick<Account, "id" | "name" | "color" | "accountType"> | null;
   creditCard?: Pick<CreditCard, "id" | "name" | "brand"> | null;
   invoice?: Pick<Invoice, "id" | "referenceMonth" | "dueDate" | "status"> | null;

@@ -74,6 +74,7 @@ class TransactionType:
     notes: Optional[str]
     created_at: datetime
     is_projected: bool = False
+    receivable_date: Optional[date] = None
 
 
 def map_transaction(t: Transaction) -> TransactionType:
@@ -135,6 +136,7 @@ def map_transaction(t: Transaction) -> TransactionType:
         remaining_amount=round(float(t.remaining_amount), 2),
         is_partial_remainder=t.is_partial_remainder,
         is_pending_recurrence=t.is_pending_recurrence,
+        receivable_date=t.receivable_date,
         recurrence=recurrence_ref,
         notes=t.notes,
         created_at=t.created_at,
@@ -173,9 +175,11 @@ def _month_cash_flows(user, receivable_qs, year: int, month: int, today: date) -
     só para o mês pedido na tela.
     """
     # ── A receber com previsão para este mês ─────────────────────────────
-    month_recv_agg = receivable_qs.filter(
-        competence_date__year=year,
-        competence_date__month=month,
+    month_recv_agg = receivable_qs.annotate(
+        receivable_ref=Coalesce("receivable_date", "competence_date"),
+    ).filter(
+        receivable_ref__year=year,
+        receivable_ref__month=month,
     ).aggregate(
         total_amount=Coalesce(Sum("amount"), Value(0), output_field=DecimalField()),
         total_received=Coalesce(Sum("received_amount"), Value(0), output_field=DecimalField()),

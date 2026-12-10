@@ -70,6 +70,9 @@ function buildMonthTabs(count: number): { value: string; label: string }[] {
 
 const NO_DEBTOR_KEY = "__sem_devedor__";
 
+// Saldo adiado de recebimento parcial vale pela nova previsão.
+const dueDate = (tx: Transaction) => tx.receivableDate ?? tx.competenceDate ?? null;
+
 type ReceiptModalFormProps = {
   form: UseFormReturn<ReceiptFormData>;
   onSubmit: (data: ReceiptFormData) => void;
@@ -335,8 +338,8 @@ export function ReceivablesPage() {
   }
 
   function isOverdue(tx: Transaction) {
-    if (!tx.competenceDate) return false;
-    return tx.competenceDate < todayISO();
+    const due = dueDate(tx);
+    return !!due && due < todayISO();
   }
 
   const totalPending = allTxs.reduce((s, t) => s + t.remainingAmount, 0);
@@ -562,7 +565,8 @@ export function ReceivablesPage() {
 
   function renderTxRow(tx: Transaction) {
     const isSelected = selected.has(tx.id);
-    const isOverdueItem = tx.competenceDate && tx.competenceDate < todayISO();
+    const due = dueDate(tx);
+    const isOverdueItem = isOverdue(tx);
     const isPartial = tx.receivedAmount > 0;
     const isRemainder = !!tx.isPartialRemainder;
     const isProjected = !!tx.isProjected;
@@ -624,14 +628,14 @@ export function ReceivablesPage() {
               <span className="text-xs text-gray-500">{formatDate(tx.date)}</span>
               <span className="text-gray-700">·</span>
               <span className="text-xs text-gray-500">{PAYMENT_METHOD_LABELS[tx.paymentMethod]}</span>
-              {tx.competenceDate && (
+              {due && (
                 <>
                   <span className="text-gray-700">·</span>
                   <span className={cn(
                     "text-xs font-medium",
                     isOverdueItem ? "text-red-400" : "text-sky-400"
                   )}>
-                    {isOverdueItem ? "⚠ Venceu " : "Prev. "}{formatDate(tx.competenceDate)}
+                    {isOverdueItem ? "⚠ Venceu " : "Prev. "}{formatDate(due)}
                   </span>
                 </>
               )}
@@ -1120,10 +1124,10 @@ export function ReceivablesPage() {
                     <p className="font-medium text-amber-400">{receivingTx.debtorName}</p>
                   </div>
                 )}
-                {receivingTx.competenceDate && (
+                {dueDate(receivingTx) && (
                   <div>
                     <p className="text-gray-500">Previsão</p>
-                    <p className="font-medium text-sky-400">{formatDate(receivingTx.competenceDate)}</p>
+                    <p className="font-medium text-sky-400">{formatDate(dueDate(receivingTx)!)}</p>
                   </div>
                 )}
                 <div>

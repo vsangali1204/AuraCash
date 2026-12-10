@@ -98,6 +98,9 @@ class Transaction(models.Model):
         default=False,
         help_text="Criado automaticamente como saldo de um recebimento parcial",
     )
+    # Previsão do saldo adiado num recebimento parcial. Fica separada de
+    # competence_date para não mover a despesa original de mês nos relatórios.
+    receivable_date = models.DateField(null=True, blank=True)
 
     # ── Recurrence ────────────────────────────────────────────────────────────
     recurrence = models.ForeignKey(

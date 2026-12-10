@@ -22,6 +22,7 @@ export const RECEIVABLE_TRANSACTIONS_QUERY = gql`
       paymentMethod
       date
       competenceDate
+      receivableDate
       receiptStatus
       receivedAmount
       remainingAmount

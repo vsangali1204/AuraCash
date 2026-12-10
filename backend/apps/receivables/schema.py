@@ -4,6 +4,7 @@ from typing import Optional
 
 import strawberry
 from django.db.models import Sum
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from shared.auth import require_auth
@@ -217,7 +218,10 @@ class ReceivableQuery:
             receipt_status__in=["pending", "partial"],
         ).exclude(parent_transaction__isnull=True, total_installments__gt=1).select_related(
             "account", "credit_card", "invoice", "category", "recurrence"
-        ).order_by("competence_date", "date")
+        ).annotate(
+            # saldo adiado de recebimento parcial vale pela nova previsão
+            receivable_ref=Coalesce("receivable_date", "competence_date"),
+        ).order_by("receivable_ref", "date")
 
         if debtor_name:
             qs = qs.filter(debtor_name=debtor_name)
@@ -230,7 +234,7 @@ class ReceivableQuery:
         projected_month: Optional[tuple[int, int]] = None
 
         if period == "overdue":
-            qs = qs.filter(competence_date__lt=today)
+            qs = qs.filter(receivable_ref__lt=today)
         elif period and period != "all":
             if period == "this_month":
                 year, month = today.year, today.month
@@ -241,7 +245,7 @@ class ReceivableQuery:
                     year, month = (int(p) for p in period.split("-"))
                 except ValueError:
                     year, month = today.year, today.month
-            qs = qs.filter(competence_date__year=year, competence_date__month=month)
+            qs = qs.filter(receivable_ref__year=year, receivable_ref__month=month)
             if (year, month) >= (today.year, today.month):
                 projected_month = (year, month)
 
@@ -252,7 +256,7 @@ class ReceivableQuery:
             for proj in _projected_receivables(user, year, month):
                 results.append(proj)
 
-        results.sort(key=lambda t: (t.competence_date or t.date, t.date))
+        results.sort(key=lambda t: (t.receivable_date or t.competence_date or t.date, t.date))
         return results
 
     @strawberry.field
@@ -317,30 +321,15 @@ class ReceivableMutation:
         leftover = remaining - amount  # positivo = ainda falta; negativo = pagamento a mais
 
         if leftover > Decimal("0"):
-            # Pagamento parcial: quita o original e cria novo recebível
-            # Usa a data informada pelo usuário ou fallback de 30 dias
-            defer_date = input.defer_remaining_to_date or (input.receipt_date + timedelta(days=30))
-            TransactionModel.objects.create(
-                user=user,
-                description=tx.description,
-                amount=leftover,
-                transaction_type=tx.transaction_type,
-                payment_method=tx.payment_method,
-                date=defer_date,
-                competence_date=defer_date,
-                account=tx.account,
-                category=tx.category,
-                is_receivable=True,
-                debtor_name=tx.debtor_name,
-                receipt_status="pending",
-                received_amount=Decimal("0"),
-                is_partial_remainder=True,
-                notes=tx.notes,
-            )
-
-        # Sempre quita o lançamento original (seja pagamento parcial ou integral)
-        tx.received_amount = tx.amount
-        tx.receipt_status = "received"
+            # Pagamento parcial: o saldo fica no próprio lançamento, com nova
+            # previsão (informada ou +30 dias). Não cria outro lançamento: ele
+            # seria uma despesa a mais e duplicaria o gasto nos relatórios.
+            tx.received_amount += amount
+            tx.receipt_status = "partial"
+            tx.receivable_date = input.defer_remaining_to_date or (input.receipt_date + timedelta(days=30))
+        else:
+            tx.received_amount = tx.amount
+            tx.receipt_status = "received"
         tx.save()
         return map_receipt(receipt)
 
@@ -451,8 +440,8 @@ class ReceivableMutation:
 
     @strawberry.mutation
     def migrate_partial_receivables(self, info: strawberry.types.Info) -> int:
-        """Corrige todos os recebíveis com status 'partial': quita o original e cria novo
-        recebível com o saldo restante para daqui a 30 dias (a partir de hoje)."""
+        """Adia para daqui a 30 dias (a partir de hoje) a previsão do saldo de todos os
+        recebíveis com status 'partial'; os que já não têm saldo são fechados."""
         from django.utils import timezone
 
         user = require_auth(info)
@@ -467,35 +456,12 @@ class ReceivableMutation:
 
         count = 0
         for tx in partials:
-            leftover = tx.amount - tx.received_amount
-            if leftover <= Decimal("0"):
+            if tx.amount - tx.received_amount <= Decimal("0"):
                 # Não tem mais saldo — apenas fecha
                 tx.received_amount = tx.amount
                 tx.receipt_status = "received"
-                tx.save()
-                count += 1
-                continue
-
-            TransactionModel.objects.create(
-                user=user,
-                description=tx.description,
-                amount=leftover,
-                transaction_type=tx.transaction_type,
-                payment_method=tx.payment_method,
-                date=defer_date,
-                competence_date=defer_date,
-                account=tx.account,
-                category=tx.category,
-                is_receivable=True,
-                debtor_name=tx.debtor_name,
-                receipt_status="pending",
-                received_amount=Decimal("0"),
-                is_partial_remainder=True,
-                notes=tx.notes,
-            )
-
-            tx.received_amount = tx.amount
-            tx.receipt_status = "received"
+            else:
+                tx.receivable_date = defer_date
             tx.save()
             count += 1
 
@@ -513,6 +479,7 @@ class ReceivableMutation:
         if tx.received_amount <= 0:
             tx.received_amount = Decimal("0")
             tx.receipt_status = "pending"
+            tx.receivable_date = None  # sem recebimento, volta para a previsão original
         else:
             tx.receipt_status = "partial"
         tx.save()
