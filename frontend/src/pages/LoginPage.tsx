@@ -58,7 +58,7 @@ export function LoginPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-xl shadow-sky-950/50">
             <img src="/logo.png" alt="" className="h-7 w-7 object-contain" />
           </div>
-          <h1 className="text-2xl font-bold text-white">AuraCash</h1>
+          <h1 className="text-2xl font-bold text-white">Cash</h1>
           <p className="mt-1 text-sm text-gray-400">Clareza para decidir melhor sobre seu dinheiro</p>
         </div>
 

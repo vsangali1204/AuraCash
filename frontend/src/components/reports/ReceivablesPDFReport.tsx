@@ -206,13 +206,13 @@ function ReportDoc({ debtors, categoryTotals, generatedAt, totalGrand, periodLab
   const maxCat = Math.max(...categoryTotals.map((c) => c.amount), 1);
 
   return (
-    <Document title="Relatório de Recebíveis" author="AuraCash">
+    <Document title="Relatório de Recebíveis" author="Cash">
       <Page size="A4" style={s.page}>
 
         {/* ── Header ── */}
         <View style={s.header}>
           <View>
-            <Text style={s.appName}>AuraCash</Text>
+            <Text style={s.appName}>Cash</Text>
             <Text style={s.reportSub}>Relatório de Valores a Receber — {periodLabel}</Text>
           </View>
           <View style={s.hRight}>
@@ -354,7 +354,7 @@ function ReportDoc({ debtors, categoryTotals, generatedAt, totalGrand, periodLab
 
         {/* ── Footer (fixed on every page) ── */}
         <View style={s.footer} fixed>
-          <Text style={s.footerText}>AuraCash — Relatório de Recebíveis</Text>
+          <Text style={s.footerText}>Cash — Relatório de Recebíveis</Text>
           <Text
             style={s.footerText}
             render={({ pageNumber, totalPages }) =>

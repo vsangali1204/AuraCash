@@ -59,7 +59,7 @@ export function ResetPasswordPage() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600">
             <span className="text-xl font-bold text-white">A</span>
           </div>
-          <h1 className="text-2xl font-bold text-white">AuraCash</h1>
+          <h1 className="text-2xl font-bold text-white">Cash</h1>
           <p className="mt-1 text-sm text-gray-500">Controle financeiro pessoal</p>
         </div>
 

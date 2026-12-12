@@ -1,4 +1,4 @@
-# AuraCash 💰
+# Cash 💰
 
 Plataforma web de gestão financeira pessoal. Centralize contas bancárias, lançamentos, cartões de crédito e recorrências em um único lugar.
 

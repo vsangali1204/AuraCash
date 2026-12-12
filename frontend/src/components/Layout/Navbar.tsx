@@ -36,7 +36,7 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
   const menuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
-  const pageTitle = pageTitles[location.pathname] ?? "AuraCash";
+  const pageTitle = pageTitles[location.pathname] ?? "Cash";
   const initials = getInitials(user?.name);
   const firstName = user?.name?.split(" ")[0] ?? "";
 

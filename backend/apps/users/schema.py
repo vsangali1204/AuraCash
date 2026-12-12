@@ -124,7 +124,7 @@ class UserMutation:
         reset_link = f"{settings.FRONTEND_URL}/reset-password?uid={uid}&token={token}"
 
         send_mail(
-            subject="Redefinição de senha — AuraCash",
+            subject="Redefinição de senha — Cash",
             message=(
                 f"Olá, {user.name}!\n\n"
                 f"Clique no link abaixo para redefinir sua senha (válido por 1 hora):\n\n"

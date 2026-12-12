@@ -81,11 +81,11 @@ function SidebarContent({
         )}
       >
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 shadow-lg shadow-sky-900/30">
-          <img src="/logo.png" alt="AuraCash" className="h-5 w-5 object-contain" />
+          <img src="/logo.png" alt="Cash" className="h-5 w-5 object-contain" />
         </div>
         {!collapsed && (
           <span className="text-[15px] font-semibold tracking-tight text-white">
-            AuraCash
+            Cash
           </span>
         )}
       </div>

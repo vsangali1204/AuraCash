@@ -1,5 +1,5 @@
 """
-Seed inicial do AuraCash.
+Seed inicial do Cash.
 Cria: usuário demo, contas, categorias, cartão de crédito,
 recorrências, lançamentos dos últimos 3 meses e valores a receber.
 """
