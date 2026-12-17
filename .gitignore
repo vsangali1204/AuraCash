@@ -16,7 +16,8 @@ ENV/
 *.pyo
 .docx
 
-.claude
+# Claude Code: agentes e settings do projeto são versionados; preferências locais não
+.claude/settings.local.json
 # Django
 *.log
 local_settings.py
@@ -53,3 +54,17 @@ Thumbs.db
 backend/.env
 
 .vercel
+
+# Testes
+backend/*.db
+.pytest_cache/
+.ruff_cache/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# Artefatos do tsc -b
+*.tsbuildinfo
+
+# Cópias de trabalho temporárias dos agentes
+.claude/worktrees/

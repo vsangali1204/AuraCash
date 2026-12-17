@@ -1,0 +1,46 @@
+# Staging LOCAL para testes de carga e E2E contra um backend "de verdade"
+# (Postgres + gunicorn, DEBUG=False). Não é produção e não usa dados reais.
+#   npm run staging:up   →  http://localhost:8100   (STAGING_URL=http://localhost:8100)
+#   npm run staging:down
+name: cash-staging
+
+services:
+  db-staging:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cash_staging
+      POSTGRES_USER: cash
+      POSTGRES_PASSWORD: cash-staging-local
+    volumes:
+      - pgdata-staging:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cash -d cash_staging"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend-staging:
+    build:
+      context: ./backend
+    depends_on:
+      db-staging:
+        condition: service_healthy
+    environment:
+      DEBUG: "False"
+      SECRET_KEY: staging-local-apenas-para-testes-0123456789abcdef0123456789
+      ALLOWED_HOSTS: localhost,127.0.0.1,backend-staging
+      DATABASE_URL: postgresql://cash:cash-staging-local@db-staging:5432/cash_staging
+      FRONTEND_URL: http://localhost:5173
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60"
+    ports:
+      - "8100:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health/')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata-staging:

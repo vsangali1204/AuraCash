@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests", "apps"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [".venv", "venv", "migrations", "staticfiles"]
+
+[tool.ruff.lint]
+# Conjunto conservador: erros reais (sintaxe, nomes indefinidos, comparações inválidas).
+# Amplie aos poucos (ex.: "F401", "B") via issue "proposta".
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.ruff.lint.per-file-ignores]
+# anotação em string "User" resolvida em runtime
+"shared/auth.py" = ["F821"]
