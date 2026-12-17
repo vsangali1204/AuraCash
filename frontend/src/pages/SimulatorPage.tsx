@@ -81,7 +81,7 @@ function MonthProjection({ date, impact, summary, openingBalance, loading, error
 }
 
 function ProjectionRow({ color, label, value, positive = false, highlight = false }: { color: string; label: string; value: number; positive?: boolean; highlight?: boolean }) {
-  return <div className={cn("flex items-center justify-between gap-3", highlight && "rounded-lg bg-brand-muted px-2 py-1")}><span className="flex items-center gap-2 text-xs text-fg-muted"><span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", color)} />{label}</span><span className={cn("whitespace-nowrap text-sm font-medium", positive ? "text-positive" : "text-negative")}>{positive ? "+ " : "− "}{formatCurrency(value)}</span></div>;
+  return <div className={cn("flex items-center justify-between gap-3", highlight && "rounded-lg bg-brand-muted px-2 py-1")}><span className="flex items-center gap-2 text-xs text-fg-secondary"><span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", color)} />{label}</span><span className={cn("whitespace-nowrap text-sm font-medium", positive ? "text-positive" : "text-negative")}>{positive ? "+ " : "− "}{formatCurrency(value)}</span></div>;
 }
 
 function ProjectionTimeline({ items }: { items: Array<{ key: string; date: string; impact: number }> }) {
@@ -265,7 +265,7 @@ function IncomeSimulator() {
           <Input
             label="Valor total (R$)"
             type="number"
-            step="0.01" inputMode="decimal"
+            step="0.01"
             error={errors.totalAmount?.message}
             {...register("totalAmount")}
           />
@@ -452,7 +452,7 @@ function CardSimulator() {
           <Input
             label="Valor da compra (R$)"
             type="number"
-            step="0.01" inputMode="decimal"
+            step="0.01"
             error={errors.totalAmount?.message}
             {...register("totalAmount")}
           />

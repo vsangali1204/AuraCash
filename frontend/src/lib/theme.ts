@@ -30,6 +30,7 @@ export type ColorToken =
   | "chart-5"
   | "chart-6";
 
+const avisados = new Set<string>();
 const channelCache = new Map<string, [number, number, number] | null>();
 
 function channels(token: ColorToken): [number, number, number] | null {
@@ -43,7 +44,8 @@ function channels(token: ColorToken): [number, number, number] | null {
       parsed = [parts[0], parts[1], parts[2]];
     }
   }
-  if (!parsed && import.meta.env?.DEV) {
+  if (!parsed && import.meta.env?.DEV && !avisados.has(token)) {
+    avisados.add(token);
     console.warn(`[theme] token de cor ausente: --${token}`);
   }
   // Só guarda quando achou: se o CSS ainda não carregou, tenta de novo na próxima leitura.
@@ -60,7 +62,7 @@ export function tokenRgb(token: ColorToken, alpha = 1): string {
 /** `#rrggbb` do token, para quem concatena alfa em hex (`color + "22"`). */
 export function tokenHex(token: ColorToken): string {
   const c = channels(token);
-  if (!c) return "currentColor";
+  if (!c) return "#8b8b9a"; // fallback hex válido (quem chama pode concatenar alfa)
   return "#" + c.map((n) => n.toString(16).padStart(2, "0")).join("");
 }
 
@@ -75,7 +77,6 @@ const TOOLTIP = {
   },
   labelStyle: { color: "rgb(var(--fg))" },
   itemStyle: { color: "rgb(var(--fg-secondary))" },
-  cursor: { fill: "rgb(var(--hover) / 0.5)" },
 } as const;
 
 export function chartTheme() {
@@ -86,7 +87,8 @@ export function chartTheme() {
     expense: tokenRgb("negative"),
     neutral: tokenRgb("fg-muted"),
     series: (["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6"] as const).map((t) => tokenRgb(t)),
-    tooltip: TOOLTIP,
+    // `fill` é atributo SVG do Recharts: precisa de cor resolvida, não de var().
+    tooltip: { ...TOOLTIP, cursor: { fill: tokenRgb("hover", 0.5) } },
   };
 }
 

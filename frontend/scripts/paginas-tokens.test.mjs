@@ -59,7 +59,8 @@ test("hex #rrggbb só nas exceções justificadas", () => {
   // theme.ts: hex só nas chaves do mapa do calendário
   const fora = read("src/lib/theme.ts")
     .split("\n")
-    .filter((l) => /#[0-9a-fA-F]{6}\b/.test(l) && !/^\s*"#[0-9a-fA-F]{6}":\s*"[\w-]+",\s*$/.test(l));
+    .filter((l) => /#[0-9a-fA-F]{6}\b/.test(l) && !/^\s*"#[0-9a-fA-F]{6}":\s*"[\w-]+",\s*$/.test(l)
+      && !/^\s*if \(!c\) return "#[0-9a-fA-F]{6}";/.test(l)); // fallback hex válido de tokenHex
   vazio(fora, "hex em theme.ts fora das chaves de CALENDAR_EVENT_TONE");
 });
 
@@ -146,5 +147,25 @@ test("invoiceStatusColor cobre todos os status do backend com tokens distintos",
 test("tokenHex/tokenRgb: formato de saída e fallback", () => {
   assert.match(theme, /rgba\(\$\{c\[0\]\}, \$\{c\[1\]\}, \$\{c\[2\]\}, \$\{alpha\}\)/);
   assert.match(theme, /padStart\(2, "0"\)/);
-  assert.equal((theme.match(/"currentColor"/g) ?? []).length, 2, "fallback currentColor em tokenRgb e tokenHex");
+  assert.equal((theme.match(/"currentColor"/g) ?? []).length, 1, "fallback currentColor só em tokenRgb");
+  // tokenHex é concatenado com alfa (`+ "22"`): o fallback precisa ser hex válido, nunca currentColor
+  assert.match(theme, /function tokenHex[\s\S]*?if \(!c\) return "#[0-9a-fA-F]{6}"/, "tokenHex com fallback hex válido");
+  assert.match(theme, /cursor: \{ fill: tokenRgb\("hover", 0\.5\) \}/, "cursor do gráfico via tokenRgb");
 });
+
+// Contraste AA (revisão do PR #9): texto pequeno `text-fg-muted` sobre fundo `*-muted` sólido
+// (brand/positive/negative/warning-muted) cai abaixo de 4,5:1. Heurística: na mesma linha, sem
+// contar variantes (`hover:bg-...`), não pode haver `bg-*-muted` junto com `text-fg-muted`.
+test("sem text-fg-muted na mesma linha de bg-*-muted sólido", () =>
+  vazio(
+    grep(/(^|[\s"'`])bg-(brand|positive|negative|warning|info)-muted\b/, {
+      only: (f) => f.endsWith(".tsx"),
+    }).filter((h) => {
+      // remove ternários de literais (`? "a" : "b"`): ramos alternativos não se sobrepõem
+      const l = h
+        .replace(/\?\s*(["'`])[^"'`]*\1\s*:\s*(["'`])[^"'`]*\2/g, "")
+        .replace(/(hover|focus|group-hover|disabled):[\w/[\]-]+/g, "");
+      return /(^|[\s"'`])bg-(brand|positive|negative|warning|info)-muted\b/.test(l) && /(^|[\s"'`])text-fg-muted\b/.test(l);
+    }),
+    "text-fg-muted sobre fundo *-muted sólido (use text-fg-secondary)",
+  ));

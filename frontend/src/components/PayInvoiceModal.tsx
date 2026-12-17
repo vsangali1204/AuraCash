@@ -175,7 +175,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
               <span className="flex items-center gap-1.5 text-sm font-medium text-fg">
                 <DollarSign size={13} /> Pagamento
               </span>
-              <span className="text-[11px] leading-tight text-fg-muted">Total ou parcial</span>
+              <span className="text-[11px] leading-tight text-fg-secondary">Total ou parcial</span>
             </button>
             <button
               type="button"
@@ -190,7 +190,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
               <span className="flex items-center gap-1.5 text-sm font-medium text-fg">
                 <Layers size={13} /> Parcelar
               </span>
-              <span className="text-[11px] leading-tight text-fg-muted">Entrada + parcelas</span>
+              <span className="text-[11px] leading-tight text-fg-secondary">Entrada + parcelas</span>
             </button>
           </div>
 
@@ -198,7 +198,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
             <Input
               label={mode === "installments" ? "Valor pago agora (R$)" : "Valor a pagar (R$)"}
               type="number"
-              step="0.01" inputMode="decimal"
+              step="0.01"
               hint={
                 mode === "installments"
                   ? "O pagamento mínimo que o banco pediu. O restante vira parcelas."
@@ -223,7 +223,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
                   <Input
                     label="Valor da parcela (R$)"
                     type="number"
-                    step="0.01" inputMode="decimal"
+                    step="0.01"
                     placeholder="Ex.: 560,00"
                     error={form.formState.errors.installmentAmount?.message}
                     {...form.register("installmentAmount")}

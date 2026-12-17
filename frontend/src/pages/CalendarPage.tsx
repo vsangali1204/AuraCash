@@ -132,7 +132,7 @@ export function CalendarPage() {
                           <div key={i} title={e.title} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: calendarEventColor(e.color) }} />
                         ))}
                         {dayEvents.length > 3 && (
-                          <span className="text-fg-muted text-[10px]">+{dayEvents.length - 3}</span>
+                          <span className="text-fg-secondary text-[10px]">+{dayEvents.length - 3}</span>
                         )}
                       </div>
                     )}

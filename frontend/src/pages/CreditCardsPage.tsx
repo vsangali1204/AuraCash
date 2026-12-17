@@ -213,7 +213,7 @@ export function CreditCardsPage() {
                 {/* Toggle faturas */}
                 <button
                   onClick={() => setExpandedCard(isExpanded ? null : card.id)}
-                  className="flex w-full items-center justify-between border-t border-line px-5 py-3 text-xs text-fg-muted hover:bg-hover transition-colors"
+                  className="flex w-full items-center justify-between border-t border-line px-5 py-3 text-xs text-fg-muted hover:bg-hover hover:text-fg-secondary transition-colors"
                 >
                   <span>Ver histórico de faturas</span>
                   {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -244,7 +244,7 @@ export function CreditCardsPage() {
           <Input label="Nome do cartão" placeholder="Ex: Nubank Mastercard" error={cardForm.formState.errors.name?.message} {...cardForm.register("name")} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select label="Bandeira" options={BRAND_OPTIONS} {...cardForm.register("brand")} />
-            <Input label="Limite total (R$)" type="number" step="0.01" inputMode="decimal" error={cardForm.formState.errors.totalLimit?.message} {...cardForm.register("totalLimit")} />
+            <Input label="Limite total (R$)" type="number" step="0.01" error={cardForm.formState.errors.totalLimit?.message} {...cardForm.register("totalLimit")} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Select label="Dia fechamento" options={DAY_OPTIONS} {...cardForm.register("closingDay")} />

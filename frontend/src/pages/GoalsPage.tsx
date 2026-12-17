@@ -306,7 +306,7 @@ export function GoalsPage() {
               <h2 className="text-sm font-semibold text-fg">Quanto sobra por mês</h2>
               <button
                 onClick={() => setShowCapacityDetail((v) => !v)}
-                className="flex items-center gap-1 text-xs font-medium text-brand-soft hover:text-brand-soft transition-colors"
+                className="flex items-center gap-1 text-xs font-medium text-brand-soft hover:text-fg transition-colors"
               >
                 {showCapacityDetail ? "Ocultar detalhes" : "Ver de onde vem"}
                 <ChevronDown size={14} className={cn("transition-transform", showCapacityDetail && "rotate-180")} />
@@ -321,7 +321,7 @@ export function GoalsPage() {
                 <p className="mt-1.5 text-xl font-bold tabular-nums text-fg">
                   {formatCurrency(capacity?.totalIncome ?? 0)}
                 </p>
-                <p className="mt-1 text-xs text-fg-muted">
+                <p className="mt-1 text-xs text-fg-secondary">
                   {capacity?.incomeSources.length ?? 0} recorrência(s) de receita
                 </p>
               </div>
@@ -348,7 +348,7 @@ export function GoalsPage() {
                 <p className={cn("mt-1.5 text-xl font-bold tabular-nums", available >= 0 ? "text-fg" : "text-warning")}>
                   {formatCurrency(available)}
                 </p>
-                <p className="mt-1 text-xs text-fg-muted">
+                <p className="mt-1 text-xs text-fg-secondary">
                   Máximo disponível para metas
                 </p>
               </div>
@@ -783,16 +783,16 @@ export function GoalsPage() {
           <Input label="Descrição (opcional)" placeholder="Um detalhe para lembrar do porquê"
             {...goalForm.register("description")} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label="Quanto quero juntar (R$)" type="number" step="0.01" inputMode="decimal"
+            <Input label="Quanto quero juntar (R$)" type="number" step="0.01"
               error={goalForm.formState.errors.targetAmount?.message} {...goalForm.register("targetAmount")} />
-            <Input label="Já tenho guardado (R$)" type="number" step="0.01" inputMode="decimal"
+            <Input label="Já tenho guardado (R$)" type="number" step="0.01"
               error={goalForm.formState.errors.initialAmount?.message} {...goalForm.register("initialAmount")} />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
               label="Aporte mensal fixo (opcional)"
               type="number"
-              step="0.01" inputMode="decimal"
+              step="0.01"
               hint="Reserva esse valor para a meta antes do rateio automático"
               {...goalForm.register("monthlyContribution")}
             />
@@ -842,7 +842,7 @@ export function GoalsPage() {
           <Input
             label="Valor (R$)"
             type="number"
-            step="0.01" inputMode="decimal"
+            step="0.01"
             hint="Use um valor negativo para registrar um resgate"
             error={contributionForm.formState.errors.amount?.message}
             {...contributionForm.register("amount")}

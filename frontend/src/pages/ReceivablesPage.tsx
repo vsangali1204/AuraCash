@@ -106,7 +106,7 @@ function ReceiptModalForm({
       <Input
         label="Valor recebido (R$)"
         type="number"
-        step="0.01" inputMode="decimal"
+        step="0.01"
         error={form.formState.errors.amountReceived?.message}
         {...form.register("amountReceived")}
       />
@@ -257,7 +257,7 @@ function BulkReceiveForm({
         <Input
           label="Valor a distribuir (R$) — opcional"
           type="number"
-          step="0.01" inputMode="decimal"
+          step="0.01"
           placeholder={`máx. ${formatCurrency(selectedAmount)}`}
           error={form.formState.errors.totalAmount?.message as string | undefined}
           {...form.register("totalAmount")}
@@ -1248,7 +1248,7 @@ export function ReceivablesPage() {
             <Calendar size={13} className="text-brand-soft shrink-0" />
             <p className="text-xs text-brand-soft">
               Período: <span className="font-semibold">{currentPeriodLabel}</span>
-              {debtorFilter && <span className="text-fg-muted"> · filtro "{debtorFilter}"</span>}
+              {debtorFilter && <span className="text-fg-secondary"> · filtro "{debtorFilter}"</span>}
             </p>
           </div>
 
@@ -1260,7 +1260,7 @@ export function ReceivablesPage() {
             </p>
             <div className="flex gap-2">
               <button
-                className="text-xs text-brand-soft hover:text-brand-soft transition-colors"
+                className="text-xs text-brand-soft hover:text-fg transition-colors"
                 onClick={() => setPdfSelectedDebtors(new Set(allDebtorsForPdf.keys()))}
               >
                 Todas

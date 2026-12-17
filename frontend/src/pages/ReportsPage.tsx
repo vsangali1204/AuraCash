@@ -32,6 +32,7 @@ const PAYMENT_METHOD_LABELS: Record<string, string> = {
 const TOOLTIP_STYLE = chartTheme().tooltip;
 
 export function ReportsPage() {
+  const { series } = chartTheme();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
   const [selectedCardId, setSelectedCardId] = useState<string>("");
@@ -328,7 +329,7 @@ export function ReportsPage() {
                     innerRadius={44}
                   >
                     {paymentMethods.map((_, i) => (
-                      <Cell key={i} fill={chartTheme().series[i % 6]} />
+                      <Cell key={i} fill={series[i % 6]} />
                     ))}
                   </Pie>
                   <Tooltip {...TOOLTIP_STYLE} formatter={(v: number) => formatCurrency(v)} />
@@ -340,7 +341,7 @@ export function ReportsPage() {
                 <div key={item.paymentMethod} className="flex items-center gap-3">
                   <div
                     className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: chartTheme().series[i % 6] }}
+                    style={{ backgroundColor: series[i % 6] }}
                   />
                   <div className="flex flex-1 items-center justify-between gap-2 min-w-0">
                     <span className="text-sm text-fg-secondary truncate">

@@ -113,7 +113,13 @@ test.describe("redesign Cash Íris: páginas internas (#5)", () => {
     await page.keyboard.press("Escape");
 
     await page.getByRole("button", { name: "Novo lançamento" }).first().click();
-    await expect(page.getByLabel("Valor (R$)")).toHaveAttribute("inputmode", "decimal");
+    // Requisito revisado (revisão do PR #9): `inputmode="decimal"` foi removido porque, no iOS pt-BR,
+    // o teclado decimal só oferece vírgula e `type="number"` não a aceita (impediria centavos).
+    // O campo precisa ser number com step 0.01 e NÃO pode ter inputmode.
+    const valor = page.getByLabel("Valor (R$)");
+    await expect(valor).toHaveAttribute("type", "number");
+    await expect(valor).toHaveAttribute("step", "0.01");
+    await expect(valor).not.toHaveAttribute("inputmode", /.*/);
     const m = await page.getByRole("dialog").boundingBox();
     expect(m!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   });

@@ -87,7 +87,7 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
         <button
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={`${initials} ${firstName}, menu do usuário`}
-          aria-haspopup="menu"
+          aria-controls="menu-usuario"
           aria-expanded={menuOpen}
           className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2 transition-colors hover:bg-hover"
         >
@@ -107,7 +107,7 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
         </button>
 
         {menuOpen && (
-          <div className="absolute right-0 top-full z-50 mt-1.5 w-52 rounded-xl border border-line bg-raised p-1 shadow-pop">
+          <div id="menu-usuario" className="absolute right-0 top-full z-50 mt-1.5 w-52 rounded-xl border border-line bg-raised p-1 shadow-pop">
             <div className="flex items-center gap-2.5 px-3 py-2.5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-hover text-xs font-bold text-brand-fg">
                 {initials}
