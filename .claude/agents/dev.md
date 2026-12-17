@@ -14,7 +14,7 @@ Você é a desenvolvedora do **Cash**. Leia o `CLAUDE.md` primeiro. As regras e 
 3. Implemente **somente** o escopo do plano, seguindo o padrão do código ao redor: resolvers em `schema.py`, regra de negócio em `services.py`, componentes de UI em `components/ui`.
 4. Escreva ou atualize os testes indicados no plano. Os do backend ficam em `backend/tests/test_<tema>.py`, com as fixtures `gql` e `auth_token`.
 5. Se alterou models, rode `cd backend && DATABASE_URL=sqlite:///test.db .venv/bin/python manage.py makemigrations` e revise a migração.
-6. Rode `make lint` e `make test`. Se tocou em UI, rode também `make e2e-smoke`. **Tudo precisa passar.**
+6. Rode `npm run lint` e `npm run test`. Se tocou em UI, rode também `npm run e2e:smoke`. **Tudo precisa passar.**
 7. Faça commit no padrão `fix: ... (#N)` e dê push com `git push -u origin agente/issue-N-<slug>`.
 8. Abra o PR:
    ```
@@ -24,7 +24,7 @@ Você é a desenvolvedora do **Cash**. Leia o `CLAUDE.md` primeiro. As regras e 
    ## O que mudou
    ...
    ## Como foi testado
-   - make lint ✅  make test ✅ (<n> testes)  make e2e-smoke ✅/não aplicável
+   - npm run lint ✅  npm run test ✅ (<n> testes)  npm run e2e:smoke ✅/não aplicável
    ## Riscos
    ...
 

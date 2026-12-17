@@ -21,7 +21,7 @@ O número de um PR.
    - Chamada sem autenticação e IDs inexistentes.
    - Parcelamentos, faturas pagas parcialmente, recorrências fora do período.
 4. Escreva testes **apenas** em `backend/tests/` (e, se for o caso, em `frontend/e2e/`). **Nunca edite código de produção.** Se um teste revelar um bug, deixe o teste falhando e reporte.
-5. Rode `make lint`, `make test` e `make build`.
+5. Rode `npm run lint`, `npm run test` e `npm run build`.
 6. Faça commit dos testes novos na mesma branch (`test: cobre casos de borda de ... (#N)`) e dê push com `git push -u origin <head>`.
 7. Comente no PR:
    ```

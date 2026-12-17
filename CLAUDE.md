@@ -11,15 +11,21 @@ Idioma do código, dos commits, dos issues e dos PRs: português.
 
 ## Comandos
 
+Os comandos funcionam no Windows, no macOS e no Linux e devem ser rodados **na raiz** do repositório. São `npm run <tarefa>`, que chama `scripts/tarefas.mjs`. O `make <tarefa>` também funciona no Linux e no macOS.
+
 | Ação | Comando |
 |---|---|
-| Instalar | `make setup` (venv em `backend/.venv` + `npm ci`) |
-| Lint | `make lint` (ruff no backend + `tsc --noEmit` no frontend) |
-| Testes unitários/integração | `make test` (pytest + pytest-django, SQLite descartável; o CI usa Postgres) |
-| E2E (3 personas) | `make e2e`, ou `make e2e-smoke`. Sobe Django na porta 8020 e Vite na 5173. Para usar um ambiente já no ar: `E2E_BASE_URL=... make e2e` |
-| Build | `make build` (build do Vite + `manage.py check`) |
-| Carga | `STAGING_URL=... make load` (k6). **Somente staging.** |
-| Tudo menos E2E | `make check` |
+| Instalar | `npm run setup` (venv em `backend/.venv`, `npm ci`, Chromium do Playwright). Para preparar a máquina do zero: `scripts/setup-local.ps1` (Windows) ou `scripts/setup-local.sh` |
+| Lint | `npm run lint` (ruff no backend + `tsc --noEmit` no frontend) |
+| Testes unitários/integração | `npm run test` (pytest + pytest-django, SQLite descartável; o CI usa Postgres) |
+| E2E (3 personas) | `npm run e2e`, ou `npm run e2e:smoke`. Sobe Django na porta 8020 e Vite na 5173. Para usar um ambiente já no ar: `E2E_BASE_URL=... npm run e2e` |
+| Build | `npm run build` (build do Vite + `manage.py check`) |
+| Tudo menos E2E | `npm run check` |
+| Desenvolvimento manual | `npm run dev:backend` (SQLite em `backend/dev.db`, porta 8020) + `npm run dev:frontend` (http://localhost:5173) |
+| Staging local | `npm run staging:up` / `npm run staging:down` (Docker: Postgres + gunicorn com `DEBUG=False` em http://localhost:8100) |
+| Carga | `STAGING_URL=... npm run load` (k6). **Somente staging**: o local (`http://localhost:8100`) ou um remoto que não seja produção |
+
+**Lançar os agentes manualmente:** `scripts/empresa.ps1 <comando>` (Windows) ou `scripts/empresa.sh <comando>`. Os comandos são `propor`, `planejar`, `trabalhar`, `revisar <pr>`, `carga` e `objetivo "<texto>"`. Detalhes em `AMBIENTE_LOCAL.md`.
 
 - Testes do backend ficam em `backend/tests/` (fixtures `gql` e `auth_token` em `conftest.py`).
 - Testes E2E ficam em `frontend/e2e/`. Scripts de carga ficam em `tests/load/`.
@@ -50,15 +56,15 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 - Nunca fazer deploy (Render, Fly, Vercel) nem disparar workflows de deploy.
 - Nunca criar, ler, alterar ou apagar secrets/variáveis do GitHub, `.env` ou credenciais.
 - Nunca alterar `.github/workflows/` nem `.claude/settings.json` sem pedido explícito do dono.
-- Teste de carga roda **apenas** contra `STAGING_URL`. Se ela não estiver definida, ou se parecer produção (`onrender.com`, `fly.dev`, `vercel.app`), não rode.
+- Teste de carga roda **apenas** contra `STAGING_URL`: o staging local `http://localhost:8100` ou um staging remoto. Se ela não estiver definida, ou se parecer produção (`onrender.com`, `fly.dev`, `vercel.app`), não rode.
 - Nunca pular, desabilitar ou afrouxar teste para deixar o CI verde.
 
 ### Branches e commits
 
-- Uma branch por issue, a partir da `main` atualizada: `agente/issue-<número>-<slug-curto>` (ex.: `agente/issue-42-validar-valor-fatura`).
+- Uma branch por issue, a partir da `main` atualizada (ou da branch-base indicada pelo gerente, quando houver dependência entre issues): `agente/issue-<número>-<slug-curto>` (ex.: `agente/issue-42-validar-valor-fatura`).
 - Um issue por PR. O PR referencia o issue com `Closes #<número>`.
 - Commits no padrão já usado no repo, em português e no imperativo: `feat: ...`, `fix: ...`, `refactor: ...`, `test: ...`, `chore: ...`, `docs: ...`, terminando com `(#<issue>)`. Ex.: `fix: impede pagamento acima do valor da fatura (#42)`.
-- Antes de abrir PR, rodar `make lint && make test`. Se mexer em telas, rodar também `make e2e-smoke`.
+- Antes de abrir PR, rodar `npm run lint` e `npm run test`. Se mexer em telas, rodar também `npm run e2e:smoke`.
 
 ### GitHub em sessões na nuvem
 

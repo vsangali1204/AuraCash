@@ -1,0 +1,19 @@
+{
+  "name": "cash-monorepo",
+  "private": true,
+  "description": "Atalhos multiplataforma do Cash (Windows/macOS/Linux). Veja AMBIENTE_LOCAL.md.",
+  "scripts": {
+    "setup": "node scripts/tarefas.mjs setup",
+    "lint": "node scripts/tarefas.mjs lint",
+    "test": "node scripts/tarefas.mjs test",
+    "e2e": "node scripts/tarefas.mjs e2e",
+    "e2e:smoke": "node scripts/tarefas.mjs e2e-smoke",
+    "build": "node scripts/tarefas.mjs build",
+    "check": "node scripts/tarefas.mjs check",
+    "dev:backend": "node scripts/tarefas.mjs dev-backend",
+    "dev:frontend": "node scripts/tarefas.mjs dev-frontend",
+    "staging:up": "node scripts/tarefas.mjs staging-up",
+    "staging:down": "node scripts/tarefas.mjs staging-down",
+    "load": "node scripts/tarefas.mjs load"
+  }
+}

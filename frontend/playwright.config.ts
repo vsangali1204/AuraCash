@@ -12,7 +12,9 @@ import { defineConfig, devices } from "@playwright/test";
  */
 const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:5173";
 const startLocal = !process.env.E2E_BASE_URL;
-const python = process.env.PYTHON ?? "../backend/.venv/bin/python";
+const python =
+  process.env.PYTHON ??
+  (process.platform === "win32" ? "..\\backend\\.venv\\Scripts\\python.exe" : "../backend/.venv/bin/python");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -36,7 +38,7 @@ export default defineConfig({
   webServer: startLocal
     ? [
         {
-          command: `${python} manage.py migrate --noinput && ${python} manage.py runserver 8020 --noreload`,
+          command: `"${python}" manage.py migrate --noinput && "${python}" manage.py runserver 8020 --noreload`,
           cwd: "../backend",
           url: "http://localhost:8020/health/",
           env: { DATABASE_URL: "sqlite:///e2e.db", DEBUG: "True" },
