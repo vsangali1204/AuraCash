@@ -169,3 +169,59 @@ test("sem text-fg-muted na mesma linha de bg-*-muted sólido", () =>
     }),
     "text-fg-muted sobre fundo *-muted sólido (use text-fg-secondary)",
   ));
+
+// Checagem estrutural (por bloco): `text-fg-muted` em QUALQUER descendente de um elemento com
+// `bg-*-muted` sólido, mesmo em linhas diferentes. Heurística por indentação: o elemento começa na
+// linha de abertura da tag (`<tag`) cujos atributos contêm o bg; o bloco vai até a primeira linha
+// seguinte com indentação <= à da abertura (a tag de fechamento). Ícones (`size=`) são exceção
+// (não textuais, 3:1) e ramos de ternário com text-fg-secondary/text-fg na outra ponta também.
+const BG_SOLIDO = /(^|[\s"'`])bg-(brand|positive|negative|warning|info)-muted\b/;
+const TXT_MUDO = /(^|[\s"'`])text-fg-muted\b/;
+export function blocosMutedSolidos(src) {
+  const L = src.split("\n");
+  const ind = (s) => s.match(/^\s*/)[0].length;
+  const hits = new Set();
+  for (let i = 0; i < L.length; i++) {
+    if (!BG_SOLIDO.test(L[i].replace(/(hover|focus|group-hover|disabled):[\w/[\]-]+/g, ""))) continue;
+    let s = i;
+    while (s > 0 && !/^\s*<[A-Za-z]/.test(L[s])) s--;
+    const I = ind(L[s]);
+    let aberturaOk = true;
+    for (let k = s + 1; k <= i; k++) if (L[k].trim() !== "" && ind(L[k]) <= I) aberturaOk = false;
+    if (!aberturaOk) continue; // bg numa const/ternário fora de uma tag
+    let fimAbertura = i;
+    while (fimAbertura + 1 < L.length && L[fimAbertura].trim() !== "" && !/(^|[^=])>\s*$/.test(L[fimAbertura])) fimAbertura++;
+    let e = fimAbertura + 1;
+    while (e < L.length && (L[e].trim() === "" || ind(L[e]) > I)) e++;
+    for (let k = fimAbertura + 1; k <= Math.min(e, L.length - 1); k++) {
+      const l = L[k].replace(/\?\s*"[^"]*text-fg(-secondary)?\b[^"]*"\s*:\s*"[^"]*"|\?\s*"[^"]*"\s*:\s*"[^"]*text-fg(-secondary)?\b[^"]*"/g, (m) => m.replace(/text-fg-muted/g, ""));
+      if (TXT_MUDO.test(l) && !/<[A-Z]\w*\s[^>]*size=/.test(l)) hits.add(`${k + 1}: ${L[k].trim()}`);
+    }
+  }
+  return [...hits];
+}
+
+test("blocosMutedSolidos detecta text-fg-muted em descendente de bg-*-muted (autoteste)", () => {
+  const ruim = [
+    '<div className="rounded bg-brand-muted p-3">',
+    "  <div>",
+    '    <p className="text-xs text-fg-muted">x</p>',
+    "  </div>",
+    "</div>",
+  ].join("\n");
+  assert.equal(blocosMutedSolidos(ruim).length, 1);
+  const bom = ruim.replace("text-fg-muted", "text-fg-secondary");
+  assert.equal(blocosMutedSolidos(bom).length, 0);
+  const fora = ruim.replace("bg-brand-muted", "bg-card");
+  assert.equal(blocosMutedSolidos(fora).length, 0);
+  const multi = ['<div', '  className={cn("a", ativo ? "bg-brand-muted" : "bg-card")}', ">", '  <p className="text-fg-muted">x</p>', "</div>"].join("\n");
+  assert.equal(blocosMutedSolidos(multi).length, 1);
+});
+
+test("sem text-fg-muted em descendentes de bg-*-muted sólido (por bloco)", () => {
+  const hits = [];
+  for (const f of files.filter((f) => f.endsWith(".tsx"))) {
+    for (const h of blocosMutedSolidos(readFileSync(f, "utf8"))) hits.push(`${rel(f)}:${h}`);
+  }
+  vazio(hits, "text-fg-muted dentro de bloco com fundo *-muted sólido (use text-fg-secondary)");
+});

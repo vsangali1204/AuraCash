@@ -585,13 +585,13 @@ export function ReceivablesPage() {
         <div className="flex gap-3">
           {/* Checkbox */}
           {isProjected ? (
-            <span className="mt-0.5 shrink-0 text-fg-muted" title="Previsão — ainda não gerado">
+            <span className="mt-0.5 shrink-0 text-fg-secondary" title="Previsão — ainda não gerado">
               <Clock size={18} />
             </span>
           ) : (
             <button
               onClick={() => toggleOne(tx.id)}
-              className="mt-0.5 shrink-0 text-fg-muted hover:text-brand-soft transition-colors"
+              className="mt-0.5 shrink-0 text-fg-secondary hover:text-brand-soft transition-colors"
             >
               {isSelected
                 ? <CheckSquare size={18} className="text-brand-soft" />
@@ -617,7 +617,7 @@ export function ReceivablesPage() {
                   {formatCurrency(tx.amount)}
                 </p>
                 {tx.totalInstallments && tx.totalInstallments > 1 && (
-                  <p className="text-[11px] text-fg-muted">
+                  <p className="text-[11px] text-fg-secondary">
                     parc. {tx.installmentNumber}/{tx.totalInstallments}
                   </p>
                 )}
@@ -626,9 +626,9 @@ export function ReceivablesPage() {
 
             {/* Linha 2: meta info */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-xs text-fg-muted">{formatDate(tx.date)}</span>
+              <span className="text-xs text-fg-secondary">{formatDate(tx.date)}</span>
               <span className="text-line-strong">·</span>
-              <span className="text-xs text-fg-muted">{PAYMENT_METHOD_LABELS[tx.paymentMethod]}</span>
+              <span className="text-xs text-fg-secondary">{PAYMENT_METHOD_LABELS[tx.paymentMethod]}</span>
               {due && (
                 <>
                   <span className="text-line-strong">·</span>
@@ -696,7 +696,7 @@ export function ReceivablesPage() {
                   </Button>
                 </div>
               ) : (
-                <p className="text-xs text-fg-muted italic">
+                <p className="text-xs text-fg-secondary italic">
                   Previsão da recorrência — gerado automaticamente quando o dia chegar.
                 </p>
               )
@@ -867,11 +867,11 @@ export function ReceivablesPage() {
         )}
       >
         <div className="min-w-0">
-          <p className="text-xs text-fg-muted">
+          <p className="text-xs text-fg-secondary">
             {filterMode === "months" ? "Previsto para" : "Mostrando"}
           </p>
           <p className="truncate text-sm font-semibold capitalize text-fg">{currentPeriodLabel}</p>
-          <p className="mt-0.5 text-xs text-fg-muted">{filteredTransactions.length} lançamento(s)</p>
+          <p className="mt-0.5 text-xs text-fg-secondary">{filteredTransactions.length} lançamento(s)</p>
         </div>
         <p
           className={cn(
@@ -1307,7 +1307,7 @@ export function ReceivablesPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-fg truncate">{label}</p>
-                    <p className="text-xs text-fg-muted">{txs.length} lançamento(s)</p>
+                    <p className="text-xs text-fg-secondary">{txs.length} lançamento(s)</p>
                   </div>
                   <span className="text-xs font-semibold text-warning shrink-0 tabular-nums">
                     {formatCurrency(pending)}

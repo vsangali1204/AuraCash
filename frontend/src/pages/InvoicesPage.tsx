@@ -336,7 +336,7 @@ export function InvoicesPage() {
                     <p className={cn("text-sm font-semibold leading-tight break-words", isActive ? "text-fg" : "text-fg-secondary")}>
                       {card.name}
                     </p>
-                    <p className="text-[11px] text-fg-muted mt-0.5">
+                    <p className="text-[11px] text-fg-secondary mt-0.5">
                       {CREDIT_CARD_BRAND_LABELS[card.brand] ?? card.brand}
                     </p>
                   </div>
@@ -346,7 +346,7 @@ export function InvoicesPage() {
                 {inv ? (
                   <div className="flex items-end justify-between gap-2">
                     <div>
-                      <p className="text-[11px] text-fg-muted mb-0.5">
+                      <p className="text-[11px] text-fg-secondary mb-0.5">
                         {formatMonthYear(inv.referenceMonth)}
                       </p>
                       <p className={cn("text-xl font-bold tabular-nums", isActive ? "text-fg" : "text-fg")}>
@@ -366,7 +366,7 @@ export function InvoicesPage() {
                     <StatusBadge status={inv.status} />
                   </div>
                 ) : (
-                  <p className="text-xs text-fg-muted italic">Sem fatura neste mês</p>
+                  <p className="text-xs text-fg-secondary italic">Sem fatura neste mês</p>
                 )}
 
                 {/* Barra de limite */}
@@ -381,10 +381,10 @@ export function InvoicesPage() {
                     />
                   </div>
                   <div className="mt-1 flex items-center justify-between">
-                    <p className="text-[11px] text-fg-muted">
+                    <p className="text-[11px] text-fg-secondary">
                       <span className="text-positive">{formatCurrency(card.availableLimit)}</span> disponível
                     </p>
-                    <p className="text-[11px] text-fg-muted">{cardUsedPct.toFixed(0)}%</p>
+                    <p className="text-[11px] text-fg-secondary">{cardUsedPct.toFixed(0)}%</p>
                   </div>
                 </div>
               </button>

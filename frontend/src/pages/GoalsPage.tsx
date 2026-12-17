@@ -333,7 +333,7 @@ export function GoalsPage() {
                 <p className="mt-1.5 text-xl font-bold tabular-nums text-fg">
                   {formatCurrency(capacity?.totalExpenses ?? 0)}
                 </p>
-                <p className="mt-1 text-xs text-fg-muted">
+                <p className="mt-1 text-xs text-fg-secondary">
                   Fixas + faturas + gastos variáveis
                 </p>
               </div>

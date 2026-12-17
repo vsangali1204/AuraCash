@@ -269,7 +269,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
                       )}
                     </>
                   )}
-                  <p className="pt-1 leading-relaxed text-fg-muted">
+                  <p className="pt-1 leading-relaxed text-fg-secondary">
                     As parcelas entram nas faturas deste cartão a partir de{" "}
                     {formatMonthYear(addMonths(invoice.referenceMonth, firstOffset))}
                     {count > 1 &&
