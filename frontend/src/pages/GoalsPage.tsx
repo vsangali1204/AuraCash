@@ -783,16 +783,16 @@ export function GoalsPage() {
           <Input label="Descrição (opcional)" placeholder="Um detalhe para lembrar do porquê"
             {...goalForm.register("description")} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label="Quanto quero juntar (R$)" type="number" step="0.01"
+            <Input label="Quanto quero juntar (R$)" type="number" step="0.01" inputMode="decimal"
               error={goalForm.formState.errors.targetAmount?.message} {...goalForm.register("targetAmount")} />
-            <Input label="Já tenho guardado (R$)" type="number" step="0.01"
+            <Input label="Já tenho guardado (R$)" type="number" step="0.01" inputMode="decimal"
               error={goalForm.formState.errors.initialAmount?.message} {...goalForm.register("initialAmount")} />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
               label="Aporte mensal fixo (opcional)"
               type="number"
-              step="0.01"
+              step="0.01" inputMode="decimal"
               hint="Reserva esse valor para a meta antes do rateio automático"
               {...goalForm.register("monthlyContribution")}
             />
@@ -842,7 +842,7 @@ export function GoalsPage() {
           <Input
             label="Valor (R$)"
             type="number"
-            step="0.01"
+            step="0.01" inputMode="decimal"
             hint="Use um valor negativo para registrar um resgate"
             error={contributionForm.formState.errors.amount?.message}
             {...contributionForm.register("amount")}

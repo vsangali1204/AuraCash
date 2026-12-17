@@ -109,7 +109,7 @@ export function QuickTransactionModal({ open, onClose }: { open: boolean; onClos
         </div>
         <Input autoFocus label="Descrição" placeholder="Ex: Almoço, conta de luz..." error={errors.description?.message} {...register("description")} />
         <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
-          <Input label="Valor (R$)" type="number" step="0.01" error={errors.amount?.message} {...register("amount")} />
+          <Input label="Valor (R$)" type="number" step="0.01" inputMode="decimal" error={errors.amount?.message} {...register("amount")} />
           <Input label="Data" type="date" error={errors.date?.message} {...register("date")} />
         </div>
         <Select label="Pagamento" options={isTransfer ? paymentOptions : paymentOptions.filter((o) => o.value !== "transfer")} disabled={isTransfer} {...register("paymentMethod")} />

@@ -40,7 +40,7 @@ function NavItem({ to, icon: Icon, label, end }: (typeof leftItems)[number]) {
 
 export function BottomNav({ onNewTransaction }: BottomNavProps) {
   return (
-    <nav aria-label="Navegação principal" className="safe-bottom fixed bottom-0 left-0 right-0 z-40 flex h-[4.5rem] items-stretch border-t border-line bg-card/95 backdrop-blur md:hidden">
+    <nav aria-label="Navegação principal" className="safe-bottom fixed bottom-0 left-0 right-0 z-40 flex h-[calc(4.5rem+env(safe-area-inset-bottom))] items-stretch border-t border-line bg-card/95 backdrop-blur md:hidden">
       {leftItems.map((item) => <NavItem key={item.to} {...item} />)}
 
       {/* Acesso rápido — abre direto o formulário de novo lançamento, de qualquer página */}

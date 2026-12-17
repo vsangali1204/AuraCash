@@ -178,7 +178,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
             <button
               onClick={onMobileClose}
               aria-label="Fechar menu"
-              className="absolute right-3 top-3.5 rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
+              className="absolute right-2 top-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-fg-muted hover:bg-hover hover:text-fg transition-colors"
             >
               <X size={17} />
             </button>

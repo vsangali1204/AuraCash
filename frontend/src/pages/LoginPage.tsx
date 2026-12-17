@@ -83,7 +83,7 @@ export function LoginPage() {
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
-              className="h-5 w-5 rounded-md border-line-strong bg-canvas accent-brand"
+              className="h-5 w-5 accent-brand"
               {...register("rememberMe")}
             />
             <span className="text-sm text-fg-secondary">Manter conectado</span>

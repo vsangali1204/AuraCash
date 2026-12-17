@@ -325,7 +325,7 @@ export function RecurrencesPage() {
           <Input label="Descrição" placeholder="Ex: Salário, Spotify, Aluguel" error={errors.description?.message} {...register("description")} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select label="Tipo" options={RECURRENCE_TYPE_OPTIONS} {...register("recurrenceType")} />
-            <Input label="Valor (R$)" type="number" step="0.01" error={errors.amount?.message} {...register("amount")} />
+            <Input label="Valor (R$)" type="number" step="0.01" inputMode="decimal" error={errors.amount?.message} {...register("amount")} />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select label="Meio de pagamento" options={PAYMENT_OPTIONS} {...register("paymentMethod")} />

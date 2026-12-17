@@ -265,7 +265,7 @@ function IncomeSimulator() {
           <Input
             label="Valor total (R$)"
             type="number"
-            step="0.01"
+            step="0.01" inputMode="decimal"
             error={errors.totalAmount?.message}
             {...register("totalAmount")}
           />
@@ -452,7 +452,7 @@ function CardSimulator() {
           <Input
             label="Valor da compra (R$)"
             type="number"
-            step="0.01"
+            step="0.01" inputMode="decimal"
             error={errors.totalAmount?.message}
             {...register("totalAmount")}
           />

@@ -613,7 +613,7 @@ export function TransactionsPage() {
           />
 
           <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-            <Input label="Valor (R$)" type="number" step="0.01" placeholder="0,00" error={errors.amount?.message} {...register("amount")} />
+            <Input label="Valor (R$)" type="number" step="0.01" inputMode="decimal" placeholder="0,00" error={errors.amount?.message} {...register("amount")} />
             <Input label="Data" type="date" error={errors.date?.message} {...register("date")} />
           </div>
 

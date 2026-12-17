@@ -106,7 +106,7 @@ function ReceiptModalForm({
       <Input
         label="Valor recebido (R$)"
         type="number"
-        step="0.01"
+        step="0.01" inputMode="decimal"
         error={form.formState.errors.amountReceived?.message}
         {...form.register("amountReceived")}
       />
@@ -257,7 +257,7 @@ function BulkReceiveForm({
         <Input
           label="Valor a distribuir (R$) — opcional"
           type="number"
-          step="0.01"
+          step="0.01" inputMode="decimal"
           placeholder={`máx. ${formatCurrency(selectedAmount)}`}
           error={form.formState.errors.totalAmount?.message as string | undefined}
           {...form.register("totalAmount")}

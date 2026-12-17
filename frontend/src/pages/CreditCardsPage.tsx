@@ -244,7 +244,7 @@ export function CreditCardsPage() {
           <Input label="Nome do cartão" placeholder="Ex: Nubank Mastercard" error={cardForm.formState.errors.name?.message} {...cardForm.register("name")} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select label="Bandeira" options={BRAND_OPTIONS} {...cardForm.register("brand")} />
-            <Input label="Limite total (R$)" type="number" step="0.01" error={cardForm.formState.errors.totalLimit?.message} {...cardForm.register("totalLimit")} />
+            <Input label="Limite total (R$)" type="number" step="0.01" inputMode="decimal" error={cardForm.formState.errors.totalLimit?.message} {...cardForm.register("totalLimit")} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Select label="Dia fechamento" options={DAY_OPTIONS} {...cardForm.register("closingDay")} />

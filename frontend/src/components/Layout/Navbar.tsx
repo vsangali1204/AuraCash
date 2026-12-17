@@ -13,6 +13,7 @@ const pageTitles: Record<string, string> = {
   "/invoices": "Faturas",
   "/recurrences": "Recorrências",
   "/receivables": "A Receber",
+  "/goals": "Metas",
   "/calendar": "Calendário",
   "/reports": "Relatórios",
   "/simulator": "Simulador",
@@ -63,7 +64,7 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
       <div className="flex items-center gap-3">
         <button
           onClick={onMobileMenuToggle}
-          className="rounded-lg p-1.5 text-fg-secondary hover:bg-hover hover:text-fg transition-colors md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors md:hidden"
           aria-label="Abrir menu"
         >
           <Menu size={20} />
@@ -85,7 +86,10 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
         <div className="relative" ref={menuRef}>
         <button
           onClick={() => setMenuOpen((v) => !v)}
-          className="flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-hover"
+          aria-label={`${initials} ${firstName}, menu do usuário`}
+          aria-haspopup="menu"
+          aria-expanded={menuOpen}
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2 transition-colors hover:bg-hover"
         >
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-hover text-[11px] font-bold text-brand-fg">
             {initials}
@@ -116,7 +120,7 @@ export function Navbar({ onMobileMenuToggle, onNewTransaction }: NavbarProps) {
             <div className="my-1 border-t border-line" />
             <button
               onClick={logout}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-negative transition-colors hover:bg-negative-muted"
+              className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-negative transition-colors hover:bg-negative-muted"
             >
               <LogOut size={14} />
               Sair da conta

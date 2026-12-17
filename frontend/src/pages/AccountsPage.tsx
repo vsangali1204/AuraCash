@@ -217,7 +217,7 @@ export function AccountsPage() {
           <Input
             label="Saldo inicial (R$)"
             type="number"
-            step="0.01"
+            step="0.01" inputMode="decimal"
             placeholder="0,00"
             error={errors.initialBalance?.message}
             {...register("initialBalance")}

@@ -198,7 +198,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
             <Input
               label={mode === "installments" ? "Valor pago agora (R$)" : "Valor a pagar (R$)"}
               type="number"
-              step="0.01"
+              step="0.01" inputMode="decimal"
               hint={
                 mode === "installments"
                   ? "O pagamento mínimo que o banco pediu. O restante vira parcelas."
@@ -223,7 +223,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
                   <Input
                     label="Valor da parcela (R$)"
                     type="number"
-                    step="0.01"
+                    step="0.01" inputMode="decimal"
                     placeholder="Ex.: 560,00"
                     error={form.formState.errors.installmentAmount?.message}
                     {...form.register("installmentAmount")}
