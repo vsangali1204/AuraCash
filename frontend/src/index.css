@@ -1,21 +1,61 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  accent-color: rgb(var(--brand));
+
+  --canvas: 12 11 20;
+  --card: 20 18 31;
+  --raised: 28 26 42;
+  --hover: 37 34 58;
+  --line: 42 38 64;
+  --line-strong: 106 99 144;
+
+  --fg: 244 242 255;
+  --fg-secondary: 185 180 208;
+  --fg-muted: 138 132 166;
+
+  --brand: 109 74 255;
+  --brand-hover: 90 53 240;
+  --brand-fg: 255 255 255;
+  --brand-soft: 169 150 255;
+  --brand-muted: 35 28 74;
+
+  --positive: 61 220 151;
+  --positive-muted: 18 41 31;
+  --negative: 255 107 122;
+  --negative-muted: 54 22 30;
+  --warning: 255 181 71;
+  --warning-muted: 51 38 15;
+  --info: 108 182 255;
+  --info-muted: 17 37 61;
+
+  --focus: 169 150 255;
+}
+
 @layer base {
   * {
-    @apply border-surface-border;
+    @apply border-line;
   }
 
   body {
-    @apply bg-surface text-white antialiased;
-    font-family: "Inter", system-ui, sans-serif;
+    @apply bg-canvas font-sans text-fg antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.35);
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-surface;
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
   }
 
   button, a, input, select, textarea {
@@ -26,18 +66,21 @@
     @apply cursor-pointer;
   }
 
+  * {
+    scrollbar-color: rgb(var(--line)) rgb(var(--canvas));
+  }
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-surface;
+    @apply bg-canvas;
   }
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-surface-border;
+    @apply rounded-full bg-line;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-600;
+    @apply bg-line-strong;
   }
 }
 

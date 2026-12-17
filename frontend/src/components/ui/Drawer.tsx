@@ -30,24 +30,24 @@ export function Drawer({ open, onClose, title, children }: DrawerProps) {
     <div className="fixed inset-0 z-50 flex">
       {/* Backdrop — clicável apenas no desktop (mobile usa swipe/botão) */}
       <div
-        className="hidden sm:block absolute inset-0 bg-black/40 backdrop-blur-sm"
+        className="hidden sm:block absolute inset-0 bg-canvas/75 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Mobile: bottom-sheet */}
       <div
         className={cn(
-          "sm:hidden fixed inset-x-0 bottom-0 z-10 flex flex-col rounded-t-2xl bg-surface-card max-h-[94vh]",
-          "border-t border-surface-border shadow-2xl"
+          "sm:hidden fixed inset-x-0 bottom-0 z-10 flex flex-col rounded-t-2xl bg-card max-h-[94vh]",
+          "border-t border-line shadow-pop"
         )}
       >
         <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="h-1 w-10 rounded-full bg-surface-border" />
+          <div className="h-1 w-10 rounded-full bg-line-strong" />
         </div>
         {title && (
-          <div className="flex items-center justify-between border-b border-surface-border px-4 py-3 shrink-0">
-            <h2 className="text-base font-semibold text-white">{title}</h2>
-            <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3 shrink-0">
+            <h2 className="font-display text-base font-semibold text-fg">{title}</h2>
+            <button onClick={onClose} className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
               <X size={18} />
             </button>
           </div>
@@ -56,11 +56,11 @@ export function Drawer({ open, onClose, title, children }: DrawerProps) {
       </div>
 
       {/* Desktop: side panel from right */}
-      <div className="hidden sm:flex ml-auto relative z-10 h-full w-full max-w-md flex-col bg-surface-card border-l border-surface-border shadow-2xl">
+      <div className="hidden sm:flex ml-auto relative z-10 h-full w-full max-w-md flex-col bg-card border-l border-line shadow-pop">
         {title && (
-          <div className="flex items-center justify-between border-b border-surface-border px-6 py-4 shrink-0">
-            <h2 className="text-base font-semibold text-white">{title}</h2>
-            <button onClick={onClose} className="rounded-lg p-2 text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+          <div className="flex items-center justify-between border-b border-line px-6 py-4 shrink-0">
+            <h2 className="font-display text-base font-semibold text-fg">{title}</h2>
+            <button onClick={onClose} className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
               <X size={18} />
             </button>
           </div>
