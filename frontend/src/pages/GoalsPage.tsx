@@ -80,7 +80,7 @@ function forecastLabel(months?: number | null, forecastDate?: string | null): st
 
 function ProgressBar({ pct, color }: { pct: number; color: string }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+    <div className="h-2 w-full overflow-hidden rounded-full bg-raised">
       <div
         className="h-full rounded-full transition-[width] duration-500"
         style={{ width: `${Math.min(Math.max(pct, 0), 100)}%`, backgroundColor: color }}
@@ -92,9 +92,9 @@ function ProgressBar({ pct, color }: { pct: number; color: string }) {
 function StatLine({ label, value, tone = "default" }: { label: string; value: string; tone?: "default" | "income" | "expense" }) {
   return (
     <div className="flex items-baseline justify-between gap-3 text-sm">
-      <span className="min-w-0 truncate text-gray-400">{label}</span>
+      <span className="min-w-0 truncate text-fg-secondary">{label}</span>
       <span className={cn("shrink-0 font-medium tabular-nums",
-        tone === "income" ? "text-emerald-400" : tone === "expense" ? "text-red-400" : "text-gray-200")}>
+        tone === "income" ? "text-positive" : tone === "expense" ? "text-negative" : "text-fg")}>
         {value}
       </span>
     </div>
@@ -295,18 +295,18 @@ export function GoalsPage() {
 
       {loading && !plan ? (
         <div className="space-y-4">
-          <div className="h-48 animate-pulse rounded-2xl bg-surface-card" />
-          <div className="h-40 animate-pulse rounded-2xl bg-surface-card" />
+          <div className="h-48 animate-pulse rounded-2xl bg-card" />
+          <div className="h-40 animate-pulse rounded-2xl bg-card" />
         </div>
       ) : (
         <>
           {/* ── Capacidade mensal ───────────────────────────────────────────── */}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-white">Quanto sobra por mês</h2>
+              <h2 className="text-sm font-semibold text-fg">Quanto sobra por mês</h2>
               <button
                 onClick={() => setShowCapacityDetail((v) => !v)}
-                className="flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors"
+                className="flex items-center gap-1 text-xs font-medium text-brand-soft hover:text-brand-soft transition-colors"
               >
                 {showCapacityDetail ? "Ocultar detalhes" : "Ver de onde vem"}
                 <ChevronDown size={14} className={cn("transition-transform", showCapacityDetail && "rotate-180")} />
@@ -314,50 +314,50 @@ export function GoalsPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
-                <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
+              <div className="rounded-xl border border-positive/20 bg-positive-muted p-4">
+                <div className="flex items-center gap-2 text-xs font-medium text-positive">
                   <TrendingUp size={14} /> Entra por mês
                 </div>
-                <p className="mt-1.5 text-xl font-bold tabular-nums text-white">
+                <p className="mt-1.5 text-xl font-bold tabular-nums text-fg">
                   {formatCurrency(capacity?.totalIncome ?? 0)}
                 </p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-fg-muted">
                   {capacity?.incomeSources.length ?? 0} recorrência(s) de receita
                 </p>
               </div>
 
-              <div className="rounded-xl border border-red-500/20 bg-red-500/[0.06] p-4">
-                <div className="flex items-center gap-2 text-xs font-medium text-red-400">
+              <div className="rounded-xl border border-negative/20 bg-negative-muted p-4">
+                <div className="flex items-center gap-2 text-xs font-medium text-negative">
                   <TrendingDown size={14} /> Sai por mês
                 </div>
-                <p className="mt-1.5 text-xl font-bold tabular-nums text-white">
+                <p className="mt-1.5 text-xl font-bold tabular-nums text-fg">
                   {formatCurrency(capacity?.totalExpenses ?? 0)}
                 </p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-fg-muted">
                   Fixas + faturas + gastos variáveis
                 </p>
               </div>
 
               <div className={cn(
                 "rounded-xl border p-4",
-                available >= 0 ? "border-sky-500/25 bg-sky-500/[0.08]" : "border-amber-500/25 bg-amber-500/[0.08]"
+                available >= 0 ? "border-brand-soft/25 bg-brand-muted" : "border-warning/25 bg-warning-muted"
               )}>
-                <div className={cn("flex items-center gap-2 text-xs font-medium", available >= 0 ? "text-sky-400" : "text-amber-400")}>
+                <div className={cn("flex items-center gap-2 text-xs font-medium", available >= 0 ? "text-brand-soft" : "text-warning")}>
                   <PiggyBank size={14} /> Sobra mensal
                 </div>
-                <p className={cn("mt-1.5 text-xl font-bold tabular-nums", available >= 0 ? "text-white" : "text-amber-300")}>
+                <p className={cn("mt-1.5 text-xl font-bold tabular-nums", available >= 0 ? "text-fg" : "text-warning")}>
                   {formatCurrency(available)}
                 </p>
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-fg-muted">
                   Máximo disponível para metas
                 </p>
               </div>
             </div>
 
             {showCapacityDetail && (
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-surface-border pt-4 lg:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-line pt-4 lg:grid-cols-2">
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Receitas</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Receitas</p>
                   {capacity?.incomeSources.length ? (
                     capacity.incomeSources.map((source, i) => (
                       <StatLine
@@ -368,7 +368,7 @@ export function GoalsPage() {
                       />
                     ))
                   ) : (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-fg-muted">
                       Nenhuma receita recorrente cadastrada. Cadastre seus salários em Recorrências para o cálculo ficar preciso.
                     </p>
                   )}
@@ -381,7 +381,7 @@ export function GoalsPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">Compromissos</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Compromissos</p>
                   {capacity?.expenseItems.length ? (
                     capacity.expenseItems.map((item, i) => (
                       <StatLine
@@ -392,7 +392,7 @@ export function GoalsPage() {
                       />
                     ))
                   ) : (
-                    <p className="text-sm text-gray-500">Nenhuma despesa encontrada no período.</p>
+                    <p className="text-sm text-fg-muted">Nenhuma despesa encontrada no período.</p>
                   )}
                 </div>
               </div>
@@ -402,8 +402,8 @@ export function GoalsPage() {
           {/* ── Teto mensal destinado às metas ──────────────────────────────── */}
           <Card>
             <div className="flex flex-col gap-1">
-              <h2 className="text-sm font-semibold text-white">Quanto destinar às metas por mês</h2>
-              <p className="text-xs text-gray-500">
+              <h2 className="text-sm font-semibold text-fg">Quanto destinar às metas por mês</h2>
+              <p className="text-xs text-fg-muted">
                 Este é o teto que você aceita guardar todo mês. A partir dele calculamos o prazo de cada meta.
               </p>
             </div>
@@ -411,12 +411,12 @@ export function GoalsPage() {
             <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_260px]">
               <div className="space-y-3">
                 <div className="flex items-end justify-between gap-3">
-                  <p className="text-2xl font-bold tabular-nums text-white">
+                  <p className="text-2xl font-bold tabular-nums text-fg">
                     {formatCurrency(budgetInput ?? 0)}
-                    <span className="ml-1 text-sm font-normal text-gray-500">/mês</span>
+                    <span className="ml-1 text-sm font-normal text-fg-muted">/mês</span>
                   </p>
                   {available > 0 && (
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-fg-muted">
                       {Math.round(((budgetInput ?? 0) / available) * 100)}% da sobra
                     </p>
                   )}
@@ -430,7 +430,7 @@ export function GoalsPage() {
                   value={budgetInput ?? 0}
                   onChange={(e) => setBudgetInput(Number(e.target.value))}
                   aria-label="Valor mensal destinado às metas"
-                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/[0.08] accent-sky-500"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-raised accent-brand"
                 />
 
                 <div className="flex flex-wrap gap-2">
@@ -439,7 +439,7 @@ export function GoalsPage() {
                       key={factor}
                       type="button"
                       onClick={() => setBudgetInput(Math.round(Math.max(available, 0) * factor))}
-                      className="rounded-lg border border-surface-border bg-surface px-3 py-1.5 text-xs font-medium text-gray-400 transition-colors hover:border-sky-500/40 hover:text-white"
+                      className="rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:border-brand-soft/40 hover:text-fg"
                     >
                       {factor * 100}% da sobra
                     </button>
@@ -456,7 +456,7 @@ export function GoalsPage() {
                 </div>
 
                 {plan?.exceedsCapacity && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] p-3 text-xs text-amber-300">
+                  <div className="flex items-start gap-2 rounded-xl border border-warning/25 bg-warning-muted p-3 text-xs text-warning">
                     <AlertTriangle size={15} className="mt-px shrink-0" />
                     <span>
                       Esse valor passa da sua sobra mensal de {formatCurrency(available)}. O prazo abaixo só se
@@ -514,20 +514,20 @@ export function GoalsPage() {
           {activeGoals.length > 0 && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Card padding="sm" className="p-4">
-                <p className="flex items-center gap-1.5 text-xs text-gray-500"><Target size={13} /> Total das metas</p>
-                <p className="mt-1 text-lg font-bold tabular-nums text-white">{formatCurrency(plan?.totalTarget ?? 0)}</p>
+                <p className="flex items-center gap-1.5 text-xs text-fg-muted"><Target size={13} /> Total das metas</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-fg">{formatCurrency(plan?.totalTarget ?? 0)}</p>
               </Card>
               <Card padding="sm" className="p-4">
-                <p className="flex items-center gap-1.5 text-xs text-gray-500"><Coins size={13} /> Já guardado</p>
-                <p className="mt-1 text-lg font-bold tabular-nums text-emerald-400">{formatCurrency(plan?.totalSaved ?? 0)}</p>
+                <p className="flex items-center gap-1.5 text-xs text-fg-muted"><Coins size={13} /> Já guardado</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-positive">{formatCurrency(plan?.totalSaved ?? 0)}</p>
               </Card>
               <Card padding="sm" className="p-4">
-                <p className="flex items-center gap-1.5 text-xs text-gray-500"><Wallet size={13} /> Ainda falta</p>
-                <p className="mt-1 text-lg font-bold tabular-nums text-white">{formatCurrency(plan?.totalRemaining ?? 0)}</p>
+                <p className="flex items-center gap-1.5 text-xs text-fg-muted"><Wallet size={13} /> Ainda falta</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-fg">{formatCurrency(plan?.totalRemaining ?? 0)}</p>
               </Card>
               <Card padding="sm" className="p-4">
-                <p className="flex items-center gap-1.5 text-xs text-gray-500"><CalendarClock size={13} /> Todas concluídas em</p>
-                <p className="mt-1 text-lg font-bold text-sky-400">
+                <p className="flex items-center gap-1.5 text-xs text-fg-muted"><CalendarClock size={13} /> Todas concluídas em</p>
+                <p className="mt-1 text-lg font-bold text-brand-soft">
                   {plan?.monthsUntilAllGoals
                     ? forecastLabel(plan.monthsUntilAllGoals, plan.allGoalsForecastDate)
                     : "—"}
@@ -537,7 +537,7 @@ export function GoalsPage() {
           )}
 
           {unreachableCount > 0 && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] p-3 text-sm text-amber-300">
+            <div className="flex items-start gap-2 rounded-xl border border-warning/25 bg-warning-muted p-3 text-sm text-warning">
               <AlertTriangle size={16} className="mt-0.5 shrink-0" />
               <span>
                 {unreachableCount === 1
@@ -557,8 +557,8 @@ export function GoalsPage() {
                 className={cn(
                   "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
                   tab === value
-                    ? "bg-sky-600 text-white"
-                    : "border border-surface-border bg-surface-card text-gray-400 hover:text-white"
+                    ? "bg-brand text-brand-fg"
+                    : "border border-line bg-card text-fg-secondary hover:text-fg"
                 )}
               >
                 {label}
@@ -595,15 +595,15 @@ export function GoalsPage() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="truncate font-semibold text-white">{goal.name}</p>
+                            <p className="truncate font-semibold text-fg">{goal.name}</p>
                             {isActiveTab && <Badge variant="neutral">#{index + 1} na fila</Badge>}
                             {goal.status === "completed" && <Badge variant="income">Concluída</Badge>}
                             {goal.status === "archived" && <Badge variant="neutral">Arquivada</Badge>}
                             {isActiveTab && goal.onTrack === true && <Badge variant="income">Dentro do prazo</Badge>}
                             {isActiveTab && goal.onTrack === false && <Badge variant="expense">Fora do prazo desejado</Badge>}
                           </div>
-                          {goal.description && <p className="mt-0.5 truncate text-xs text-gray-500">{goal.description}</p>}
-                          {goal.accountName && <p className="mt-0.5 text-xs text-gray-500">Guardado em {goal.accountName}</p>}
+                          {goal.description && <p className="mt-0.5 truncate text-xs text-fg-muted">{goal.description}</p>}
+                          {goal.accountName && <p className="mt-0.5 text-xs text-fg-muted">Guardado em {goal.accountName}</p>}
                         </div>
                       </div>
 
@@ -614,7 +614,7 @@ export function GoalsPage() {
                               onClick={() => movePriority(goal, -1)}
                               disabled={index === 0}
                               aria-label={`Subir prioridade de ${goal.name}`}
-                              className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-surface-hover hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                              className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <ArrowUp size={14} />
                             </button>
@@ -622,7 +622,7 @@ export function GoalsPage() {
                               onClick={() => movePriority(goal, 1)}
                               disabled={index === listedGoals.length - 1}
                               aria-label={`Descer prioridade de ${goal.name}`}
-                              className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-surface-hover hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                              className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <ArrowDown size={14} />
                             </button>
@@ -632,14 +632,14 @@ export function GoalsPage() {
                           onClick={() => openContribution(goal)}
                           aria-label={`Registrar aporte em ${goal.name}`}
                           title="Registrar aporte"
-                          className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-emerald-500/10 hover:text-emerald-400"
+                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-positive-muted hover:text-positive"
                         >
                           <Coins size={14} />
                         </button>
                         <button
                           onClick={() => openEditGoal(goal)}
                           aria-label={`Editar ${goal.name}`}
-                          className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-surface-hover hover:text-white"
+                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
                         >
                           <Pencil size={14} />
                         </button>
@@ -647,14 +647,14 @@ export function GoalsPage() {
                           onClick={() => archiveGoal({ variables: { id: goal.id } })}
                           aria-label={goal.status === "archived" ? `Reativar ${goal.name}` : `Arquivar ${goal.name}`}
                           title={goal.status === "archived" ? "Reativar" : "Arquivar"}
-                          className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-surface-hover hover:text-white"
+                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
                         >
                           {goal.status === "archived" ? <ArchiveRestore size={14} /> : <Archive size={14} />}
                         </button>
                         <button
                           onClick={() => setDeleteGoalId(goal.id)}
                           aria-label={`Excluir ${goal.name}`}
-                          className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-500/10 hover:text-red-400"
+                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -664,29 +664,29 @@ export function GoalsPage() {
                     <div className="space-y-1.5">
                       <ProgressBar pct={goal.progressPct} color={goal.color} />
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-400">
-                          <span className="font-semibold text-white">{formatCurrency(goal.currentAmount)}</span>
+                        <span className="text-fg-secondary">
+                          <span className="font-semibold text-fg">{formatCurrency(goal.currentAmount)}</span>
                           {" de "}{formatCurrency(goal.targetAmount)}
                         </span>
-                        <span className="tabular-nums text-gray-500">{goal.progressPct.toFixed(1)}%</span>
+                        <span className="tabular-nums text-fg-muted">{goal.progressPct.toFixed(1)}%</span>
                       </div>
                     </div>
 
                     {isActiveTab && (
-                      <div className="grid grid-cols-1 gap-3 border-t border-surface-border pt-3 sm:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-3 border-t border-line pt-3 sm:grid-cols-3">
                         <div>
-                          <p className="text-[11px] uppercase tracking-wider text-gray-500">Aporte no 1º mês</p>
+                          <p className="text-[11px] uppercase tracking-wider text-fg-muted">Aporte no 1º mês</p>
                           {goal.monthlyAllocation ? (
-                            <p className="mt-0.5 font-semibold tabular-nums text-white">
+                            <p className="mt-0.5 font-semibold tabular-nums text-fg">
                               {formatCurrency(goal.monthlyAllocation)}
                               {goal.monthlyContribution != null && (
-                                <span className="ml-1 text-[11px] font-normal text-sky-400">(fixo)</span>
+                                <span className="ml-1 text-[11px] font-normal text-brand-soft">(fixo)</span>
                               )}
                             </p>
                           ) : (
                             <>
-                              <p className="mt-0.5 font-semibold text-gray-400">Na fila</p>
-                              <p className="text-[11px] text-gray-500">
+                              <p className="mt-0.5 font-semibold text-fg-secondary">Na fila</p>
+                              <p className="text-[11px] text-fg-muted">
                                 {goal.isReachable
                                   ? "começa quando as metas acima fecharem"
                                   : "nenhum valor sobra para esta meta"}
@@ -695,22 +695,22 @@ export function GoalsPage() {
                           )}
                         </div>
                         <div>
-                          <p className="text-[11px] uppercase tracking-wider text-gray-500">Previsão de conclusão</p>
-                          <p className={cn("mt-0.5 font-semibold", goal.isReachable ? "text-sky-400" : "text-amber-400")}>
+                          <p className="text-[11px] uppercase tracking-wider text-fg-muted">Previsão de conclusão</p>
+                          <p className={cn("mt-0.5 font-semibold", goal.isReachable ? "text-brand-soft" : "text-warning")}>
                             {goal.isReachable
                               ? forecastLabel(goal.monthsToComplete, goal.forecastDate)
                               : "Inalcançável com o valor atual"}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[11px] uppercase tracking-wider text-gray-500">
+                          <p className="text-[11px] uppercase tracking-wider text-fg-muted">
                             {goal.targetDate ? "Prazo desejado" : "Falta juntar"}
                           </p>
-                          <p className="mt-0.5 font-semibold tabular-nums text-gray-200">
+                          <p className="mt-0.5 font-semibold tabular-nums text-fg">
                             {goal.targetDate ? formatDate(goal.targetDate) : formatCurrency(goal.remainingAmount)}
                           </p>
                           {goal.targetDate && goal.requiredMonthly != null && (
-                            <p className="text-[11px] text-gray-500">
+                            <p className="text-[11px] text-fg-muted">
                               exige {formatCurrency(goal.requiredMonthly)}/mês
                             </p>
                           )}
@@ -721,7 +721,7 @@ export function GoalsPage() {
                     <div>
                       <button
                         onClick={() => setExpandedGoal(expanded ? null : goal.id)}
-                        className="flex items-center gap-1 text-xs font-medium text-gray-400 transition-colors hover:text-white"
+                        className="flex items-center gap-1 text-xs font-medium text-fg-secondary transition-colors hover:text-fg"
                       >
                         {goal.contributions.length} aporte(s)
                         <ChevronDown size={13} className={cn("transition-transform", expanded && "rotate-180")} />
@@ -729,29 +729,29 @@ export function GoalsPage() {
                       {expanded && (
                         <div className="mt-2 space-y-1.5">
                           {goal.initialAmount > 0 && (
-                            <div className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-2 text-xs">
-                              <span className="text-gray-400">Valor inicial informado na criação</span>
-                              <span className="tabular-nums text-gray-300">{formatCurrency(goal.initialAmount)}</span>
+                            <div className="flex items-center justify-between rounded-lg bg-hover/50 px-3 py-2 text-xs">
+                              <span className="text-fg-secondary">Valor inicial informado na criação</span>
+                              <span className="tabular-nums text-fg-secondary">{formatCurrency(goal.initialAmount)}</span>
                             </div>
                           )}
                           {goal.contributions.length === 0 && goal.initialAmount === 0 && (
-                            <p className="text-xs text-gray-500">Nenhum aporte registrado ainda.</p>
+                            <p className="text-xs text-fg-muted">Nenhum aporte registrado ainda.</p>
                           )}
                           {goal.contributions.map((contribution) => (
-                            <div key={contribution.id} className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-3 py-2 text-xs">
-                              <span className="min-w-0 truncate text-gray-400">
+                            <div key={contribution.id} className="flex items-center justify-between gap-2 rounded-lg bg-hover/50 px-3 py-2 text-xs">
+                              <span className="min-w-0 truncate text-fg-secondary">
                                 {formatDate(contribution.date)}
                                 {contribution.accountName ? ` · ${contribution.accountName}` : ""}
                                 {contribution.notes ? ` · ${contribution.notes}` : ""}
                               </span>
                               <span className="flex shrink-0 items-center gap-2">
-                                <span className={cn("tabular-nums", contribution.amount >= 0 ? "text-emerald-400" : "text-red-400")}>
+                                <span className={cn("tabular-nums", contribution.amount >= 0 ? "text-positive" : "text-negative")}>
                                   {formatCurrency(contribution.amount)}
                                 </span>
                                 <button
                                   onClick={() => deleteContribution({ variables: { id: contribution.id } })}
                                   aria-label="Remover aporte"
-                                  className="rounded p-1 text-gray-600 transition-colors hover:bg-red-500/10 hover:text-red-400"
+                                  className="rounded p-1 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
                                 >
                                   <Trash2 size={12} />
                                 </button>
@@ -805,7 +805,7 @@ export function GoalsPage() {
           </div>
           <Select label="Conta onde o dinheiro fica" options={accountOptions} {...goalForm.register("accountId")} />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-gray-300">Cor</label>
+            <label className="text-sm font-medium text-fg-secondary">Cor</label>
             <div className="flex flex-wrap gap-2">
               {COLOR_OPTIONS.map((color) => (
                 <button
@@ -814,7 +814,7 @@ export function GoalsPage() {
                   onClick={() => goalForm.setValue("color", color, { shouldDirty: true })}
                   aria-label={`Cor ${color}`}
                   aria-pressed={selectedColor === color}
-                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-surface"
+                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-soft focus:ring-offset-2 focus:ring-offset-canvas"
                   style={{
                     backgroundColor: color,
                     outline: selectedColor === color ? `2px solid ${color}` : "none",
@@ -860,7 +860,7 @@ export function GoalsPage() {
 
       {/* ── Modal de exclusão ─────────────────────────────────────────────── */}
       <Modal open={!!deleteGoalId} onClose={() => setDeleteGoalId(null)} title="Excluir meta" size="sm" closeOnBackdropClick={false}>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-fg-secondary">
           Tem certeza? Os aportes registrados nesta meta também serão removidos.
         </p>
         <div className="mt-4 flex justify-end gap-3">

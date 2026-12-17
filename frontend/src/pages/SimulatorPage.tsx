@@ -17,12 +17,9 @@ import { CREDIT_CARDS_QUERY, ALL_INVOICES_QUERY } from "@/graphql/queries/credit
 import { DASHBOARD_SUMMARY_QUERY } from "@/graphql/queries/transactions";
 import { cn, formatCurrency, formatDate, formatMonthYear, roundMoney, addMonths, todayISO } from "@/lib/utils";
 import type { Account, CreditCard, DashboardSummary, InvoiceWithCard } from "@/types";
+import { chartTheme, tokenRgb } from "@/lib/theme";
 
-const TOOLTIP_STYLE = {
-  contentStyle: { background: "#13131f", border: "1px solid #2a2a3a", borderRadius: "8px", fontSize: "12px" },
-  labelStyle: { color: "#fff" },
-  itemStyle: { color: "#a0a0b0" },
-};
+const TOOLTIP_STYLE = chartTheme().tooltip;
 
 type Mode = "income" | "card";
 
@@ -35,47 +32,47 @@ function MonthProjection({ date, impact, summary, openingBalance, loading, error
     <Card className="min-w-0">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold text-white">Projeção do mês</p>
-          <p className="mt-0.5 text-xs capitalize text-gray-500">{formatMonthYear(date.slice(0, 7))}</p>
+          <p className="text-sm font-semibold text-fg">Projeção do mês</p>
+          <p className="mt-0.5 text-xs capitalize text-fg-muted">{formatMonthYear(date.slice(0, 7))}</p>
         </div>
-        <span className={cn("rounded-lg px-2.5 py-1 text-xs font-semibold", impact === 0 ? "bg-white/5 text-gray-500" : impact > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400")}>
+        <span className={cn("rounded-lg px-2.5 py-1 text-xs font-semibold", impact === 0 ? "bg-raised text-fg-muted" : impact > 0 ? "bg-positive-muted text-positive" : "bg-negative-muted text-negative")}>
           {impact === 0 ? "Sem parcela" : <>{impact > 0 ? "+ " : "− "}{formatCurrency(Math.abs(impact))}</>}
         </span>
       </div>
       {loading && !summary ? (
-        <div className="space-y-3"><div className="h-5 animate-pulse rounded bg-surface" /><div className="h-28 animate-pulse rounded bg-surface" /></div>
+        <div className="space-y-3"><div className="h-5 animate-pulse rounded bg-canvas" /><div className="h-28 animate-pulse rounded bg-canvas" /></div>
       ) : error || !summary ? (
-        <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-sm text-red-300">
+        <div className="rounded-xl border border-negative/20 bg-negative-muted p-4 text-sm text-negative">
           Não foi possível carregar a projeção deste mês. Tente selecionar o mês novamente.
         </div>
       ) : (
         <div>
-          <div className="flex items-center justify-between border-b border-surface-border pb-3">
-            <span className="text-sm text-gray-300">{openingBalance === summary?.totalBalance ? "Saldo atual em contas" : "Saldo trazido do mês anterior"}</span>
-            <span className="text-sm font-semibold text-white">{formatCurrency(openingBalance ?? 0)}</span>
+          <div className="flex items-center justify-between border-b border-line pb-3">
+            <span className="text-sm text-fg-secondary">{openingBalance === summary?.totalBalance ? "Saldo atual em contas" : "Saldo trazido do mês anterior"}</span>
+            <span className="text-sm font-semibold text-fg">{formatCurrency(openingBalance ?? 0)}</span>
           </div>
           <div className="flex flex-col gap-4 py-4 sm:flex-row sm:gap-0">
             <div className="flex-1 space-y-2">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-emerald-500/70">O que ainda entra</p>
-              <ProjectionRow color="bg-emerald-400" label="Receitas agendadas" value={summary?.futureIncomeAmount ?? 0} positive />
-              <ProjectionRow color="bg-violet-400" label="Recorrências (salário etc.)" value={summary?.recurrenceIncomeAmount ?? 0} positive />
-              <ProjectionRow color="bg-amber-400" label="Cobranças a receber" value={summary?.monthReceivable ?? 0} positive />
-              {impact > 0 && <ProjectionRow color="bg-sky-400" label="Recebimento simulado" value={impact} positive highlight />}
-              <div className="mt-1 flex items-center justify-between border-t border-surface-border/60 pt-2"><span className="text-xs font-semibold text-gray-400">Total de entradas</span><span className="text-sm font-bold text-emerald-400">+ {formatCurrency(simulatedIncome)}</span></div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-positive">O que ainda entra</p>
+              <ProjectionRow color="bg-positive" label="Receitas agendadas" value={summary?.futureIncomeAmount ?? 0} positive />
+              <ProjectionRow color="bg-brand-soft" label="Recorrências (salário etc.)" value={summary?.recurrenceIncomeAmount ?? 0} positive />
+              <ProjectionRow color="bg-info" label="Cobranças a receber" value={summary?.monthReceivable ?? 0} positive />
+              {impact > 0 && <ProjectionRow color="bg-brand-soft" label="Recebimento simulado" value={impact} positive highlight />}
+              <div className="mt-1 flex items-center justify-between border-t border-line/60 pt-2"><span className="text-xs font-semibold text-fg-secondary">Total de entradas</span><span className="text-sm font-bold text-positive">+ {formatCurrency(simulatedIncome)}</span></div>
             </div>
-            <div className="hidden w-px bg-surface-border sm:mx-6 sm:block" /><div className="h-px bg-surface-border sm:hidden" />
+            <div className="hidden w-px bg-line sm:mx-6 sm:block" /><div className="h-px bg-line sm:hidden" />
             <div className="flex-1 space-y-2">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-red-500/70">O que ainda sai</p>
-              <ProjectionRow color="bg-orange-400" label="Faturas de cartão" value={summary?.pendingInvoicesAmount ?? 0} />
-              <ProjectionRow color="bg-red-400" label="Boletos" value={roundMoney((summary?.futureExpensesAmount ?? 0) + (summary?.recurrenceExpensesAmount ?? 0))} />
-              <ProjectionRow color="bg-violet-400" label="Recorrências no crédito não lançadas" value={summary?.recurrenceCreditPendingAmount ?? 0} />
-              {impact < 0 && <ProjectionRow color="bg-sky-400" label="Parcela simulada" value={Math.abs(impact)} highlight />}
-              <div className="mt-1 flex items-center justify-between border-t border-surface-border/60 pt-2"><span className="text-xs font-semibold text-gray-400">Total de saídas</span><span className="text-sm font-bold text-red-400">− {formatCurrency(simulatedOut)}</span></div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-negative">O que ainda sai</p>
+              <ProjectionRow color="bg-warning" label="Faturas de cartão" value={summary?.pendingInvoicesAmount ?? 0} />
+              <ProjectionRow color="bg-negative" label="Boletos" value={roundMoney((summary?.futureExpensesAmount ?? 0) + (summary?.recurrenceExpensesAmount ?? 0))} />
+              <ProjectionRow color="bg-brand-soft" label="Recorrências no crédito não lançadas" value={summary?.recurrenceCreditPendingAmount ?? 0} />
+              {impact < 0 && <ProjectionRow color="bg-brand-soft" label="Parcela simulada" value={Math.abs(impact)} highlight />}
+              <div className="mt-1 flex items-center justify-between border-t border-line/60 pt-2"><span className="text-xs font-semibold text-fg-secondary">Total de saídas</span><span className="text-sm font-bold text-negative">− {formatCurrency(simulatedOut)}</span></div>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-surface-border pt-3">
-            <div><span className="text-sm font-semibold text-gray-200">Saldo estimado fim do mês</span><p className="text-[11px] text-gray-600">{impact === 0 ? "Neste mês não há parcela simulada" : "Já inclui a parcela simulada deste mês"}</p></div>
-            <span className={cn("text-lg font-bold", after >= 0 ? "text-sky-300" : "text-red-400")}>{formatCurrency(after)}</span>
+          <div className="flex items-center justify-between border-t border-line pt-3">
+            <div><span className="text-sm font-semibold text-fg">Saldo estimado fim do mês</span><p className="text-[11px] text-fg-muted">{impact === 0 ? "Neste mês não há parcela simulada" : "Já inclui a parcela simulada deste mês"}</p></div>
+            <span className={cn("text-lg font-bold", after >= 0 ? "text-brand-soft" : "text-negative")}>{formatCurrency(after)}</span>
           </div>
         </div>
       )}
@@ -84,7 +81,7 @@ function MonthProjection({ date, impact, summary, openingBalance, loading, error
 }
 
 function ProjectionRow({ color, label, value, positive = false, highlight = false }: { color: string; label: string; value: number; positive?: boolean; highlight?: boolean }) {
-  return <div className={cn("flex items-center justify-between gap-3", highlight && "rounded-lg bg-sky-500/5 px-2 py-1")}><span className="flex items-center gap-2 text-xs text-gray-500"><span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", color)} />{label}</span><span className={cn("whitespace-nowrap text-sm font-medium", positive ? "text-emerald-400" : "text-red-400")}>{positive ? "+ " : "− "}{formatCurrency(value)}</span></div>;
+  return <div className={cn("flex items-center justify-between gap-3", highlight && "rounded-lg bg-brand-muted px-2 py-1")}><span className="flex items-center gap-2 text-xs text-fg-muted"><span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", color)} />{label}</span><span className={cn("whitespace-nowrap text-sm font-medium", positive ? "text-positive" : "text-negative")}>{positive ? "+ " : "− "}{formatCurrency(value)}</span></div>;
 }
 
 function ProjectionTimeline({ items }: { items: Array<{ key: string; date: string; impact: number }> }) {
@@ -135,15 +132,15 @@ function ProjectionTimeline({ items }: { items: Array<{ key: string; date: strin
   return (
     <div className="space-y-3 lg:col-span-2">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div><h2 className="text-base font-semibold text-white">Projeção dos próximos meses</h2><p className="mt-1 text-xs text-gray-500">A mesma projeção do Dashboard, incluindo a parcela simulada em cada mês.</p></div>
+        <div><h2 className="text-base font-semibold text-fg">Projeção dos próximos meses</h2><p className="mt-1 text-xs text-fg-muted">A mesma projeção do Dashboard, incluindo a parcela simulada em cada mês.</p></div>
         <div className="flex items-center gap-2">
-          <button type="button" aria-label="Mês anterior" disabled={safeIndex === 0} onClick={() => setSelected((v) => Math.max(0, v - 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-gray-400 hover:text-white disabled:opacity-30"><ChevronLeft size={16} /></button>
-          <span className="min-w-[130px] text-center text-sm font-semibold capitalize text-white">{formatMonthYear(item.date.slice(0, 7))}</span>
-          <button type="button" aria-label="Próximo mês" disabled={safeIndex === items.length - 1} onClick={() => setSelected((v) => Math.min(items.length - 1, v + 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-gray-400 hover:text-white disabled:opacity-30"><ChevronRight size={16} /></button>
+          <button type="button" aria-label="Mês anterior" disabled={safeIndex === 0} onClick={() => setSelected((v) => Math.max(0, v - 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-secondary hover:text-fg disabled:opacity-30"><ChevronLeft size={16} /></button>
+          <span className="min-w-[130px] text-center text-sm font-semibold capitalize text-fg">{formatMonthYear(item.date.slice(0, 7))}</span>
+          <button type="button" aria-label="Próximo mês" disabled={safeIndex === items.length - 1} onClick={() => setSelected((v) => Math.min(items.length - 1, v + 1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-secondary hover:text-fg disabled:opacity-30"><ChevronRight size={16} /></button>
         </div>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {items.map((month, index) => <button key={month.key} type="button" onClick={() => setSelected(index)} className={cn("shrink-0 rounded-lg border px-3 py-1.5 text-xs capitalize transition-colors", index === safeIndex ? "border-sky-500/50 bg-sky-500/10 text-sky-300" : "border-surface-border text-gray-500 hover:text-gray-300")}>{formatMonthYear(month.date.slice(0, 7))}</button>)}
+        {items.map((month, index) => <button key={month.key} type="button" onClick={() => setSelected(index)} className={cn("shrink-0 rounded-lg border px-3 py-1.5 text-xs capitalize transition-colors", index === safeIndex ? "border-brand-soft/50 bg-brand-muted text-brand-soft" : "border-line text-fg-muted hover:text-fg-secondary")}>{formatMonthYear(month.date.slice(0, 7))}</button>)}
       </div>
       <MonthProjection key={item.key} date={item.date} impact={item.impact} summary={summaries[item.key]} openingBalance={openingBalances[safeIndex]} loading={loading} error={error} />
     </div>
@@ -182,18 +179,18 @@ export function SimulatorPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Simulador</h1>
-        <p className="mt-1 text-sm text-gray-400">
+        <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Simulador</h1>
+        <p className="mt-1 text-sm text-fg-secondary">
           Veja o impacto de um recebimento ou de uma compra parcelada antes de decidir — nada aqui é salvo.
         </p>
       </div>
 
-      <div className="inline-flex rounded-lg border border-surface-border bg-surface-card p-1">
+      <div className="inline-flex rounded-lg border border-line bg-card p-1">
         <button
           onClick={() => setMode("income")}
           className={cn(
             "flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
-            mode === "income" ? "bg-sky-600 text-white" : "text-gray-400 hover:text-white"
+            mode === "income" ? "bg-brand text-brand-fg" : "text-fg-secondary hover:text-fg"
           )}
         >
           <Wallet size={15} /> Recebimento parcelado
@@ -202,7 +199,7 @@ export function SimulatorPage() {
           onClick={() => setMode("card")}
           className={cn(
             "flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
-            mode === "card" ? "bg-sky-600 text-white" : "text-gray-400 hover:text-white"
+            mode === "card" ? "bg-brand text-brand-fg" : "text-fg-secondary hover:text-fg"
           )}
         >
           <CardIcon size={15} /> Parcelamento no cartão
@@ -263,7 +260,7 @@ function IncomeSimulator() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card>
-        <h2 className="mb-4 text-sm font-semibold text-white">Dados do recebimento</h2>
+        <h2 className="mb-4 text-sm font-semibold text-fg">Dados do recebimento</h2>
         <form className="space-y-3">
           <Input
             label="Valor total (R$)"
@@ -299,7 +296,7 @@ function IncomeSimulator() {
       <div className="space-y-5">
         {!account || schedule.length === 0 ? (
           <Card className="flex h-full min-h-[220px] items-center justify-center">
-            <p className="px-4 text-center text-sm text-gray-500">
+            <p className="px-4 text-center text-sm text-fg-muted">
               Preencha o valor, as parcelas e a conta para ver a simulação.
             </p>
           </Card>
@@ -307,43 +304,43 @@ function IncomeSimulator() {
           <>
             <Card>
               <div className="mb-1 flex items-center justify-between">
-                <p className="text-xs text-gray-500">Saldo atual — {account.name}</p>
-                <p className="text-sm font-semibold text-white">{formatCurrency(account.currentBalance)}</p>
+                <p className="text-xs text-fg-muted">Saldo atual — {account.name}</p>
+                <p className="text-sm font-semibold text-fg">{formatCurrency(account.currentBalance)}</p>
               </div>
               <div className="mb-4 flex items-center justify-between">
-                <p className="text-xs text-gray-500">Saldo após receber tudo</p>
-                <p className="text-sm font-bold text-emerald-400">{formatCurrency(finalBalance ?? 0)}</p>
+                <p className="text-xs text-fg-muted">Saldo após receber tudo</p>
+                <p className="text-sm font-bold text-positive">{formatCurrency(finalBalance ?? 0)}</p>
               </div>
               <ResponsiveContainer width="100%" height={160}>
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a3a" />
-                  <XAxis dataKey="month" tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
-                  <YAxis tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme().grid} />
+                  <XAxis dataKey="month" tick={{ ...chartTheme().axisTick, fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
+                  <YAxis tick={{ ...chartTheme().axisTick, fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                   <Tooltip {...TOOLTIP_STYLE} formatter={(v: number) => formatCurrency(v)} labelFormatter={(v) => formatMonthYear(String(v))} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="atual" name="Saldo atual" stroke="#6b7280" strokeDasharray="4 4" dot={false} />
-                  <Line type="monotone" dataKey="simulado" name="Saldo simulado" stroke="#10b981" strokeWidth={2} dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="atual" name="Saldo atual" stroke={tokenRgb("fg-muted")} strokeDasharray="4 4" dot={false} />
+                  <Line type="monotone" dataKey="simulado" name="Saldo simulado" stroke={tokenRgb("positive")} strokeWidth={2} dot={{ r: 3 }} />
                 </LineChart>
               </ResponsiveContainer>
-              <p className="mt-2 text-[11px] text-gray-600">
+              <p className="mt-2 text-[11px] text-fg-muted">
                 Considera só este recebimento somado ao saldo atual de {account.name} — não inclui outras contas, recorrências ou faturas.
               </p>
             </Card>
 
             <Card padding="none" className="overflow-hidden">
-              <div className="border-b border-surface-border px-4 py-3">
-                <p className="text-sm font-semibold text-white">Parcelas</p>
+              <div className="border-b border-line px-4 py-3">
+                <p className="text-sm font-semibold text-fg">Parcelas</p>
               </div>
-              <div className="divide-y divide-surface-border/60">
+              <div className="divide-y divide-line/60">
                 {schedule.map((s) => (
                   <div key={s.number} className="flex items-center justify-between px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/15 text-[11px] font-semibold text-sky-400">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-muted text-[11px] font-semibold text-brand-soft">
                         {s.number}
                       </span>
-                      <span className="text-xs text-gray-400">{formatDate(s.date)}</span>
+                      <span className="text-xs text-fg-secondary">{formatDate(s.date)}</span>
                     </div>
-                    <span className="text-sm font-semibold text-white tabular-nums">{formatCurrency(s.amount)}</span>
+                    <span className="text-sm font-semibold text-fg tabular-nums">{formatCurrency(s.amount)}</span>
                   </div>
                 ))}
               </div>
@@ -443,7 +440,7 @@ function CardSimulator() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <Card>
-        <h2 className="mb-4 text-sm font-semibold text-white">Dados da compra</h2>
+        <h2 className="mb-4 text-sm font-semibold text-fg">Dados da compra</h2>
         <form className="space-y-3">
           <Select
             label="Cartão"
@@ -479,71 +476,71 @@ function CardSimulator() {
       <div className="space-y-5">
         {!card || schedule.length === 0 ? (
           <Card className="flex h-full min-h-[220px] items-center justify-center">
-            <p className="px-4 text-center text-sm text-gray-500">
+            <p className="px-4 text-center text-sm text-fg-muted">
               Selecione o cartão, o valor e as parcelas para ver a simulação.
             </p>
           </Card>
         ) : (
           <>
             <Card>
-              <p className="mb-3 text-sm font-semibold text-white">Impacto no limite</p>
-              <p className="mb-3 text-xs text-gray-500">
+              <p className="mb-3 text-sm font-semibold text-fg">Impacto no limite</p>
+              <p className="mb-3 text-xs text-fg-muted">
                 O limite disponível cai pelo valor total da compra assim que ela é registrada — mesmo parcelada, todas
                 as parcelas já ficam reservadas nas faturas futuras.
               </p>
               <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="text-gray-500">Disponível hoje</span>
-                <span className="font-semibold text-emerald-400">{formatCurrency(card.availableLimit)}</span>
+                <span className="text-fg-muted">Disponível hoje</span>
+                <span className="font-semibold text-positive">{formatCurrency(card.availableLimit)}</span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-surface-border">
-                <div className="h-1.5 rounded-full bg-sky-500" style={{ width: `${usedPctBefore}%` }} />
+              <div className="h-1.5 overflow-hidden rounded-full bg-line">
+                <div className="h-1.5 rounded-full bg-brand" style={{ width: `${usedPctBefore}%` }} />
               </div>
               <div className="mb-2 mt-3 flex items-center justify-between text-xs">
-                <span className="text-gray-500">Disponível após a compra</span>
-                <span className={cn("font-semibold", (availableAfter ?? 0) < 0 ? "text-red-400" : "text-amber-400")}>
+                <span className="text-fg-muted">Disponível após a compra</span>
+                <span className={cn("font-semibold", (availableAfter ?? 0) < 0 ? "text-negative" : "text-warning")}>
                   {formatCurrency(availableAfter ?? 0)}
                 </span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-surface-border">
+              <div className="h-1.5 overflow-hidden rounded-full bg-line">
                 <div
-                  className={cn("h-1.5 rounded-full", usedPctAfter > 90 ? "bg-red-500" : "bg-amber-500")}
+                  className={cn("h-1.5 rounded-full", usedPctAfter > 90 ? "bg-negative" : "bg-warning")}
                   style={{ width: `${usedPctAfter}%` }}
                 />
               </div>
             </Card>
 
             <Card>
-              <p className="mb-4 text-sm font-semibold text-white">Faturas afetadas</p>
+              <p className="mb-4 text-sm font-semibold text-fg">Faturas afetadas</p>
               <ResponsiveContainer width="100%" height={180}>
                 <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a3a" />
-                  <XAxis dataKey="month" tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
-                  <YAxis tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme().grid} />
+                  <XAxis dataKey="month" tick={{ ...chartTheme().axisTick, fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
+                  <YAxis tick={{ ...chartTheme().axisTick, fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                   <Tooltip {...TOOLTIP_STYLE} formatter={(v: number) => formatCurrency(v)} labelFormatter={(v) => formatMonthYear(String(v))} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="atual" name="Fatura atual" fill="#6b7280" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="simulada" name="Fatura + parcela simulada" fill="#f97316" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="atual" name="Fatura atual" fill={tokenRgb("fg-muted")} radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="simulada" name="Fatura + parcela simulada" fill={tokenRgb("warning")} radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </Card>
 
             <Card padding="none" className="overflow-hidden">
-              <div className="border-b border-surface-border px-4 py-3">
-                <p className="text-sm font-semibold text-white">Parcelas</p>
+              <div className="border-b border-line px-4 py-3">
+                <p className="text-sm font-semibold text-fg">Parcelas</p>
               </div>
-              <div className="divide-y divide-surface-border/60">
+              <div className="divide-y divide-line/60">
                 {schedule.map((s) => (
                   <div key={s.number} className="flex items-center justify-between px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500/15 text-[11px] font-semibold text-orange-400">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-warning-muted text-[11px] font-semibold text-warning">
                         {s.number}
                       </span>
                       <div>
-                        <p className="text-xs capitalize text-gray-300">{formatMonthYear(s.ym)}</p>
-                        <p className="text-[11px] text-gray-600">vence {formatDate(s.dueDate)}</p>
+                        <p className="text-xs capitalize text-fg-secondary">{formatMonthYear(s.ym)}</p>
+                        <p className="text-[11px] text-fg-muted">vence {formatDate(s.dueDate)}</p>
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-white tabular-nums">{formatCurrency(s.amount)}</span>
+                    <span className="text-sm font-semibold text-fg tabular-nums">{formatCurrency(s.amount)}</span>
                   </div>
                 ))}
               </div>

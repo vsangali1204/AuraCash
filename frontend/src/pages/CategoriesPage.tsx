@@ -146,8 +146,8 @@ export function CategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Categorias</h1>
-          <p className="mt-1 text-sm text-gray-400">{allCategories.length} categorias cadastradas</p>
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Categorias</h1>
+          <p className="mt-1 text-sm text-fg-secondary">{allCategories.length} categorias cadastradas</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           {allCategories.length === 0 && (
@@ -173,8 +173,8 @@ export function CategoriesPage() {
             onClick={() => setFilter(tab.value)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               filter === tab.value
-                ? "bg-sky-600 text-white"
-                : "bg-surface-card text-gray-400 hover:text-white border border-surface-border"
+                ? "bg-brand text-brand-fg"
+                : "bg-card text-fg-secondary hover:text-fg border border-line"
             }`}
           >
             {tab.label}
@@ -185,13 +185,13 @@ export function CategoriesPage() {
       {loading ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-16 animate-pulse rounded-xl bg-surface-card" />
+            <div key={i} className="h-16 animate-pulse rounded-xl bg-card" />
           ))}
         </div>
       ) : categories.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-16">
-          <Tag size={40} className="text-gray-600" />
-          <p className="text-sm text-gray-500">Nenhuma categoria cadastrada.</p>
+          <Tag size={40} className="text-fg-muted" />
+          <p className="text-sm text-fg-muted">Nenhuma categoria cadastrada.</p>
           <div className="flex gap-2">
             <Button onClick={createDefaults} variant="secondary" loading={creatingDefaults}>
               Criar categorias padrão
@@ -206,7 +206,7 @@ export function CategoriesPage() {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-card p-4"
+              className="flex items-center justify-between rounded-xl border border-line bg-card p-4"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <div
@@ -216,7 +216,7 @@ export function CategoriesPage() {
                   {cat.name[0].toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-white">{cat.name}</p>
+                  <p className="truncate text-sm font-medium text-fg">{cat.name}</p>
                   <Badge
                     variant={
                       cat.categoryType === "income"
@@ -234,14 +234,14 @@ export function CategoriesPage() {
                 <button
                   onClick={() => openEdit(cat)}
                   aria-label={`Editar ${cat.name}`}
-                  className="rounded-lg p-2 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors"
+                  className="rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
                 >
                   <Pencil size={14} />
                 </button>
                 <button
                   onClick={() => setDeleteId(cat.id)}
                   aria-label={`Excluir ${cat.name}`}
-                  className="rounded-lg p-2 text-gray-500 hover:bg-red-500/10 hover:text-red-400 transition-colors"
+                  className="rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
                 >
                   <Trash2 size={14} />
                 </button>
@@ -263,7 +263,7 @@ export function CategoriesPage() {
           <Input label="Nome" placeholder="Ex: Alimentação" error={errors.name?.message} {...register("name")} />
           <Select label="Tipo" options={CATEGORY_TYPE_OPTIONS} {...register("categoryType")} />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-gray-300">Cor</label>
+            <label className="text-sm font-medium text-fg-secondary">Cor</label>
             <div className="flex flex-wrap gap-2">
               {COLOR_OPTIONS.map((color) => (
                 <button
@@ -272,7 +272,7 @@ export function CategoriesPage() {
                   onClick={() => setValue("color", color)}
                   aria-label={`Cor ${color}`}
                   aria-pressed={selectedColor === color}
-                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-surface"
+                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-soft focus:ring-offset-2 focus:ring-offset-canvas"
                   style={{
                     backgroundColor: color,
                     outline: selectedColor === color ? `2px solid ${color}` : "none",
@@ -295,7 +295,7 @@ export function CategoriesPage() {
 
       {/* Delete confirmation */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir categoria" size="sm" closeOnBackdropClick={false}>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-fg-secondary">
           Tem certeza que deseja excluir esta categoria? Os lançamentos vinculados ficarão sem
           categoria.
         </p>
