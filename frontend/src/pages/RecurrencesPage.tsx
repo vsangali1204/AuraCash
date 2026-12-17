@@ -208,8 +208,8 @@ export function RecurrencesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Recorrências</h1>
-          <p className="mt-1 text-sm text-gray-400">
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Recorrências</h1>
+          <p className="mt-1 text-sm text-fg-secondary">
             {allRecurrences.filter((r) => r.isActive).length} ativa(s) de {allRecurrences.length} total
           </p>
         </div>
@@ -231,32 +231,32 @@ export function RecurrencesPage() {
       <div className="flex gap-2">
         {([["all", "Todas"], ["active", "Ativas"], ["inactive", "Pausadas"]] as const).map(([v, l]) => (
           <button key={v} onClick={() => setFilter(v)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${filter === v ? "bg-sky-600 text-white" : "border border-surface-border bg-surface-card text-gray-400 hover:text-white"}`}>{l}</button>
+            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${filter === v ? "bg-brand text-brand-fg" : "border border-line bg-card text-fg-secondary hover:text-fg"}`}>{l}</button>
         ))}
       </div>
 
       {loading ? (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {[...Array(4)].map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-surface-card" />)}
+          {[...Array(4)].map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-card" />)}
         </div>
       ) : recurrences.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-16">
-          <RefreshCw size={40} className="text-gray-600" />
-          <p className="text-sm text-gray-500">Nenhuma recorrência {filter !== "all" ? "nessa categoria" : "cadastrada"}.</p>
+          <RefreshCw size={40} className="text-fg-muted" />
+          <p className="text-sm text-fg-muted">Nenhuma recorrência {filter !== "all" ? "nessa categoria" : "cadastrada"}.</p>
           {filter === "all" && <Button onClick={openCreate}><Plus size={16} /> Nova recorrência</Button>}
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {recurrences.map((rec) => (
-            <div key={rec.id} className={`rounded-xl border bg-surface-card p-4 transition-colors ${rec.isActive ? "border-surface-border" : "border-surface-border opacity-60"}`}>
+            <div key={rec.id} className={`rounded-xl border bg-card p-4 transition-colors ${rec.isActive ? "border-line" : "border-line opacity-60"}`}>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex min-w-0 items-start gap-3">
-                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${rec.recurrenceType === "income" ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"}`}>
+                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${rec.recurrenceType === "income" ? "bg-positive-muted text-positive" : "bg-negative-muted text-negative"}`}>
                     <RefreshCw size={16} />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-white">{rec.description}</p>
-                    <p className="truncate text-xs text-gray-500">
+                    <p className="truncate font-medium text-fg">{rec.description}</p>
+                    <p className="truncate text-xs text-fg-muted">
                       {rec.accountName} · {PAYMENT_METHOD_LABELS[rec.paymentMethod]} ·{" "}
                       {rec.useBusinessDay ? `${rec.dayOfMonth}º dia útil` : `Dia ${rec.dayOfMonth}`}
                     </p>
@@ -268,7 +268,7 @@ export function RecurrencesPage() {
                     disabled={reprocessing}
                     aria-label="Reprocessar lançamento deste mês"
                     title="Reprocessar lançamento deste mês"
-                    className="rounded-lg p-1.5 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <RotateCcw size={14} />
                   </button>
@@ -276,12 +276,12 @@ export function RecurrencesPage() {
                     onClick={() => toggleRec({ variables: { id: rec.id } })}
                     disabled={toggling}
                     aria-label={rec.isActive ? "Pausar recorrência" : "Retomar recorrência"}
-                    className="rounded-lg p-1.5 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {rec.isActive ? <Pause size={14} /> : <Play size={14} />}
                   </button>
-                  <button onClick={() => openEdit(rec)} aria-label={`Editar ${rec.description}`} className="rounded-lg p-1.5 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors"><Pencil size={14} /></button>
-                  <button onClick={() => setDeleteId(rec.id)} aria-label={`Excluir ${rec.description}`} className="rounded-lg p-1.5 text-gray-500 hover:bg-red-500/10 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
+                  <button onClick={() => openEdit(rec)} aria-label={`Editar ${rec.description}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
+                  <button onClick={() => setDeleteId(rec.id)} aria-label={`Excluir ${rec.description}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
                 </div>
               </div>
 
@@ -294,24 +294,24 @@ export function RecurrencesPage() {
                     <Badge variant="neutral">{rec.categoryName}</Badge>
                   )}
                   {rec.automatic
-                    ? <Badge variant="neutral" className="text-sky-400 border-sky-500/30">Automático</Badge>
-                    : <Badge variant="neutral" className="text-amber-400 border-amber-500/30">Confirmação</Badge>
+                    ? <Badge variant="neutral" className="text-brand-soft border-brand-soft/30">Automático</Badge>
+                    : <Badge variant="neutral" className="text-warning border-warning/30">Confirmação</Badge>
                   }
                   {rec.isReceivable && (
-                    <Badge variant="neutral" className="text-amber-400 border-amber-500/30">
+                    <Badge variant="neutral" className="text-warning border-warning/30">
                       A receber{rec.debtorName ? ` · ${rec.debtorName}` : ""}
                     </Badge>
                   )}
                   {!rec.isActive && <Badge variant="neutral">Pausada</Badge>}
                 </div>
-                <p className={cn("shrink-0 text-lg font-bold tabular-nums", rec.recurrenceType === "income" ? "text-emerald-400" : "text-red-400")}>
+                <p className={cn("shrink-0 text-lg font-bold tabular-nums", rec.recurrenceType === "income" ? "text-positive" : "text-negative")}>
                   {formatCurrency(rec.amount)}
                 </p>
               </div>
 
               {rec.nextExecutionDate && rec.isActive && (
-                <p className="mt-2 text-xs text-gray-500">
-                  Próxima execução: <span className="text-sky-400">{formatDate(rec.nextExecutionDate)}</span>
+                <p className="mt-2 text-xs text-fg-muted">
+                  Próxima execução: <span className="text-brand-soft">{formatDate(rec.nextExecutionDate)}</span>
                 </p>
               )}
             </div>
@@ -340,19 +340,19 @@ export function RecurrencesPage() {
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
-              <input type="checkbox" id="useBusinessDay" className="h-4 w-4 rounded border-surface-border bg-surface-card accent-sky-500" {...register("useBusinessDay")} />
-              <label htmlFor="useBusinessDay" className="text-sm text-gray-300">Usar N-ésimo dia útil do mês</label>
+              <input type="checkbox" id="useBusinessDay" className="h-4 w-4 rounded border-line bg-card accent-brand" {...register("useBusinessDay")} />
+              <label htmlFor="useBusinessDay" className="text-sm text-fg-secondary">Usar N-ésimo dia útil do mês</label>
             </div>
             <div className="flex items-center gap-2">
-              <input type="checkbox" id="automatic" className="h-4 w-4 rounded border-surface-border bg-surface-card accent-sky-500" {...register("automatic")} />
-              <label htmlFor="automatic" className="text-sm text-gray-300">
-                Automático <span className="text-gray-500">(efetiva direto no saldo, sem pedir confirmação)</span>
+              <input type="checkbox" id="automatic" className="h-4 w-4 rounded border-line bg-card accent-brand" {...register("automatic")} />
+              <label htmlFor="automatic" className="text-sm text-fg-secondary">
+                Automático <span className="text-fg-muted">(efetiva direto no saldo, sem pedir confirmação)</span>
               </label>
             </div>
             <div className="flex items-center gap-2">
-              <input type="checkbox" id="isReceivable" className="h-4 w-4 rounded border-surface-border bg-surface-card accent-amber-500" {...register("isReceivable")} />
-              <label htmlFor="isReceivable" className="text-sm text-gray-300">
-                É uma cobrança <span className="text-gray-500">(os lançamentos gerados entram em "A Receber")</span>
+              <input type="checkbox" id="isReceivable" className="h-4 w-4 rounded border-line bg-card accent-warning" {...register("isReceivable")} />
+              <label htmlFor="isReceivable" className="text-sm text-fg-secondary">
+                É uma cobrança <span className="text-fg-muted">(os lançamentos gerados entram em "A Receber")</span>
               </label>
             </div>
           </div>
@@ -372,7 +372,7 @@ export function RecurrencesPage() {
 
       {/* Delete modal */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir recorrência" size="sm" closeOnBackdropClick={false}>
-        <p className="text-sm text-gray-400">Tem certeza? Os lançamentos já gerados não serão removidos.</p>
+        <p className="text-sm text-fg-secondary">Tem certeza? Os lançamentos já gerados não serão removidos.</p>
         <div className="mt-4 flex justify-end gap-3">
           <Button variant="secondary" onClick={() => setDeleteId(null)}>Cancelar</Button>
           <Button variant="danger" loading={deleting} onClick={() => deleteId && deleteRec({ variables: { id: deleteId } })}>Excluir</Button>

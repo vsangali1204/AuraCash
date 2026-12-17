@@ -127,7 +127,7 @@ export function DashboardPage() {
       {pendingCount > 0 && (
         <button
           onClick={() => setPendingModalOpen(true)}
-          className="w-full flex items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-muted px-4 py-3 text-left hover:bg-warning-muted transition-colors"
+          className="w-full flex items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-muted px-4 py-3 text-left hover:border-warning/60 transition-colors"
         >
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-warning-muted text-warning">
