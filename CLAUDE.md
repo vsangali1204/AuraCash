@@ -75,4 +75,6 @@ Em sessões do Claude Code na nuvem só funciona `gh api` (REST). `gh issue`/`gh
 - Trocar rótulo: `POST .../issues/N/labels` e `DELETE .../issues/N/labels/<nome>`.
 - Abrir PR: `gh api repos/vsangali1204/auracash/pulls -f title=... -f head=... -f base=main -f body=...`.
 
+Para textos longos (corpo de issue, PR ou comentário), grave o texto num arquivo temporário e passe com `-F body=@arquivo.md`, em vez de colocar o texto inline no comando.
+
 Todo comentário de agente no GitHub termina com a assinatura `— agente <nome> (Claude Code)`.
