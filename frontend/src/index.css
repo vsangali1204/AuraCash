@@ -33,6 +33,14 @@
   --info-muted: 17 37 61;
 
   --focus: 169 150 255;
+
+  /* Paleta categórica de gráficos (séries). */
+  --chart-1: var(--brand-soft);
+  --chart-2: var(--info);
+  --chart-3: var(--positive);
+  --chart-4: var(--warning);
+  --chart-5: 242 127 196;
+  --chart-6: var(--fg-muted);
 }
 
 @layer base {
