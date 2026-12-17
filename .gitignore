@@ -65,3 +65,6 @@ frontend/blob-report/
 
 # Artefatos do tsc -b
 *.tsbuildinfo
+
+# Cópias de trabalho temporárias dos agentes
+.claude/worktrees/

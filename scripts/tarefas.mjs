@@ -2,7 +2,7 @@
 // Executor de tarefas multiplataforma (Windows, macOS, Linux) do Cash.
 // Uso: node scripts/tarefas.mjs <tarefa>   (ou: npm run <tarefa> na raiz)
 import { spawnSync } from "node:child_process";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,6 +58,12 @@ const tasks = {
     needVenv();
     run(PY, ["-m", "pytest"], { cwd: BACKEND, env: { DATABASE_URL: TEST_DB } });
     rmSync(path.join(BACKEND, "test.db"), { force: true });
+    // testes de frontend sem navegador (ex.: tokens e contraste), se existirem
+    const scriptsDir = path.join(FRONTEND, "scripts");
+    const nodeTests = existsSync(scriptsDir)
+      ? readdirSync(scriptsDir).filter((f) => f.endsWith(".test.mjs")).map((f) => path.join("scripts", f))
+      : [];
+    if (nodeTests.length) run("node", ["--test", ...nodeTests], { cwd: FRONTEND });
   },
   e2e() {
     needVenv();
