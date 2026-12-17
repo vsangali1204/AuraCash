@@ -100,9 +100,9 @@ export function QuickTransactionModal({ open, onClose }: { open: boolean; onClos
   return (
     <Modal open={open} onClose={onClose} title="Novo lançamento" size="lg" closeOnBackdropClick={!isDirty}>
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
-        <div className="flex overflow-hidden rounded-xl border border-surface-border">
+        <div className="flex overflow-hidden rounded-xl border border-line">
           {(["expense", "income", "transfer"] as const).map((value, i) => (
-            <button key={value} type="button" onClick={() => setType(value)} className={`flex-1 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft ${i ? "border-l border-surface-border" : ""} ${type === value ? "bg-sky-500/15 text-sky-400" : "text-gray-500 hover:text-gray-300"}`}>
+            <button key={value} type="button" onClick={() => setType(value)} className={`flex-1 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft ${i ? "border-l border-line" : ""} ${type === value ? "bg-brand-muted text-brand-soft" : "text-fg-muted hover:text-fg-secondary"}`}>
               {{ expense: "Despesa", income: "Receita", transfer: "Transferência" }[value]}
             </button>
           ))}
@@ -129,10 +129,10 @@ export function QuickTransactionModal({ open, onClose }: { open: boolean; onClos
         ) : <Select label="Conta" options={accountOptions} placeholder="Selecione" {...register("accountId")} />}
         <Select label="Categoria" options={categoryOptions} {...register("categoryId")} />
         {!isTransfer && (
-          <div className="space-y-3 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
-            <label className="flex items-center gap-2 text-sm text-gray-300">
-              <input type="checkbox" className="h-4 w-4 accent-sky-500" {...register("isReceivable")} />
-              Valor a receber <span className="text-xs text-gray-500">(será reembolsado)</span>
+          <div className="space-y-3 rounded-lg border border-warning/20 bg-warning-muted p-3">
+            <label className="flex items-center gap-2 text-sm text-fg-secondary">
+              <input type="checkbox" className="h-4 w-4 accent-brand" {...register("isReceivable")} />
+              Valor a receber <span className="text-xs text-fg-muted">(será reembolsado)</span>
             </label>
             {isReceivable && <div className="grid grid-cols-1 gap-3 xs:grid-cols-2"><Input label="Devedor" {...register("debtorName")} /><Input label="Previsão" type="date" {...register("competenceDate")} /></div>}
           </div>

@@ -1,4 +1,5 @@
 import { cn, formatCurrency, formatMonthYear } from "@/lib/utils";
+import { tokenRgb } from "@/lib/theme";
 
 interface InvoiceTimelinePoint {
   ym: string;
@@ -46,15 +47,15 @@ export function InvoiceTimeline({ months, selectedYm, onSelect }: InvoiceTimelin
           height={CHART_HEIGHT}
           viewBox={`0 0 ${totalWidth} ${CHART_HEIGHT}`}
         >
-          <path d={linePath} fill="none" stroke="#38bdf8" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={linePath} fill="none" stroke={tokenRgb("brand-soft")} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           {points.map((p) => (
             <circle
               key={p.ym}
               cx={p.x}
               cy={p.y}
               r={p.ym === selectedYm ? 5 : 3.5}
-              fill={p.ym === selectedYm ? "#38bdf8" : "#0ea5e9"}
-              stroke="#0b0b14"
+              fill={p.ym === selectedYm ? tokenRgb("brand-soft") : tokenRgb("brand")}
+              stroke={tokenRgb("canvas")}
               strokeWidth={p.ym === selectedYm ? 2 : 1}
             />
           ))}
@@ -71,14 +72,14 @@ export function InvoiceTimeline({ months, selectedYm, onSelect }: InvoiceTimelin
               className={cn(
                 "shrink-0 snap-start rounded-xl border px-2 py-2.5 text-center transition-all",
                 isSelected
-                  ? "border-sky-500/50 bg-sky-500/10"
-                  : "border-surface-border bg-surface-card hover:border-sky-500/20"
+                  ? "border-brand-soft/50 bg-brand-muted"
+                  : "border-line bg-card hover:border-brand-soft/20"
               )}
             >
-              <p className={cn("text-xs capitalize", isSelected ? "text-sky-300" : "text-gray-500")}>
+              <p className={cn("text-xs capitalize", isSelected ? "text-brand-soft" : "text-fg-muted")}>
                 {formatMonthYear(m.ym)}
               </p>
-              <p className={cn("mt-1 text-sm font-bold tabular-nums", isSelected ? "text-white" : "text-gray-300")}>
+              <p className={cn("mt-1 text-sm font-bold tabular-nums", isSelected ? "text-fg" : "text-fg-secondary")}>
                 {formatCurrency(m.totalAmount)}
               </p>
             </button>

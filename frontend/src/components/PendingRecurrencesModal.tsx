@@ -85,16 +85,16 @@ export function PendingRecurrencesModal({ transactions, isOpen, onClose, dashboa
       title="Recorrências aguardando confirmação"
     >
       <div className="space-y-1 mb-4">
-        <div className="flex items-center gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2">
-          <AlertCircle size={15} className="text-amber-400 shrink-0" />
-          <p className="text-xs text-amber-300">
+        <div className="flex items-center gap-2 rounded-lg bg-warning-muted border border-warning/20 px-3 py-2">
+          <AlertCircle size={15} className="text-warning shrink-0" />
+          <p className="text-xs text-warning">
             Confirme cada lançamento antes de efetivá-lo no saldo. Você pode alterar o valor se necessário.
           </p>
         </div>
       </div>
 
       {transactions.length === 0 ? (
-        <p className="text-sm text-gray-500 text-center py-6">Nenhuma recorrência pendente.</p>
+        <p className="text-sm text-fg-muted text-center py-6">Nenhuma recorrência pendente.</p>
       ) : (
         <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
           {transactions.map((t) => {
@@ -103,16 +103,16 @@ export function PendingRecurrencesModal({ transactions, isOpen, onClose, dashboa
             return (
               <div
                 key={t.id}
-                className={`rounded-lg border border-surface-border bg-surface p-3 transition-opacity ${isLoading ? "opacity-50 pointer-events-none" : ""}`}
+                className={`rounded-lg border border-line bg-canvas p-3 transition-opacity ${isLoading ? "opacity-50 pointer-events-none" : ""}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${t.transactionType === "income" ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"}`}>
+                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${t.transactionType === "income" ? "bg-positive-muted text-positive" : "bg-negative-muted text-negative"}`}>
                       <RefreshCw size={13} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white truncate">{t.description}</p>
-                      <p className="text-xs text-gray-500">{formatDate(t.date)} · {t.account?.name ?? t.creditCard?.name ?? "—"}</p>
+                      <p className="text-sm font-medium text-fg truncate">{t.description}</p>
+                      <p className="text-xs text-fg-muted">{formatDate(t.date)} · {t.account?.name ?? t.creditCard?.name ?? "—"}</p>
                     </div>
                   </div>
 
@@ -129,7 +129,7 @@ export function PendingRecurrencesModal({ transactions, isOpen, onClose, dashboa
                   ) : (
                     <button
                       onClick={() => startEdit(t)}
-                      className={`text-sm font-semibold shrink-0 hover:opacity-70 transition-opacity ${t.transactionType === "income" ? "text-emerald-400" : "text-red-400"}`}
+                      className={`text-sm font-semibold shrink-0 hover:opacity-70 transition-opacity ${t.transactionType === "income" ? "text-positive" : "text-negative"}`}
                       title="Clique para editar o valor"
                     >
                       {formatCurrency(t.amount)}
@@ -146,7 +146,7 @@ export function PendingRecurrencesModal({ transactions, isOpen, onClose, dashboa
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                    className="text-negative hover:text-negative hover:bg-negative-muted"
                     onClick={() => handleSkip(t)}
                     disabled={isLoading}
                   >
@@ -168,7 +168,7 @@ export function PendingRecurrencesModal({ transactions, isOpen, onClose, dashboa
         </div>
       )}
 
-      <div className="mt-4 flex justify-end border-t border-surface-border pt-3">
+      <div className="mt-4 flex justify-end border-t border-line pt-3">
         <Button variant="secondary" onClick={onClose}>Fechar</Button>
       </div>
     </Modal>

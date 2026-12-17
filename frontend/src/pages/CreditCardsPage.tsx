@@ -124,18 +124,18 @@ export function CreditCardsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Cartões de Crédito</h1>
-          <p className="mt-1 text-sm text-gray-400">{cards.length} cartão(s) cadastrado(s)</p>
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Cartões de Crédito</h1>
+          <p className="mt-1 text-sm text-fg-secondary">{cards.length} cartão(s) cadastrado(s)</p>
         </div>
         <Button onClick={openCreate} className="w-full sm:w-auto"><Plus size={16} /> Novo cartão</Button>
       </div>
 
       {loading ? (
-        <div className="space-y-4">{[...Array(2)].map((_, i) => <div key={i} className="h-36 animate-pulse rounded-xl bg-surface-card" />)}</div>
+        <div className="space-y-4">{[...Array(2)].map((_, i) => <div key={i} className="h-36 animate-pulse rounded-xl bg-card" />)}</div>
       ) : cards.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-16">
-          <CardIcon size={40} className="text-gray-600" />
-          <p className="text-sm text-gray-500">Nenhum cartão cadastrado.</p>
+          <CardIcon size={40} className="text-fg-muted" />
+          <p className="text-sm text-fg-muted">Nenhum cartão cadastrado.</p>
           <Button onClick={openCreate}><Plus size={16} /> Adicionar cartão</Button>
         </Card>
       ) : (
@@ -150,49 +150,49 @@ export function CreditCardsPage() {
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-600/20">
-                        <CardIcon size={20} className="text-sky-400" />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-muted">
+                        <CardIcon size={20} className="text-brand-soft" />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-white">{card.name}</p>
-                        <p className="truncate text-xs text-gray-500">
+                        <p className="truncate font-semibold text-fg">{card.name}</p>
+                        <p className="truncate text-xs text-fg-muted">
                           {CREDIT_CARD_BRAND_LABELS[card.brand]} · Fecha dia {card.closingDay} · Vence dia {card.dueDay}
                         </p>
                       </div>
                     </div>
                     <div className="flex shrink-0 gap-1">
-                      <button onClick={() => openEdit(card)} aria-label={`Editar ${card.name}`} className="rounded-lg p-1.5 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors"><Pencil size={14} /></button>
-                      <button onClick={() => setDeleteId(card.id)} aria-label={`Excluir ${card.name}`} className="rounded-lg p-1.5 text-gray-500 hover:bg-red-500/10 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
+                      <button onClick={() => openEdit(card)} aria-label={`Editar ${card.name}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
+                      <button onClick={() => setDeleteId(card.id)} aria-label={`Excluir ${card.name}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
                     </div>
                   </div>
 
                   <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-500">Limite total</p>
-                      <p className="truncate text-[13px] font-semibold tabular-nums text-white sm:text-sm">{formatCurrency(card.totalLimit)}</p>
+                      <p className="text-xs text-fg-muted">Limite total</p>
+                      <p className="truncate text-[13px] font-semibold tabular-nums text-fg sm:text-sm">{formatCurrency(card.totalLimit)}</p>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-500">Disponível</p>
-                      <p className="truncate text-[13px] font-semibold tabular-nums text-emerald-400 sm:text-sm">{formatCurrency(card.availableLimit)}</p>
+                      <p className="text-xs text-fg-muted">Disponível</p>
+                      <p className="truncate text-[13px] font-semibold tabular-nums text-positive sm:text-sm">{formatCurrency(card.availableLimit)}</p>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-500">Utilizado</p>
-                      <p className="truncate text-[13px] font-semibold tabular-nums text-amber-400 sm:text-sm">{formatCurrency(card.totalLimit - card.availableLimit)}</p>
+                      <p className="text-xs text-fg-muted">Utilizado</p>
+                      <p className="truncate text-[13px] font-semibold tabular-nums text-warning sm:text-sm">{formatCurrency(card.totalLimit - card.availableLimit)}</p>
                     </div>
                   </div>
 
                   <div className="mt-3">
-                    <div className="h-1.5 rounded-full bg-surface-border">
-                      <div className="h-1.5 rounded-full bg-sky-500 transition-all" style={{ width: `${usedPercent}%` }} />
+                    <div className="h-1.5 rounded-full bg-line">
+                      <div className="h-1.5 rounded-full bg-brand transition-all" style={{ width: `${usedPercent}%` }} />
                     </div>
-                    <p className="mt-1 text-xs text-gray-600">{usedPercent.toFixed(0)}% utilizado</p>
+                    <p className="mt-1 text-xs text-fg-muted">{usedPercent.toFixed(0)}% utilizado</p>
                   </div>
 
                   {card.currentInvoice && (
-                    <div className="mt-3 flex items-center justify-between rounded-lg border border-surface-border bg-surface p-3">
+                    <div className="mt-3 flex items-center justify-between rounded-lg border border-line bg-canvas p-3">
                       <div>
-                        <p className="text-xs text-gray-500">Fatura atual ({formatMonthYear(card.currentInvoice.referenceMonth)})</p>
-                        <p className="text-sm font-semibold tabular-nums text-white">{formatCurrency(card.currentInvoice.totalAmount)}</p>
+                        <p className="text-xs text-fg-muted">Fatura atual ({formatMonthYear(card.currentInvoice.referenceMonth)})</p>
+                        <p className="text-sm font-semibold tabular-nums text-fg">{formatCurrency(card.currentInvoice.totalAmount)}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <InvoiceStatusBadge status={card.currentInvoice.status} />
@@ -213,16 +213,16 @@ export function CreditCardsPage() {
                 {/* Toggle faturas */}
                 <button
                   onClick={() => setExpandedCard(isExpanded ? null : card.id)}
-                  className="flex w-full items-center justify-between border-t border-surface-border px-5 py-3 text-xs text-gray-500 hover:bg-surface-hover transition-colors"
+                  className="flex w-full items-center justify-between border-t border-line px-5 py-3 text-xs text-fg-muted hover:bg-hover transition-colors"
                 >
                   <span>Ver histórico de faturas</span>
                   {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-surface-border p-4">
+                  <div className="border-t border-line p-4">
                     {invoices.length === 0 ? (
-                      <p className="text-center text-sm text-gray-500 py-4">Nenhuma fatura.</p>
+                      <p className="text-center text-sm text-fg-muted py-4">Nenhuma fatura.</p>
                     ) : (
                       <div className="space-y-2">
                         {invoices.map((inv) => (
@@ -268,9 +268,9 @@ export function CreditCardsPage() {
 
       {/* Delete modal */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir cartão" size="sm" closeOnBackdropClick={false}>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-fg-secondary">
           Tem certeza?{" "}
-          <span className="font-semibold text-red-400">Todas as faturas e lançamentos deste cartão serão apagados permanentemente — essa ação não pode ser desfeita.</span>
+          <span className="font-semibold text-negative">Todas as faturas e lançamentos deste cartão serão apagados permanentemente — essa ação não pode ser desfeita.</span>
         </p>
         <div className="mt-4 flex justify-end gap-3">
           <Button variant="secondary" onClick={() => setDeleteId(null)}>Cancelar</Button>
@@ -290,15 +290,15 @@ function InvoiceRow({ invoice, onPay }: { invoice: Invoice; accountOptions?: {va
   const txs = data?.invoiceTransactions ?? [];
 
   return (
-    <div className="rounded-lg border border-surface-border">
+    <div className="rounded-lg border border-line">
       <div className="flex items-center justify-between p-3">
         <div>
-          <p className="text-sm font-medium text-white">{formatMonthYear(invoice.referenceMonth)}</p>
-          <p className="text-xs text-gray-500">Vence {formatDate(invoice.dueDate)}</p>
+          <p className="text-sm font-medium text-fg">{formatMonthYear(invoice.referenceMonth)}</p>
+          <p className="text-xs text-fg-muted">Vence {formatDate(invoice.dueDate)}</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <p className="text-sm font-semibold tabular-nums text-white">{formatCurrency(invoice.totalAmount)}</p>
+            <p className="text-sm font-semibold tabular-nums text-fg">{formatCurrency(invoice.totalAmount)}</p>
             <InvoiceStatusBadge status={invoice.status} />
           </div>
           {invoice.status !== "paid" && (
@@ -308,24 +308,24 @@ function InvoiceRow({ invoice, onPay }: { invoice: Invoice; accountOptions?: {va
             onClick={() => setShowTx((v) => !v)}
             aria-label={showTx ? "Ocultar lançamentos" : "Ver lançamentos"}
             aria-expanded={showTx}
-            className="rounded p-1.5 text-gray-500 hover:text-white"
+            className="rounded p-1.5 text-fg-muted hover:text-fg"
           >
             {showTx ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
         </div>
       </div>
       {showTx && (
-        <div className="border-t border-surface-border px-3 pb-3 pt-2 space-y-1">
+        <div className="border-t border-line px-3 pb-3 pt-2 space-y-1">
           {loading ? (
             <div className="space-y-1.5 py-1">
-              {[...Array(2)].map((_, i) => <div key={i} className="h-4 animate-pulse rounded bg-surface-hover" />)}
+              {[...Array(2)].map((_, i) => <div key={i} className="h-4 animate-pulse rounded bg-hover" />)}
             </div>
           ) : txs.length === 0 ? (
-            <p className="text-xs text-gray-500">Nenhum lançamento.</p>
+            <p className="text-xs text-fg-muted">Nenhum lançamento.</p>
           ) : txs.map((t) => (
             <div key={t.id} className="flex items-center justify-between text-xs py-1">
-              <span className="text-gray-400">{t.description}</span>
-              <span className="font-medium tabular-nums text-red-400">{formatCurrency(t.amount)}</span>
+              <span className="text-fg-secondary">{t.description}</span>
+              <span className="font-medium tabular-nums text-negative">{formatCurrency(t.amount)}</span>
             </div>
           ))}
         </div>
