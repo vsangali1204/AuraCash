@@ -29,7 +29,7 @@ const NotFoundPage    = lazy(() => import("@/pages/NotFoundPage").then(m => ({ d
 function PageLoader() {
   return (
     <div className="flex h-full items-center justify-center">
-      <div className="h-7 w-7 animate-spin rounded-full border-2 border-surface-border border-t-sky-500" />
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-line border-t-brand-soft" />
     </div>
   );
 }
@@ -69,14 +69,15 @@ export default function App() {
           position="top-right"
           toastOptions={{
             style: {
-              background: "#1a1a24",
-              color: "#fff",
-              border: "1px solid #2a2a3a",
+              background: "rgb(var(--raised))",
+              color: "rgb(var(--fg))",
+              border: "1px solid rgb(var(--line))",
+              boxShadow: "0 24px 64px -12px rgb(5 4 12 / 0.75)",
               borderRadius: "12px",
               fontSize: "14px",
             },
-            success: { iconTheme: { primary: "#10b981", secondary: "#fff" } },
-            error: { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
+            success: { iconTheme: { primary: "rgb(var(--positive))", secondary: "rgb(var(--canvas))" } },
+            error: { iconTheme: { primary: "rgb(var(--negative))", secondary: "rgb(var(--canvas))" } },
           }}
         />
         <Suspense fallback={<PageLoader />}>

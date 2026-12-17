@@ -17,6 +17,7 @@ import { DASHBOARD_SUMMARY_QUERY, TRANSACTIONS_QUERY, PENDING_RECURRENCES_QUERY,
 import { ACCOUNTS_QUERY } from "@/graphql/queries/accounts";
 import { RECURRENCES_QUERY } from "@/graphql/queries/recurrences";
 import { RECEIVABLE_SUMMARY_QUERY } from "@/graphql/queries/receivables";
+import { chartTheme, tokenHex, tokenRgb } from "@/lib/theme";
 import { formatCurrency, formatDate, formatMonthYear, roundMoney, TRANSACTION_TYPE_LABELS } from "@/lib/utils";
 import type { Account, DashboardSummary, InstallmentMonthSummary, Recurrence, ReceivableSummary, Transaction } from "@/types";
 
@@ -34,13 +35,8 @@ function getInitialMonth() {
   return { year: now.getFullYear(), month: now.getMonth() + 1 };
 }
 
-const TOOLTIP_STYLE = {
-  contentStyle: { background: "#181818", border: "1px solid #303030", borderRadius: "12px", fontSize: "12px" },
-  labelStyle: { color: "#fff" },
-  itemStyle: { color: "#a0a0b0" },
-};
-
 export function DashboardPage() {
+  const { grid, axisTick, income, expense, tooltip: TOOLTIP_STYLE } = chartTheme();
   const [navMonth, setNavMonth] = useState(getInitialMonth);
   const [pendingModalOpen, setPendingModalOpen] = useState(false);
 
@@ -131,20 +127,20 @@ export function DashboardPage() {
       {pendingCount > 0 && (
         <button
           onClick={() => setPendingModalOpen(true)}
-          className="w-full flex items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-left hover:bg-amber-500/15 transition-colors"
+          className="w-full flex items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-muted px-4 py-3 text-left hover:border-warning/60 transition-colors"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-warning-muted text-warning">
               <Bell size={15} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-amber-300">
+              <p className="text-sm font-semibold text-warning">
                 {pendingCount} recorrência{pendingCount > 1 ? "s" : ""} aguardando confirmação
               </p>
-              <p className="text-xs text-amber-500/80">Clique para revisar e confirmar os lançamentos do dia</p>
+              <p className="text-xs text-warning">Clique para revisar e confirmar os lançamentos do dia</p>
             </div>
           </div>
-          <span className="text-xs font-medium text-amber-400 shrink-0">Ver →</span>
+          <span className="text-xs font-medium text-warning shrink-0">Ver →</span>
         </button>
       )}
 
@@ -152,21 +148,21 @@ export function DashboardPage() {
         eyebrow="Visão geral"
         title="Sua vida financeira"
         description="Acompanhe o que entrou, o que ainda sai e como o mês deve terminar."
-        action={<div className="flex items-center gap-1 rounded-xl border border-surface-border bg-surface-card p-1">
+        action={<div className="flex items-center gap-1 rounded-xl border border-line bg-card p-1">
           <button
             onClick={prevMonth}
             aria-label="Mês anterior"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 hover:bg-surface-hover hover:text-white transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors"
           >
             <ChevronLeft size={16} />
           </button>
-          <span className="min-w-[140px] text-center text-sm font-medium text-gray-300 capitalize">
+          <span className="min-w-[140px] text-center text-sm font-medium text-fg-secondary capitalize">
             {monthLabel}
           </span>
           <button
             onClick={nextMonth}
             aria-label="Próximo mês"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 hover:bg-surface-hover hover:text-white transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors"
           >
             <ChevronRight size={16} />
           </button>
@@ -174,11 +170,11 @@ export function DashboardPage() {
       />
 
       {!summaryLoading && (summary?.projectedBalance ?? 0) < 0 && (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-500/25 bg-red-500/[0.08] p-4">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400"><TriangleAlert size={17} /></div>
+        <div className="flex items-start gap-3 rounded-2xl border border-negative/25 bg-negative-muted p-4">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-negative-muted text-negative"><TriangleAlert size={17} /></div>
           <div>
-            <p className="text-sm font-semibold text-red-200">Atenção ao saldo projetado</p>
-            <p className="mt-0.5 text-sm leading-6 text-red-300/75">Considerando as entradas e compromissos conhecidos, o mês pode terminar em {formatCurrency(summary?.projectedBalance ?? 0)}.</p>
+            <p className="text-sm font-semibold text-negative">Atenção ao saldo projetado</p>
+            <p className="mt-0.5 text-sm leading-6 text-negative">Considerando as entradas e compromissos conhecidos, o mês pode terminar em {formatCurrency(summary?.projectedBalance ?? 0)}.</p>
           </div>
         </div>
       )}
@@ -190,7 +186,7 @@ export function DashboardPage() {
           label={isFutureMonth ? "Saldo previsto no início" : "Saldo Total"}
           value={summaryLoading ? null : (summary?.totalBalance ?? 0)}
           icon={<Wallet size={18} />}
-          color="sky"
+          color="brand"
           trend={calcTrend(summary?.totalBalance, prevSummary?.totalBalance)}
           trendPositiveIsGood
         />
@@ -198,7 +194,7 @@ export function DashboardPage() {
           label="Receitas do mês"
           value={summaryLoading ? null : (summary?.monthIncome ?? 0)}
           icon={<TrendingUp size={18} />}
-          color="emerald"
+          color="positive"
           trend={calcTrend(summary?.monthIncome, prevSummary?.monthIncome)}
           trendPositiveIsGood
         />
@@ -206,7 +202,7 @@ export function DashboardPage() {
           label="Despesas do mês"
           value={summaryLoading ? null : (summary?.monthExpense ?? 0)}
           icon={<TrendingDown size={18} />}
-          color="red"
+          color="negative"
           trend={calcTrend(summary?.monthExpense, prevSummary?.monthExpense)}
           trendPositiveIsGood={false}
         />
@@ -214,106 +210,106 @@ export function DashboardPage() {
           label="A Receber"
           value={summaryLoading ? null : totalReceivable}
           icon={<Users size={18} />}
-          color="amber"
+          color="warning"
         />
       </div>
 
       {/* Month projection */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-muted text-brand-soft">
             <Calculator size={15} />
           </div>
-          <h2 className="text-sm font-semibold text-white">Projeção do Mês</h2>
+          <h2 className="text-sm font-semibold text-fg">Projeção do Mês</h2>
         </div>
         {summaryLoading ? (
           <div className="space-y-3"><Skeleton className="h-5 w-44" /><Skeleton className="h-16 w-full" /><Skeleton className="h-5 w-2/3" /></div>
         ) : (
           <div>
             {/* Ponto de partida */}
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-surface-border">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-line">
               <div>
-                <span className="text-sm text-gray-300">
+                <span className="text-sm text-fg-secondary">
                   {isFutureMonth ? "Saldo de partida" : "Saldo atual em contas"}
                 </span>
                 {isFutureMonth && (
-                  <p className="text-[11px] text-gray-600">
+                  <p className="text-[11px] text-fg-muted">
                     O que sobra de {prevMonthLabel} — um mês que fecha negativo começa o seguinte em zero.
                   </p>
                 )}
               </div>
-              <span className="text-sm font-semibold text-white">{formatCurrency(summary?.totalBalance ?? 0)}</span>
+              <span className="text-sm font-semibold text-fg">{formatCurrency(summary?.totalBalance ?? 0)}</span>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-0 py-4">
               {/* Entradas */}
               <div className="flex-1 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-500/70 mb-3">O que ainda entra</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-positive mb-3">O que ainda entra</p>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Receitas agendadas
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-positive" />Receitas agendadas
                   </span>
-                  <span className="text-sm font-medium text-emerald-400">+ {formatCurrency(summary?.futureIncomeAmount ?? 0)}</span>
+                  <span className="text-sm font-medium text-positive">+ {formatCurrency(summary?.futureIncomeAmount ?? 0)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />Recorrências (salário etc.)
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-soft" />Recorrências (salário etc.)
                   </span>
-                  <span className="text-sm font-medium text-violet-400">+ {formatCurrency(summary?.recurrenceIncomeAmount ?? 0)}</span>
+                  <span className="text-sm font-medium text-brand-soft">+ {formatCurrency(summary?.recurrenceIncomeAmount ?? 0)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />Cobranças a receber
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-info" />Cobranças a receber
                   </span>
-                  <span className="text-sm font-medium text-amber-400">+ {formatCurrency(summary?.monthReceivable ?? 0)}</span>
+                  <span className="text-sm font-medium text-info">+ {formatCurrency(summary?.monthReceivable ?? 0)}</span>
                 </div>
-                <div className="flex items-center justify-between border-t border-surface-border/60 pt-2 mt-1">
-                  <span className="text-xs font-semibold text-gray-400">Total de entradas</span>
-                  <span className="text-sm font-bold text-emerald-400">+ {formatCurrency(projectedIn)}</span>
+                <div className="flex items-center justify-between border-t border-line/60 pt-2 mt-1">
+                  <span className="text-xs font-semibold text-fg-secondary">Total de entradas</span>
+                  <span className="text-sm font-bold text-positive">+ {formatCurrency(projectedIn)}</span>
                 </div>
               </div>
 
               {/* Divider */}
-              <div className="hidden sm:block w-px bg-surface-border mx-6" />
-              <div className="block sm:hidden h-px bg-surface-border" />
+              <div className="hidden sm:block w-px bg-line mx-6" />
+              <div className="block sm:hidden h-px bg-line" />
 
               {/* Saídas */}
               <div className="flex-1 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-red-500/70 mb-3">O que ainda sai</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-negative mb-3">O que ainda sai</p>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />Faturas de cartão
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-warning" />Faturas de cartão
                   </span>
-                  <span className="text-sm font-medium text-orange-400">− {formatCurrency(summary?.pendingInvoicesAmount ?? 0)}</span>
+                  <span className="text-sm font-medium text-warning">− {formatCurrency(summary?.pendingInvoicesAmount ?? 0)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-red-400" />Boletos
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-negative" />Boletos
                   </span>
-                  <span className="text-sm font-medium text-red-400">− {formatCurrency((summary?.futureExpensesAmount ?? 0) + (summary?.recurrenceExpensesAmount ?? 0))}</span>
+                  <span className="text-sm font-medium text-negative">− {formatCurrency((summary?.futureExpensesAmount ?? 0) + (summary?.recurrenceExpensesAmount ?? 0))}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />Recorrências no crédito não lançadas
+                  <span className="flex items-center gap-2 text-xs text-fg-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-soft" />Recorrências no crédito não lançadas
                   </span>
-                  <span className="text-sm font-medium text-violet-400">− {formatCurrency(summary?.recurrenceCreditPendingAmount ?? 0)}</span>
+                  <span className="text-sm font-medium text-brand-soft">− {formatCurrency(summary?.recurrenceCreditPendingAmount ?? 0)}</span>
                 </div>
-                <div className="flex items-center justify-between border-t border-surface-border/60 pt-2 mt-1">
-                  <span className="text-xs font-semibold text-gray-400">Total de saídas</span>
-                  <span className="text-sm font-bold text-red-400">− {formatCurrency(projectedOut)}</span>
+                <div className="flex items-center justify-between border-t border-line/60 pt-2 mt-1">
+                  <span className="text-xs font-semibold text-fg-secondary">Total de saídas</span>
+                  <span className="text-sm font-bold text-negative">− {formatCurrency(projectedOut)}</span>
                 </div>
               </div>
             </div>
 
             {/* Resultado */}
-            <div className="flex items-center justify-between border-t border-surface-border pt-3">
+            <div className="flex items-center justify-between border-t border-line pt-3">
               <div>
-                <span className="text-sm font-semibold text-gray-200">Saldo estimado fim do mês</span>
-                <p className="text-[11px] text-gray-600">
-                  {formatCurrency(summary?.totalBalance ?? 0)} <span className="text-emerald-500">+ {formatCurrency(projectedIn)}</span> <span className="text-red-500">− {formatCurrency(projectedOut)}</span>
+                <span className="text-sm font-semibold text-fg">Saldo estimado fim do mês</span>
+                <p className="text-[11px] text-fg-muted">
+                  {formatCurrency(summary?.totalBalance ?? 0)} <span className="text-positive">+ {formatCurrency(projectedIn)}</span> <span className="text-negative">− {formatCurrency(projectedOut)}</span>
                 </p>
               </div>
-              <span className={`text-lg font-bold ${(summary?.projectedBalance ?? 0) >= 0 ? "text-sky-300" : "text-red-400"}`}>
+              <span className={`text-lg font-bold ${(summary?.projectedBalance ?? 0) >= 0 ? "text-brand-soft" : "text-negative"}`}>
                 {formatCurrency(summary?.projectedBalance ?? 0)}
               </span>
             </div>
@@ -326,22 +322,22 @@ export function DashboardPage() {
         {/* Balance history bar */}
         <Card className="xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Receitas vs Despesas (12 meses)</h2>
+            <h2 className="text-sm font-semibold text-fg">Receitas vs Despesas (12 meses)</h2>
             <Link to="/reports"><Button variant="ghost" size="sm">Ver relatórios</Button></Link>
           </div>
           {balanceHistory.length === 0 ? (
             <div className="flex h-44 items-center justify-center">
-              <p className="text-sm text-gray-500">Sem dados suficientes.</p>
+              <p className="text-sm text-fg-muted">Sem dados suficientes.</p>
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={176}>
               <BarChart data={balanceHistory}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#2a2a3a" />
-                <XAxis dataKey="month" tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
-                <YAxis tick={{ fill: "#6b7280", fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} />
+                <XAxis dataKey="month" tick={{ ...axisTick, fontSize: 10 }} tickFormatter={(v) => formatMonthYear(v)} />
+                <YAxis tick={{ ...axisTick, fontSize: 10 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                 <Tooltip {...TOOLTIP_STYLE} formatter={(v: number) => formatCurrency(v)} />
-                <Bar dataKey="income" name="Receitas" fill="#10b981" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="expense" name="Despesas" fill="#ef4444" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="income" name="Receitas" fill={income} radius={[3, 3, 0, 0]} />
+                <Bar dataKey="expense" name="Despesas" fill={expense} radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -349,17 +345,17 @@ export function DashboardPage() {
 
         {/* Expense by category pie */}
         <Card>
-          <h2 className="mb-4 text-sm font-semibold text-white">Despesas por categoria</h2>
+          <h2 className="mb-4 text-sm font-semibold text-fg">Despesas por categoria</h2>
           {expenseByCategory.length === 0 ? (
             <div className="flex h-44 items-center justify-center">
-              <p className="text-sm text-gray-500 text-center">Sem despesas com categoria este mês.</p>
+              <p className="text-sm text-fg-muted text-center">Sem despesas com categoria este mês.</p>
             </div>
           ) : (
             <>
               <ResponsiveContainer width="100%" height={120}>
                 <PieChart>
                   <Pie data={expenseByCategory} dataKey="total" nameKey="categoryName" cx="50%" cy="50%" outerRadius={55} innerRadius={32}>
-                    {expenseByCategory.map((e, i) => <Cell key={i} fill={e.categoryColor} />)}
+                    {expenseByCategory.map((e, i) => <Cell key={i} fill={e.categoryColor} stroke={tokenRgb("card")} />)}
                   </Pie>
                   <Tooltip {...TOOLTIP_STYLE} formatter={(v: number) => formatCurrency(v)} />
                 </PieChart>
@@ -369,9 +365,9 @@ export function DashboardPage() {
                   <div key={i} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: item.categoryColor }} />
-                      <span className="text-xs text-gray-400 truncate max-w-[120px]">{item.categoryName}</span>
+                      <span className="text-xs text-fg-secondary truncate max-w-[120px]">{item.categoryName}</span>
                     </div>
-                    <span className="text-xs text-white">{item.percentage.toFixed(0)}%</span>
+                    <span className="text-xs text-fg">{item.percentage.toFixed(0)}%</span>
                   </div>
                 ))}
               </div>
@@ -385,26 +381,26 @@ export function DashboardPage() {
         {/* Accounts */}
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Contas</h2>
+            <h2 className="text-sm font-semibold text-fg">Contas</h2>
             <Link to="/accounts"><Button variant="ghost" size="sm">Ver todas</Button></Link>
           </div>
           {accounts.length === 0 ? (
-            <p className="text-sm text-gray-500">Nenhuma conta cadastrada.</p>
+            <p className="text-sm text-fg-muted">Nenhuma conta cadastrada.</p>
           ) : (
             <div className="space-y-2">
               {accounts.map((account) => (
-                <div key={account.id} className="flex items-center justify-between rounded-lg bg-surface p-3">
+                <div key={account.id} className="flex items-center justify-between rounded-lg bg-canvas p-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
                       style={{ backgroundColor: account.color + "33", color: account.color }}>
                       {account.name[0].toUpperCase()}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-white">{account.name}</p>
-                      <p className="text-xs text-gray-500">{account.bank || "—"}</p>
+                      <p className="text-sm font-medium text-fg">{account.name}</p>
+                      <p className="text-xs text-fg-muted">{account.bank || "—"}</p>
                     </div>
                   </div>
-                  <p className={`text-sm font-semibold ${account.currentBalance >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                  <p className={`text-sm font-semibold ${account.currentBalance >= 0 ? "text-positive" : "text-negative"}`}>
                     {formatCurrency(account.currentBalance)}
                   </p>
                 </div>
@@ -416,25 +412,25 @@ export function DashboardPage() {
         {/* Recent transactions */}
         <Card className="xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Últimos lançamentos</h2>
+            <h2 className="text-sm font-semibold text-fg">Últimos lançamentos</h2>
             <Link to="/transactions"><Button variant="ghost" size="sm">Ver todos</Button></Link>
           </div>
           {transactions.length === 0 ? (
-            <p className="text-sm text-gray-500">Nenhum lançamento registrado.</p>
+            <p className="text-sm text-fg-muted">Nenhum lançamento registrado.</p>
           ) : (
             <div className="space-y-1">
               {transactions.map((t) => (
-                <div key={t.id} className="flex items-center justify-between rounded-lg p-2.5 hover:bg-surface transition-colors">
+                <div key={t.id} className="flex items-center justify-between rounded-lg p-2.5 hover:bg-canvas transition-colors">
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: (t.category?.color ?? "#0ea5e9") + "22", color: t.category?.color ?? "#0ea5e9" }}>
+                      style={{ backgroundColor: (t.category?.color ?? tokenHex("brand-soft")) + "22", color: t.category?.color ?? tokenHex("brand-soft") }}>
                       <ArrowLeftRight size={13} />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-white leading-tight">{t.description}</p>
+                      <p className="text-sm font-medium text-fg leading-tight">{t.description}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <p className="text-xs text-gray-500">{formatDate(t.date)}</p>
-                        {t.creditCard && <span className="text-xs text-gray-500 flex items-center gap-1"><CreditCard size={10} />{t.creditCard.name}</span>}
+                        <p className="text-xs text-fg-muted">{formatDate(t.date)}</p>
+                        {t.creditCard && <span className="text-xs text-fg-muted flex items-center gap-1"><CreditCard size={10} />{t.creditCard.name}</span>}
                         {t.category && (
                           <span className="inline-block rounded-full px-1.5 py-0.5 text-xs font-medium"
                             style={{ backgroundColor: t.category.color + "22", color: t.category.color }}>
@@ -445,7 +441,7 @@ export function DashboardPage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className={`text-sm font-semibold ${t.transactionType === "income" ? "text-emerald-400" : t.transactionType === "expense" ? "text-red-400" : "text-blue-400"}`}>
+                    <p className={`text-sm font-semibold ${t.transactionType === "income" ? "text-positive" : t.transactionType === "expense" ? "text-negative" : "text-info"}`}>
                       {t.transactionType === "income" ? "+" : t.transactionType === "expense" ? "−" : ""}
                       {formatCurrency(t.amount)}
                     </p>
@@ -472,27 +468,27 @@ export function DashboardPage() {
         {/* Upcoming recurrences */}
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Próximas recorrências</h2>
+            <h2 className="text-sm font-semibold text-fg">Próximas recorrências</h2>
             <Link to="/recurrences"><Button variant="ghost" size="sm">Ver todas</Button></Link>
           </div>
           {recurrences.length === 0 ? (
-            <p className="text-sm text-gray-500">Nenhuma recorrência ativa.</p>
+            <p className="text-sm text-fg-muted">Nenhuma recorrência ativa.</p>
           ) : (
             <div className="space-y-2">
               {recurrences.slice(0, 5).map((rec) => (
-                <div key={rec.id} className="flex items-center justify-between rounded-lg bg-surface p-3">
+                <div key={rec.id} className="flex items-center justify-between rounded-lg bg-canvas p-3">
                   <div className="flex items-center gap-2">
-                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${rec.recurrenceType === "income" ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"}`}>
+                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${rec.recurrenceType === "income" ? "bg-positive-muted text-positive" : "bg-negative-muted text-negative"}`}>
                       <RefreshCw size={13} />
                     </div>
                     <div>
-                      <p className="text-sm text-white">{rec.description}</p>
+                      <p className="text-sm text-fg">{rec.description}</p>
                       {rec.nextExecutionDate && (
-                        <p className="text-xs text-gray-500">Próxima: {formatDate(rec.nextExecutionDate)}</p>
+                        <p className="text-xs text-fg-muted">Próxima: {formatDate(rec.nextExecutionDate)}</p>
                       )}
                     </div>
                   </div>
-                  <p className={`text-sm font-semibold ${rec.recurrenceType === "income" ? "text-emerald-400" : "text-red-400"}`}>
+                  <p className={`text-sm font-semibold ${rec.recurrenceType === "income" ? "text-positive" : "text-negative"}`}>
                     {formatCurrency(rec.amount)}
                   </p>
                 </div>
@@ -504,31 +500,31 @@ export function DashboardPage() {
         {/* A receber */}
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">A receber</h2>
+            <h2 className="text-sm font-semibold text-fg">A receber</h2>
             <Link to="/receivables"><Button variant="ghost" size="sm">Ver todos</Button></Link>
           </div>
           {receivables.length === 0 ? (
-            <p className="text-sm text-gray-500">Nenhum valor a receber pendente.</p>
+            <p className="text-sm text-fg-muted">Nenhum valor a receber pendente.</p>
           ) : (
             <div className="space-y-2">
               {receivables.slice(0, 5).map((r) => {
                 const pct = r.totalAmount > 0 ? (r.receivedAmount / r.totalAmount) * 100 : 0;
                 return (
-                  <div key={r.debtorName} className="rounded-lg bg-surface p-3">
+                  <div key={r.debtorName} className="rounded-lg bg-canvas p-3">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold">
+                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-warning-muted text-warning text-xs font-bold">
                           {r.debtorName[0].toUpperCase()}
                         </div>
-                        <p className="text-sm text-white">{r.debtorName}</p>
+                        <p className="text-sm text-fg">{r.debtorName}</p>
                       </div>
-                      <p className="text-sm font-semibold text-amber-400">{formatCurrency(r.pendingAmount)}</p>
+                      <p className="text-sm font-semibold text-warning">{formatCurrency(r.pendingAmount)}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="flex-1 h-1.5 rounded-full bg-surface-border">
-                        <div className="h-1.5 rounded-full bg-amber-500" style={{ width: `${pct}%` }} />
+                      <div className="flex-1 h-1.5 rounded-full bg-line">
+                        <div className="h-1.5 rounded-full bg-warning" style={{ width: `${pct}%` }} />
                       </div>
-                      <span className="text-xs text-gray-500">{pct.toFixed(0)}%</span>
+                      <span className="text-xs text-fg-muted">{pct.toFixed(0)}%</span>
                     </div>
                   </div>
                 );
@@ -541,17 +537,17 @@ export function DashboardPage() {
         {installmentsByMonth.length > 0 && (
           <Card className="xl:col-span-3">
             <div className="mb-4 flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-muted text-brand-soft">
                 <Layers size={15} />
               </div>
-              <h2 className="text-sm font-semibold text-white">Compromissos futuros de parcelas</h2>
+              <h2 className="text-sm font-semibold text-fg">Compromissos futuros de parcelas</h2>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
               {installmentsByMonth.slice(0, 6).map((item) => (
-                <div key={item.month} className="rounded-lg border border-surface-border bg-surface p-3">
-                  <p className="text-xs text-gray-500 capitalize">{formatMonthYear(item.month)}</p>
-                  <p className="mt-1 text-sm font-bold text-purple-300">{formatCurrency(item.total)}</p>
-                  <p className="mt-0.5 text-xs text-gray-600">{item.count} parcela{item.count !== 1 ? "s" : ""}</p>
+                <div key={item.month} className="rounded-lg border border-line bg-canvas p-3">
+                  <p className="text-xs text-fg-muted capitalize">{formatMonthYear(item.month)}</p>
+                  <p className="mt-1 text-sm font-bold text-brand-soft">{formatCurrency(item.total)}</p>
+                  <p className="mt-0.5 text-xs text-fg-muted">{item.count} parcela{item.count !== 1 ? "s" : ""}</p>
                 </div>
               ))}
             </div>
@@ -568,15 +564,15 @@ function SummaryCard({
   label: string;
   value: number | null;
   icon: React.ReactNode;
-  color: "sky" | "emerald" | "red" | "amber";
+  color: "brand" | "positive" | "negative" | "warning";
   trend?: { pct: number; dir: "up" | "down" } | null;
   trendPositiveIsGood?: boolean;
 }) {
   const colorMap = {
-    sky: { bg: "bg-sky-500/10", text: "text-sky-400", value: "text-sky-300" },
-    emerald: { bg: "bg-emerald-500/10", text: "text-emerald-400", value: "text-emerald-300" },
-    red: { bg: "bg-red-500/10", text: "text-red-400", value: "text-red-300" },
-    amber: { bg: "bg-amber-500/10", text: "text-amber-400", value: "text-amber-300" },
+    brand: { bg: "bg-brand-muted", text: "text-brand-soft", value: "text-brand-soft" },
+    positive: { bg: "bg-positive-muted", text: "text-positive", value: "text-positive" },
+    negative: { bg: "bg-negative-muted", text: "text-negative", value: "text-negative" },
+    warning: { bg: "bg-warning-muted", text: "text-warning", value: "text-warning" },
   };
   const c = colorMap[color];
 
@@ -586,14 +582,14 @@ function SummaryCard({
     <Card interactive>
       <div className="flex items-start justify-between">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium leading-snug text-gray-500">{label}</p>
+          <p className="text-xs font-medium leading-snug text-fg-muted">{label}</p>
           {value === null ? (
             <Skeleton className="mt-2 h-6 w-24" />
           ) : (
             <p className={`mt-1 text-base sm:text-xl font-bold ${c.value}`}>{formatCurrency(value)}</p>
           )}
           {trend && (
-            <p className={`mt-1 text-xs font-medium ${trendGood ? "text-emerald-400" : "text-red-400"}`}>
+            <p className={`mt-1 text-xs font-medium ${trendGood ? "text-positive" : "text-negative"}`}>
               {trend.dir === "up" ? "▲" : "▼"} {trend.pct.toFixed(1)}% vs mês ant.
             </p>
           )}

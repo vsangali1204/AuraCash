@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import { Logo } from "@/components/ui/Logo";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -76,18 +77,11 @@ function SidebarContent({
       {/* Logo */}
       <div
         className={cn(
-          "flex h-14 shrink-0 items-center border-b border-surface-border px-4",
-          collapsed ? "justify-center" : "gap-2.5"
+          "flex h-14 shrink-0 items-center border-b border-line px-4",
+          collapsed ? "justify-center" : ""
         )}
       >
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 shadow-lg shadow-sky-900/30">
-          <img src="/logo.png" alt="Cash" className="h-5 w-5 object-contain" />
-        </div>
-        {!collapsed && (
-          <span className="text-[15px] font-semibold tracking-tight text-white">
-            Cash
-          </span>
-        )}
+        <Logo variant={collapsed ? "mark" : "full"} />
       </div>
 
       {/* Nav */}
@@ -95,7 +89,7 @@ function SidebarContent({
         {navGroups.map((group, gi) => (
           <div key={gi}>
             {!collapsed && (
-              <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-gray-600">
+              <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-fg-muted">
                 {group.label}
               </p>
             )}
@@ -112,8 +106,8 @@ function SidebarContent({
                       "relative flex min-h-10 items-center rounded-xl px-3 py-2 text-sm font-medium transition-all duration-150",
                       collapsed ? "justify-center" : "gap-3",
                       isActive
-                        ? "bg-sky-500/10 text-white"
-                        : "text-gray-400 hover:bg-white/[0.05] hover:text-white"
+                        ? "bg-brand-muted font-semibold text-fg"
+                        : "text-fg-secondary hover:bg-hover hover:text-fg"
                     )
                   }
                 >
@@ -123,11 +117,17 @@ function SidebarContent({
                         size={17}
                         className={cn(
                           "shrink-0 transition-colors",
-                          isActive ? "text-sky-400" : ""
+                          isActive ? "text-brand-soft" : ""
                         )}
+                        strokeWidth={isActive ? 2.25 : 1.75}
                       />
                       {!collapsed && <span className="truncate">{label}</span>}
-                      {isActive && !collapsed && <span className="absolute right-2 h-1.5 w-1.5 rounded-full bg-sky-400" />}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-brand-soft"
+                        />
+                      )}
                     </>
                   )}
                 </NavLink>
@@ -139,12 +139,12 @@ function SidebarContent({
 
       {/* Toggle (desktop only) */}
       {showToggle && (
-        <div className="shrink-0 border-t border-surface-border p-2">
+        <div className="shrink-0 border-t border-line p-2">
           <button
             onClick={onToggle}
             aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
             aria-expanded={!collapsed}
-            className="flex w-full items-center justify-center rounded-lg p-2 text-gray-600 hover:bg-white/[0.04] hover:text-gray-400 transition-colors"
+            className="flex w-full items-center justify-center rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
           >
             {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
           </button>
@@ -160,7 +160,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden md:flex h-full flex-col border-r border-white/[0.07] bg-surface-card transition-all duration-300",
+          "hidden md:flex h-full flex-col border-r border-line bg-card transition-all duration-300",
           collapsed ? "w-16" : "w-56"
         )}
       >
@@ -171,14 +171,14 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-canvas/75 backdrop-blur-sm"
             onClick={onMobileClose}
           />
-          <aside className="relative flex h-full w-64 flex-col border-r border-surface-border bg-surface-card">
+          <aside className="relative flex h-full w-64 flex-col border-r border-line bg-card">
             <button
               onClick={onMobileClose}
               aria-label="Fechar menu"
-              className="absolute right-3 top-3.5 rounded-lg p-1.5 text-gray-500 hover:bg-white/[0.05] hover:text-gray-300 transition-colors"
+              className="absolute right-2 top-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-fg-muted hover:bg-hover hover:text-fg transition-colors"
             >
               <X size={17} />
             </button>

@@ -1,5 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+const twMerge = extendTailwindMerge({
+  extend: { classGroups: { shadow: [{ shadow: ["elevated", "pop", "glow"] }] } },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -119,9 +123,9 @@ export const RECURRENCE_TYPE_LABELS: Record<string, string> = {
 
 export function invoiceStatusColor(status: string): string {
   return {
-    open: "text-blue-400",
-    closed: "text-amber-400",
-    paid: "text-emerald-400",
-    partial: "text-orange-400",
-  }[status] ?? "text-gray-400";
+    open: "text-info",
+    closed: "text-warning",
+    paid: "text-positive",
+    partial: "text-brand-soft",
+  }[status] ?? "text-fg-muted";
 }

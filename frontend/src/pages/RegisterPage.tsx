@@ -1,5 +1,6 @@
 import { useMutation } from "@apollo/client";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AuthShell } from "@/components/Layout/AuthShell";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { REGISTER_MUTATION } from "@/graphql/queries/auth";
@@ -55,70 +56,60 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600">
-            <span className="text-xl font-bold text-white">A</span>
-          </div>
-          <h1 className="text-2xl font-bold text-white">Cash</h1>
-          <p className="mt-1 text-sm text-gray-500">Criar nova conta</p>
-        </div>
+    <AuthShell subtitle="Criar nova conta">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-4"
+      >
+        <h2 className="font-display text-lg font-semibold text-fg">Criar conta</h2>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="rounded-2xl border border-surface-border bg-surface-card p-6 space-y-4"
-        >
-          <h2 className="text-base font-semibold text-white">Criar conta</h2>
+        <Input
+          label="Nome"
+          placeholder="Seu nome"
+          autoComplete="name"
+          autoFocus
+          error={errors.name?.message}
+          {...register("name")}
+        />
+        <Input
+          label="E-mail"
+          type="email"
+          placeholder="seu@email.com"
+          autoComplete="email"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <Input
+          label="Senha"
+          type="password"
+          placeholder="••••••••"
+          autoComplete="new-password"
+          hint="Mínimo 8 caracteres"
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <Input
+          label="Confirmar senha"
+          type="password"
+          placeholder="Repita a senha"
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
 
-          <Input
-            label="Nome"
-            placeholder="Seu nome"
-            autoComplete="name"
-            autoFocus
-            error={errors.name?.message}
-            {...register("name")}
-          />
-          <Input
-            label="E-mail"
-            type="email"
-            placeholder="seu@email.com"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register("email")}
-          />
-          <Input
-            label="Senha"
-            type="password"
-            placeholder="••••••••"
-            autoComplete="new-password"
-            hint="Mínimo 8 caracteres"
-            error={errors.password?.message}
-            {...register("password")}
-          />
-          <Input
-            label="Confirmar senha"
-            type="password"
-            placeholder="Repita a senha"
-            autoComplete="new-password"
-            error={errors.confirmPassword?.message}
-            {...register("confirmPassword")}
-          />
+        {formError && <p className="text-sm text-negative">{formError}</p>}
 
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+        <Button type="submit" className="w-full" loading={loading} size="lg">
+          Criar conta
+        </Button>
 
-          <Button type="submit" className="w-full" loading={loading} size="lg">
-            Criar conta
-          </Button>
-
-          <p className="text-center text-sm text-gray-500">
-            Já tem conta?{" "}
-            <Link to="/login" className="text-sky-400 hover:text-sky-300">
-              Entrar
-            </Link>
-          </p>
-        </form>
-      </div>
-    </div>
+        <p className="text-center text-sm text-fg-secondary">
+          Já tem conta?{" "}
+          <Link to="/login" className="text-brand-soft hover:text-fg hover:underline underline-offset-4">
+            Entrar
+          </Link>
+        </p>
+      </form>
+    </AuthShell>
   );
 }

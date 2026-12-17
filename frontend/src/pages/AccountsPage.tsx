@@ -117,10 +117,10 @@ export function AccountsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Contas Bancárias</h1>
-          <p className="mt-1 text-sm text-gray-400">
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Contas Bancárias</h1>
+          <p className="mt-1 text-sm text-fg-secondary">
             Saldo total:{" "}
-            <span className={cn("tabular-nums", totalBalance >= 0 ? "text-emerald-400" : "text-red-400")}>
+            <span className={cn("tabular-nums", totalBalance >= 0 ? "text-positive" : "text-negative")}>
               {formatCurrency(totalBalance)}
             </span>
           </p>
@@ -133,13 +133,13 @@ export function AccountsPage() {
       {loading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-32 animate-pulse rounded-xl bg-surface-card" />
+            <div key={i} className="h-32 animate-pulse rounded-xl bg-card" />
           ))}
         </div>
       ) : accounts.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-16">
-          <Wallet size={40} className="text-gray-600" />
-          <p className="text-sm text-gray-500">Nenhuma conta cadastrada.</p>
+          <Wallet size={40} className="text-fg-muted" />
+          <p className="text-sm text-fg-muted">Nenhuma conta cadastrada.</p>
           <Button onClick={openCreate} variant="secondary">
             <Plus size={16} /> Criar conta
           </Button>
@@ -155,8 +155,8 @@ export function AccountsPage() {
               <div className="pl-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-white">{account.name}</p>
-                    <p className="truncate text-xs text-gray-500">
+                    <p className="truncate font-semibold text-fg">{account.name}</p>
+                    <p className="truncate text-xs text-fg-muted">
                       {account.bank || ACCOUNT_TYPE_LABELS[account.accountType]}
                     </p>
                   </div>
@@ -164,31 +164,31 @@ export function AccountsPage() {
                     <button
                       onClick={() => openEdit(account)}
                       aria-label={`Editar ${account.name}`}
-                      className="rounded-lg p-2 text-gray-500 hover:bg-surface-hover hover:text-white transition-colors"
+                      className="rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => setDeleteId(account.id)}
                       aria-label={`Excluir ${account.name}`}
-                      className="rounded-lg p-2 text-gray-500 hover:bg-red-500/10 hover:text-red-400 transition-colors"
+                      className="rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
                 <div className="mt-4">
-                  <p className="text-xs text-gray-500">Saldo atual</p>
+                  <p className="text-xs text-fg-muted">Saldo atual</p>
                   <p
                     className={cn(
                       "text-2xl font-bold tabular-nums",
-                      account.currentBalance >= 0 ? "text-emerald-400" : "text-red-400"
+                      account.currentBalance >= 0 ? "text-positive" : "text-negative"
                     )}
                   >
                     {formatCurrency(account.currentBalance)}
                   </p>
                   {account.initialBalance !== 0 && (
-                    <p className="text-xs tabular-nums text-gray-600">
+                    <p className="text-xs tabular-nums text-fg-muted">
                       Inicial: {formatCurrency(account.initialBalance)}
                     </p>
                   )}
@@ -223,7 +223,7 @@ export function AccountsPage() {
             {...register("initialBalance")}
           />
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-gray-300">Cor</label>
+            <label className="text-sm font-medium text-fg-secondary">Cor</label>
             <div className="flex gap-2 flex-wrap">
               {COLOR_OPTIONS.map((color) => (
                 <button
@@ -232,7 +232,7 @@ export function AccountsPage() {
                   onClick={() => setValue("color", color)}
                   aria-label={`Cor ${color}`}
                   aria-pressed={selectedColor === color}
-                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-surface"
+                  className="h-9 w-9 rounded-full transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-soft focus:ring-offset-2 focus:ring-offset-canvas"
                   style={{
                     backgroundColor: color,
                     outline: selectedColor === color ? `2px solid ${color}` : "none",
@@ -255,9 +255,9 @@ export function AccountsPage() {
 
       {/* Delete confirmation modal */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir conta" size="sm" closeOnBackdropClick={false}>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-fg-secondary">
           Tem certeza que deseja excluir esta conta?{" "}
-          <span className="font-semibold text-red-400">Todos os lançamentos vinculados a ela serão apagados permanentemente — essa ação não pode ser desfeita.</span>
+          <span className="font-semibold text-negative">Todos os lançamentos vinculados a ela serão apagados permanentemente — essa ação não pode ser desfeita.</span>
         </p>
         <div className="mt-4 flex justify-end gap-3">
           <Button variant="secondary" onClick={() => setDeleteId(null)}>

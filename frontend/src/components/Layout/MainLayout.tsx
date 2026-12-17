@@ -15,7 +15,7 @@ export function MainLayout() {
   }, [collapsed]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface">
+    <div className="flex h-screen overflow-hidden bg-canvas">
       <Sidebar
         collapsed={collapsed}
         onToggle={() => setCollapsed((v) => !v)}
@@ -24,8 +24,8 @@ export function MainLayout() {
       />
       <div className="flex flex-1 flex-col overflow-hidden min-w-0">
         <Navbar onMobileMenuToggle={() => setMobileMenuOpen((v) => !v)} onNewTransaction={() => setQuickTransactionOpen(true)} />
-        {/* pb-16 md:pb-0 reserva espaço para o BottomNav no mobile */}
-        <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-6 md:pb-8 lg:p-8">
+        {/* o padding inferior reserva espaço para o BottomNav no mobile */}
+        <main className="flex-1 overflow-y-auto p-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:p-6 md:pb-8 lg:p-8">
           <div className="mx-auto w-full max-w-[1440px]">
             <Outlet />
           </div>

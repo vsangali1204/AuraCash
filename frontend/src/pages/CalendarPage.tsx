@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { CALENDAR_EVENTS_QUERY } from "@/graphql/queries/transactions";
 import { formatCurrency } from "@/lib/utils";
 import type { CalendarEvent } from "@/types";
+import { calendarEventColor, tokenRgb } from "@/lib/theme";
 
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
 const WEEKDAYS_FULL = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -66,8 +67,8 @@ export function CalendarPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Calendário Financeiro</h1>
-        <p className="mt-1 text-sm text-gray-400">Eventos financeiros do mês</p>
+        <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Calendário Financeiro</h1>
+        <p className="mt-1 text-sm text-fg-secondary">Eventos financeiros do mês</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -75,13 +76,13 @@ export function CalendarPage() {
         <Card className="xl:col-span-2">
           {/* Navigation */}
           <div className="mb-4 flex items-center justify-between">
-            <button onClick={prevMonth} className="rounded-lg p-2 text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+            <button onClick={prevMonth} className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
               <ChevronLeft size={18} />
             </button>
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="text-base font-semibold text-fg">
               {MONTHS[month - 1]} {year}
             </h2>
-            <button onClick={nextMonth} className="rounded-lg p-2 text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+            <button onClick={nextMonth} className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
               <ChevronRight size={18} />
             </button>
           </div>
@@ -89,7 +90,7 @@ export function CalendarPage() {
           {/* Weekday headers */}
           <div className="mb-2 grid grid-cols-7 gap-1">
             {WEEKDAYS.map((d, i) => (
-              <div key={i} className="text-center text-xs font-medium text-gray-500 py-1">
+              <div key={i} className="text-center text-xs font-medium text-fg-muted py-1">
                 <span className="sm:hidden">{d}</span>
                 <span className="hidden sm:inline">{WEEKDAYS_FULL[i]}</span>
               </div>
@@ -98,9 +99,9 @@ export function CalendarPage() {
 
           {/* Days grid */}
           {loading ? (
-            <div className="h-64 animate-pulse rounded-lg bg-surface-border" />
+            <div className="h-64 animate-pulse rounded-lg bg-line" />
           ) : error ? (
-            <p className="py-12 text-center text-sm text-red-400">Erro ao carregar eventos. Tente recarregar a página.</p>
+            <p className="py-12 text-center text-sm text-negative">Erro ao carregar eventos. Tente recarregar a página.</p>
           ) : (
             <div className="grid grid-cols-7 gap-1">
               {cells.map((day, idx) => {
@@ -118,20 +119,20 @@ export function CalendarPage() {
                     aria-label={`Dia ${day}${dayEvents.length > 0 ? `, ${dayEvents.length} evento${dayEvents.length !== 1 ? "s" : ""}` : ""}`}
                     className={`relative flex min-h-[48px] sm:min-h-[60px] flex-col items-center rounded-lg p-1 sm:p-1.5 text-xs transition-colors ${
                       isSelected
-                        ? "bg-sky-600/20 border border-sky-500/50"
+                        ? "bg-brand-muted/60 border border-brand-soft/25"
                         : isToday
-                        ? "bg-sky-600/10 border border-sky-500/20"
-                        : "hover:bg-surface-hover"
+                        ? "bg-brand-muted border border-brand-soft/60"
+                        : "hover:bg-hover"
                     }`}
                   >
-                    <span className={`font-medium ${isToday ? "text-sky-400" : "text-gray-300"}`}>{day}</span>
+                    <span className={`font-medium ${isToday ? "text-brand-soft" : "text-fg-secondary"}`}>{day}</span>
                     {dayEvents.length > 0 && (
                       <div className="mt-1 flex flex-wrap justify-center gap-0.5">
                         {dayEvents.slice(0, 3).map((e, i) => (
-                          <div key={i} title={e.title} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: e.color }} />
+                          <div key={i} title={e.title} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: calendarEventColor(e.color) }} />
                         ))}
                         {dayEvents.length > 3 && (
-                          <span className="text-gray-500 text-[10px]">+{dayEvents.length - 3}</span>
+                          <span className="text-fg-secondary text-[10px]">+{dayEvents.length - 3}</span>
                         )}
                       </div>
                     )}
@@ -144,15 +145,15 @@ export function CalendarPage() {
           {/* Legend */}
           <div className="mt-4 flex flex-wrap gap-3">
             {[
-              { color: "#10b981", label: "Receita" },
-              { color: "#ef4444", label: "Despesa" },
-              { color: "#f97316", label: "Venc. fatura" },
-              { color: "#0ea5e9", label: "Recorrência" },
-              { color: "#3b82f6", label: "Transferência" },
+              { color: tokenRgb("positive"), label: "Receita" },
+              { color: tokenRgb("negative"), label: "Despesa" },
+              { color: tokenRgb("warning"), label: "Venc. fatura" },
+              { color: tokenRgb("brand-soft"), label: "Recorrência" },
+              { color: tokenRgb("info"), label: "Transferência" },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-1.5">
                 <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-xs text-gray-500">{item.label}</span>
+                <span className="text-xs text-fg-muted">{item.label}</span>
               </div>
             ))}
           </div>
@@ -160,7 +161,7 @@ export function CalendarPage() {
 
         {/* Side panel */}
         <Card>
-          <h3 className="mb-4 text-sm font-semibold text-white">
+          <h3 className="mb-4 text-sm font-semibold text-fg">
             {selectedDate
               ? `Dia ${parseInt(selectedDate)}/${month}/${year}`
               : "Selecione um dia"}
@@ -168,39 +169,39 @@ export function CalendarPage() {
 
           {!selectedDate ? (
             <div className="space-y-2">
-              <p className="text-xs text-gray-500 mb-3">Próximos eventos do mês:</p>
+              <p className="text-xs text-fg-muted mb-3">Próximos eventos do mês:</p>
               {events.slice(0, 8).map((e, i) => (
-                <div key={i} className="flex items-start gap-2 rounded-lg p-2 hover:bg-surface-hover">
-                  <div className="mt-0.5 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: e.color }} />
+                <div key={i} className="flex items-start gap-2 rounded-lg p-2 hover:bg-hover">
+                  <div className="mt-0.5 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: calendarEventColor(e.color) }} />
                   <div>
-                    <p className="text-xs text-white">{e.title}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-fg">{e.title}</p>
+                    <p className="text-xs text-fg-muted">
                       Dia {parseInt(e.date.split("-")[2])} · {EVENT_TYPE_LABELS[e.eventType] ?? e.eventType}
                       {e.amount != null && ` · ${formatCurrency(e.amount)}`}
                     </p>
                   </div>
                 </div>
               ))}
-              {error && <p className="text-sm text-red-400">Erro ao carregar eventos.</p>}
+              {error && <p className="text-sm text-negative">Erro ao carregar eventos.</p>}
               {events.length === 0 && !loading && !error && (
-                <p className="text-sm text-gray-500">Nenhum evento este mês.</p>
+                <p className="text-sm text-fg-muted">Nenhum evento este mês.</p>
               )}
             </div>
           ) : selectedEvents.length === 0 ? (
-            <p className="text-sm text-gray-500">Nenhum evento neste dia.</p>
+            <p className="text-sm text-fg-muted">Nenhum evento neste dia.</p>
           ) : (
             <div className="space-y-2">
               {selectedEvents.map((e, i) => (
-                <div key={i} className="rounded-lg border border-surface-border p-3">
+                <div key={i} className="rounded-lg border border-line p-3">
                   <div className="flex items-start gap-2">
-                    <div className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: e.color }} />
+                    <div className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: calendarEventColor(e.color) }} />
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-white">{e.title}</p>
-                      <p className="text-xs text-gray-500">{EVENT_TYPE_LABELS[e.eventType] ?? e.eventType}</p>
+                      <p className="text-sm font-medium text-fg">{e.title}</p>
+                      <p className="text-xs text-fg-muted">{EVENT_TYPE_LABELS[e.eventType] ?? e.eventType}</p>
                     </div>
                   </div>
                   {e.amount != null && (
-                    <p className="mt-2 text-right text-sm font-semibold" style={{ color: e.color }}>
+                    <p className="mt-2 text-right text-sm font-semibold" style={{ color: calendarEventColor(e.color) }}>
                       {formatCurrency(e.amount)}
                     </p>
                   )}

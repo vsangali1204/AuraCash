@@ -11,11 +11,11 @@ export function Badge({ className, variant = "default", children, ...props }: Ba
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
         {
-          "bg-sky-500/10 text-sky-400": variant === "default",
-          "bg-emerald-500/10 text-emerald-400": variant === "income",
-          "bg-red-500/10 text-red-400": variant === "expense",
-          "bg-blue-500/10 text-blue-400": variant === "transfer",
-          "bg-gray-500/10 text-gray-400": variant === "neutral",
+          "bg-brand-muted text-brand-soft": variant === "default",
+          "bg-positive-muted text-positive": variant === "income",
+          "bg-negative-muted text-negative": variant === "expense",
+          "bg-info-muted text-info": variant === "transfer",
+          "bg-raised text-fg-secondary": variant === "neutral",
         },
         className
       )}

@@ -17,7 +17,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={selectId} className="text-sm font-medium text-gray-300">
+          <label htmlFor={selectId} className="text-sm font-medium text-fg-secondary">
             {label}
           </label>
         )}
@@ -28,10 +28,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           aria-describedby={error ? errorId : undefined}
           className={cn(
             // text-base (16px) no mobile evita zoom automático do iOS Safari ao focar o campo
-            "h-11 w-full rounded-xl border border-surface-border bg-surface px-3.5 text-base sm:text-sm text-white transition-colors",
-            "hover:border-gray-600 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/30",
+            "h-11 w-full rounded-xl border border-line-strong bg-canvas px-3.5 text-base sm:text-sm text-fg transition-colors",
+            "hover:border-fg-muted focus:border-brand-soft focus:outline-none focus:ring-2 focus:ring-brand/30",
             "disabled:cursor-not-allowed disabled:opacity-50",
-            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
+            error && "border-negative focus:border-negative focus:ring-negative/30",
             className
           )}
           {...props}
@@ -47,7 +47,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             </option>
           ))}
         </select>
-        {error && <p id={errorId} className="text-xs text-red-400">{error}</p>}
+        {error && <p id={errorId} className="text-xs text-negative">{error}</p>}
       </div>
     );
   }

@@ -35,6 +35,7 @@ import {
   RECEIPT_STATUS_LABELS, PAYMENT_METHOD_LABELS, todayISO,
 } from "@/lib/utils";
 import type { Account, Transaction, Receipt } from "@/types";
+import { tokenHex } from "@/lib/theme";
 
 const receiptSchema = z.object({
   amountReceived: z.coerce.number().positive("Valor positivo"),
@@ -126,15 +127,15 @@ function ReceiptModalForm({
 
       {/* Pagamento parcial — opção de adiar restante */}
       {isPartial && (
-        <div className="rounded-xl border border-amber-500/25 bg-amber-500/8 p-3 space-y-2.5">
+        <div className="rounded-xl border border-warning/25 bg-warning-muted p-3 space-y-2.5">
           <label className="flex items-center gap-2.5 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={deferRemaining}
               onChange={(e) => setDeferRemaining(e.target.checked)}
-              className="h-4 w-4 rounded border-surface-border bg-surface accent-amber-500 cursor-pointer"
+              className="h-4 w-4 rounded border-line bg-canvas accent-warning cursor-pointer"
             />
-            <span className="text-sm text-amber-300">
+            <span className="text-sm text-warning">
               Adiar saldo restante{" "}
               <span className="font-semibold">({formatCurrency(leftover)})</span>{" "}
               para o próximo mês
@@ -152,8 +153,8 @@ function ReceiptModalForm({
 
       {/* Pagamento a mais */}
       {isOverpayment && (
-        <div className="rounded-xl border border-blue-500/25 bg-blue-500/8 px-3 py-2.5">
-          <p className="text-xs text-blue-300">
+        <div className="rounded-xl border border-info/25 bg-info-muted px-3 py-2.5">
+          <p className="text-xs text-info">
             Valor acima do pendente —{" "}
             <span className="font-semibold">
               {formatCurrency(receivingTx.remainingAmount)}
@@ -204,49 +205,49 @@ function BulkReceiveForm({
   return (
     <div className="space-y-4">
       {/* Resumo */}
-      <div className="rounded-xl bg-surface border border-surface-border p-4 space-y-2">
+      <div className="rounded-xl bg-canvas border border-line p-4 space-y-2">
         {bulkPersonLabel && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500">Devedor:</span>
-            <span className="text-sm font-semibold text-amber-400">{bulkPersonLabel}</span>
+            <span className="text-xs text-fg-muted">Devedor:</span>
+            <span className="text-sm font-semibold text-warning">{bulkPersonLabel}</span>
           </div>
         )}
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <p className="text-gray-500">Lançamentos</p>
-            <p className="text-lg font-bold text-white">{selectedCount}</p>
+            <p className="text-fg-muted">Lançamentos</p>
+            <p className="text-lg font-bold text-fg">{selectedCount}</p>
           </div>
           <div>
-            <p className="text-gray-500">Total pendente</p>
-            <p className="text-lg font-bold text-amber-400">{formatCurrency(selectedAmount)}</p>
+            <p className="text-fg-muted">Total pendente</p>
+            <p className="text-lg font-bold text-warning">{formatCurrency(selectedAmount)}</p>
           </div>
         </div>
 
         {/* Preview do rateio */}
         {isProrated && !exceedsTotal && (
-          <div className="mt-1 rounded-lg bg-sky-500/8 border border-sky-500/20 px-3 py-2 space-y-1">
-            <p className="text-xs font-semibold text-sky-300">Rateio proporcional</p>
+          <div className="mt-1 rounded-lg bg-brand-muted border border-brand-soft/20 px-3 py-2 space-y-1">
+            <p className="text-xs font-semibold text-brand-soft">Rateio proporcional</p>
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Valor a distribuir</span>
-              <span className="font-semibold text-white">{formatCurrency(parsedTotal)}</span>
+              <span className="text-fg-secondary">Valor a distribuir</span>
+              <span className="font-semibold text-fg">{formatCurrency(parsedTotal)}</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Saldo após pagamento</span>
-              <span className="font-semibold text-amber-400">{formatCurrency(selectedAmount - parsedTotal)}</span>
+              <span className="text-fg-secondary">Saldo após pagamento</span>
+              <span className="font-semibold text-warning">{formatCurrency(selectedAmount - parsedTotal)}</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="text-gray-400">Média por lançamento</span>
-              <span className="font-medium text-gray-300">{formatCurrency(parsedTotal / selectedCount)}</span>
+              <span className="text-fg-secondary">Média por lançamento</span>
+              <span className="font-medium text-fg-secondary">{formatCurrency(parsedTotal / selectedCount)}</span>
             </div>
           </div>
         )}
         {exceedsTotal && (
-          <p className="text-xs text-amber-400 mt-1">
+          <p className="text-xs text-warning mt-1">
             Valor acima do total pendente — será tratado como pagamento integral.
           </p>
         )}
         {!isProrated && (
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-fg-muted">
             Sem valor informado: cada lançamento será quitado integralmente.
           </p>
         )}
@@ -577,23 +578,23 @@ export function ReceivablesPage() {
         className={cn(
           "group px-4 py-4 transition-colors",
           isProjected
-            ? "border-l-2 border-dashed border-sky-500/30 bg-sky-500/[0.03]"
-            : isSelected ? "bg-sky-500/5" : "hover:bg-surface-hover/30"
+            ? "border-l-2 border-dashed border-brand-soft/30 bg-brand-muted"
+            : isSelected ? "bg-brand-muted" : "hover:bg-hover/30"
         )}
       >
         <div className="flex gap-3">
           {/* Checkbox */}
           {isProjected ? (
-            <span className="mt-0.5 shrink-0 text-sky-500/50" title="Previsão — ainda não gerado">
+            <span className="mt-0.5 shrink-0 text-fg-secondary" title="Previsão — ainda não gerado">
               <Clock size={18} />
             </span>
           ) : (
             <button
               onClick={() => toggleOne(tx.id)}
-              className="mt-0.5 shrink-0 text-gray-500 hover:text-sky-400 transition-colors"
+              className="mt-0.5 shrink-0 text-fg-secondary hover:text-brand-soft transition-colors"
             >
               {isSelected
-                ? <CheckSquare size={18} className="text-sky-400" />
+                ? <CheckSquare size={18} className="text-brand-soft" />
                 : <Square size={18} />}
             </button>
           )}
@@ -602,21 +603,21 @@ export function ReceivablesPage() {
             {/* Linha 1: descrição + valor */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-white leading-snug">
+                <p className="text-sm font-semibold text-fg leading-snug">
                   {tx.description}
                 </p>
                 {tx.debtorName && viewMode === "list" && (
-                  <p className="mt-0.5 text-xs font-medium text-amber-400 flex items-center gap-1">
+                  <p className="mt-0.5 text-xs font-medium text-warning flex items-center gap-1">
                     <span className="opacity-70">↩</span> {tx.debtorName}
                   </p>
                 )}
               </div>
               <div className="text-right shrink-0">
-                <p className="text-base font-bold text-white tabular-nums">
+                <p className="text-base font-bold text-fg tabular-nums">
                   {formatCurrency(tx.amount)}
                 </p>
                 {tx.totalInstallments && tx.totalInstallments > 1 && (
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-[11px] text-fg-secondary">
                     parc. {tx.installmentNumber}/{tx.totalInstallments}
                   </p>
                 )}
@@ -625,27 +626,27 @@ export function ReceivablesPage() {
 
             {/* Linha 2: meta info */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-xs text-gray-500">{formatDate(tx.date)}</span>
-              <span className="text-gray-700">·</span>
-              <span className="text-xs text-gray-500">{PAYMENT_METHOD_LABELS[tx.paymentMethod]}</span>
+              <span className="text-xs text-fg-secondary">{formatDate(tx.date)}</span>
+              <span className="text-line-strong">·</span>
+              <span className="text-xs text-fg-secondary">{PAYMENT_METHOD_LABELS[tx.paymentMethod]}</span>
               {due && (
                 <>
-                  <span className="text-gray-700">·</span>
+                  <span className="text-line-strong">·</span>
                   <span className={cn(
                     "text-xs font-medium",
-                    isOverdueItem ? "text-red-400" : "text-sky-400"
+                    isOverdueItem ? "text-negative" : "text-brand-soft"
                   )}>
                     {isOverdueItem ? "⚠ Venceu " : "Prev. "}{formatDate(due)}
                   </span>
                 </>
               )}
               {isRemainder && (
-                <Badge variant="neutral" className="border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">
+                <Badge variant="neutral" className="border border-brand-soft/30 bg-brand-muted text-brand-soft">
                   ↩ saldo parcial
                 </Badge>
               )}
               {isProjected ? (
-                <Badge variant="neutral" className="border border-sky-500/30 bg-sky-500/10 text-sky-300">
+                <Badge variant="neutral" className="border border-brand-soft/30 bg-brand-muted text-brand-soft">
                   Previsto
                 </Badge>
               ) : tx.receiptStatus && (
@@ -657,21 +658,21 @@ export function ReceivablesPage() {
 
             {/* Linha 3: status de recebimento parcial */}
             {isPartial && (
-              <div className="flex items-center gap-3 rounded-lg bg-emerald-500/8 border border-emerald-500/15 px-3 py-1.5">
-                <TrendingUp size={13} className="text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-3 rounded-lg bg-positive-muted border border-positive/15 px-3 py-1.5">
+                <TrendingUp size={13} className="text-positive shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs text-emerald-400">
+                    <span className="text-xs text-positive">
                       Recebido: {formatCurrency(tx.receivedAmount)}
                     </span>
-                    <span className="text-xs font-semibold text-amber-400">
+                    <span className="text-xs font-semibold text-warning">
                       Pendente: {formatCurrency(tx.remainingAmount)}
                     </span>
                   </div>
                   {/* progress bar */}
-                  <div className="mt-1 h-1 rounded-full bg-surface-border">
+                  <div className="mt-1 h-1 rounded-full bg-line">
                     <div
-                      className="h-1 rounded-full bg-emerald-500"
+                      className="h-1 rounded-full bg-positive"
                       style={{ width: `${Math.min(100, (tx.receivedAmount / tx.amount) * 100)}%` }}
                     />
                   </div>
@@ -695,7 +696,7 @@ export function ReceivablesPage() {
                   </Button>
                 </div>
               ) : (
-                <p className="text-xs text-gray-600 italic">
+                <p className="text-xs text-fg-secondary italic">
                   Previsão da recorrência — gerado automaticamente quando o dia chegar.
                 </p>
               )
@@ -748,7 +749,7 @@ export function ReceivablesPage() {
       const catMap = new Map<string, CategoryTotal>();
       for (const tx of allTxsSelected) {
         const name = tx.category?.name ?? "Sem categoria";
-        const color = tx.category?.color ?? "#94a3b8";
+        const color = tx.category?.color ?? tokenHex("fg-muted");
         const cur = catMap.get(name);
         if (cur) cur.amount += tx.remainingAmount;
         else catMap.set(name, { name, color, amount: tx.remainingAmount });
@@ -775,10 +776,10 @@ export function ReceivablesPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Valores a Receber</h1>
-          <p className="mt-1 text-sm text-gray-400">
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Valores a Receber</h1>
+          <p className="mt-1 text-sm text-fg-secondary">
             Total pendente:{" "}
-            <span className="font-semibold text-amber-400">{formatCurrency(totalPending)}</span>
+            <span className="font-semibold text-warning">{formatCurrency(totalPending)}</span>
           </p>
         </div>
         <Button size="sm" variant="secondary" onClick={openPdfModal} className="shrink-0">
@@ -790,22 +791,22 @@ export function ReceivablesPage() {
       {overdueTotal > 0 && filterMode !== "overdue" && (
         <button
           onClick={() => changePeriod("overdue")}
-          className="flex w-full items-center justify-between gap-2 rounded-lg border border-red-500/25 bg-red-500/5 px-3 py-2 text-left transition-colors hover:bg-red-500/10"
+          className="flex w-full items-center justify-between gap-2 rounded-lg border border-negative/25 bg-negative-muted px-3 py-2 text-left transition-colors hover:border-negative/50"
         >
-          <span className="flex items-center gap-2 text-xs font-medium text-red-300">
+          <span className="flex items-center gap-2 text-xs font-medium text-negative">
             <AlertCircle size={13} /> Você tem valores atrasados
           </span>
-          <span className="text-xs font-semibold text-red-400">{formatCurrency(overdueTotal)} →</span>
+          <span className="text-xs font-semibold text-negative">{formatCurrency(overdueTotal)} →</span>
         </button>
       )}
 
       {/* Modo de filtro: Meses / Atrasados / Todos */}
-      <div className="grid grid-cols-3 gap-1 rounded-lg border border-surface-border bg-surface-card p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-lg border border-line bg-card p-1">
         <button
           onClick={selectMonthsMode}
           className={cn(
             "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-sm font-medium transition-colors",
-            filterMode === "months" ? "bg-sky-600 text-white" : "text-gray-400 hover:text-white"
+            filterMode === "months" ? "bg-brand text-brand-fg" : "text-fg-secondary hover:text-fg"
           )}
         >
           <Calendar size={14} /> Meses
@@ -814,7 +815,7 @@ export function ReceivablesPage() {
           onClick={() => changePeriod("overdue")}
           className={cn(
             "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-sm font-medium transition-colors",
-            filterMode === "overdue" ? "bg-red-600 text-white" : "text-gray-400 hover:text-white"
+            filterMode === "overdue" ? "bg-negative-muted text-negative ring-1 ring-inset ring-negative/40" : "text-fg-secondary hover:text-fg"
           )}
         >
           <AlertCircle size={14} /> Atrasados
@@ -823,7 +824,7 @@ export function ReceivablesPage() {
           onClick={() => changePeriod("all")}
           className={cn(
             "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-sm font-medium transition-colors",
-            filterMode === "all" ? "bg-amber-600 text-white" : "text-gray-400 hover:text-white"
+            filterMode === "all" ? "bg-warning-muted text-warning ring-1 ring-inset ring-warning/40" : "text-fg-secondary hover:text-fg"
           )}
         >
           <Users size={14} /> Todos
@@ -832,24 +833,24 @@ export function ReceivablesPage() {
 
       {/* Navegador de mês — só aparece no modo "Meses" */}
       {filterMode === "months" && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-surface-card px-2 py-2">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-card px-2 py-2">
           <button
             aria-label="Mês anterior"
             disabled={monthIdx === 0}
             onClick={() => changePeriod(monthTabs[monthIdx - 1].value)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-gray-400"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-secondary transition-colors hover:text-fg disabled:opacity-30 disabled:hover:text-fg-secondary"
           >
             <ChevronLeft size={18} />
           </button>
-          <span className="text-sm font-semibold capitalize text-white">
+          <span className="text-sm font-semibold capitalize text-fg">
             {monthTabs[monthIdx].label}
-            {monthIdx === 0 && <span className="ml-1.5 text-[11px] font-normal text-sky-400">(atual)</span>}
+            {monthIdx === 0 && <span className="ml-1.5 text-[11px] font-normal text-brand-soft">(atual)</span>}
           </span>
           <button
             aria-label="Próximo mês"
             disabled={monthIdx === monthTabs.length - 1}
             onClick={() => changePeriod(monthTabs[monthIdx + 1].value)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-gray-400"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-secondary transition-colors hover:text-fg disabled:opacity-30 disabled:hover:text-fg-secondary"
           >
             <ChevronRight size={18} />
           </button>
@@ -860,24 +861,24 @@ export function ReceivablesPage() {
       <Card
         className={cn(
           "flex items-center justify-between gap-3",
-          filterMode === "overdue" ? "border-red-500/30 bg-red-500/5"
-          : filterMode === "all" ? "border-amber-500/30 bg-amber-500/5"
-          : "border-sky-500/30 bg-sky-500/5"
+          filterMode === "overdue" ? "border-negative/30 bg-negative-muted"
+          : filterMode === "all" ? "border-warning/30 bg-warning-muted"
+          : "border-brand-soft/30 bg-brand-muted"
         )}
       >
         <div className="min-w-0">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-fg-secondary">
             {filterMode === "months" ? "Previsto para" : "Mostrando"}
           </p>
-          <p className="truncate text-sm font-semibold capitalize text-white">{currentPeriodLabel}</p>
-          <p className="mt-0.5 text-xs text-gray-500">{filteredTransactions.length} lançamento(s)</p>
+          <p className="truncate text-sm font-semibold capitalize text-fg">{currentPeriodLabel}</p>
+          <p className="mt-0.5 text-xs text-fg-secondary">{filteredTransactions.length} lançamento(s)</p>
         </div>
         <p
           className={cn(
             "shrink-0 text-xl font-bold tabular-nums",
-            filterMode === "overdue" ? "text-red-400"
-            : filterMode === "all" ? "text-amber-400"
-            : "text-sky-400"
+            filterMode === "overdue" ? "text-negative"
+            : filterMode === "all" ? "text-warning"
+            : "text-brand-soft"
           )}
         >
           {formatCurrency(selectedTotal)}
@@ -887,18 +888,18 @@ export function ReceivablesPage() {
       {/* Barra de busca + toggle de visualização */}
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted pointer-events-none" />
           <input
             type="text"
             placeholder="Filtrar por pessoa ou descrição…"
             value={debtorFilter}
             onChange={(e) => setDebtorFilter(e.target.value)}
-            className="w-full rounded-lg border border-surface-border bg-surface-card py-2 pl-8 pr-8 text-sm text-white placeholder-gray-500 outline-none focus:border-sky-500/60 focus:ring-1 focus:ring-sky-500/20"
+            className="w-full rounded-lg border border-line bg-card py-2 pl-8 pr-8 text-sm text-fg placeholder:text-fg-muted outline-none focus:border-brand-soft/60 focus:ring-1 focus:ring-brand/30"
           />
           {debtorFilter && (
             <button
               onClick={() => setDebtorFilter("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fg-muted hover:text-fg transition-colors"
             >
               <X size={14} />
             </button>
@@ -906,13 +907,13 @@ export function ReceivablesPage() {
         </div>
 
         {/* Toggle Lista / Por pessoa */}
-        <div className="flex rounded-lg border border-surface-border bg-surface-card overflow-hidden shrink-0">
+        <div className="flex rounded-lg border border-line bg-card overflow-hidden shrink-0">
           <button
             onClick={() => setViewMode("list")}
             title="Lista"
             className={cn(
-              "flex items-center gap-1.5 px-3 py-2 text-sm transition-colors",
-              viewMode === "list" ? "bg-surface-hover text-white" : "text-gray-400 hover:text-white"
+              "flex items-center gap-1.5 px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
+              viewMode === "list" ? "bg-hover text-fg" : "text-fg-secondary hover:text-fg"
             )}
           >
             <List size={15} />
@@ -922,8 +923,8 @@ export function ReceivablesPage() {
             onClick={() => setViewMode("by_person")}
             title="Por pessoa"
             className={cn(
-              "flex items-center gap-1.5 border-l border-surface-border px-3 py-2 text-sm transition-colors",
-              viewMode === "by_person" ? "bg-surface-hover text-white" : "text-gray-400 hover:text-white"
+              "flex items-center gap-1.5 border-l border-line px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
+              viewMode === "by_person" ? "bg-hover text-fg" : "text-fg-secondary hover:text-fg"
             )}
           >
             <UserCheck size={15} />
@@ -934,12 +935,12 @@ export function ReceivablesPage() {
 
       {/* Barra de ação em lote */}
       {selected.size > 0 && (
-        <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 space-y-3">
+        <div className="rounded-xl border border-brand-soft/30 bg-brand-muted px-4 py-3 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-sm font-semibold text-white">{selected.size} selecionado(s)</p>
-              <p className="text-xs text-gray-400">
-                Total: <span className="font-semibold text-emerald-400">{formatCurrency(selectedAmount)}</span>
+              <p className="text-sm font-semibold text-fg">{selected.size} selecionado(s)</p>
+              <p className="text-xs text-fg-secondary">
+                Total: <span className="font-semibold text-positive">{formatCurrency(selectedAmount)}</span>
               </p>
             </div>
             <Button variant="secondary" size="sm" onClick={() => setSelected(new Set())}>
@@ -956,12 +957,12 @@ export function ReceivablesPage() {
       {viewMode === "list" && (
         loading ? (
           <div className="space-y-2">
-            {[...Array(4)].map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-surface-card" />)}
+            {[...Array(4)].map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-card" />)}
           </div>
         ) : filteredTransactions.length === 0 ? (
           <Card className="flex flex-col items-center gap-3 py-14">
-            <Users size={36} className="text-gray-600" />
-            <p className="text-sm text-gray-500 text-center px-4">
+            <Users size={36} className="text-fg-muted" />
+            <p className="text-sm text-fg-muted text-center px-4">
               {debtorFilter
                 ? `Nenhum resultado para "${debtorFilter}".`
                 : period === "overdue" ? "Nenhum valor atrasado."
@@ -972,18 +973,18 @@ export function ReceivablesPage() {
         ) : (
           <Card padding="none" className="overflow-hidden">
             {/* Cabeçalho com seleção geral */}
-            <div className="flex items-center gap-3 border-b border-surface-border px-4 py-3 bg-surface-card/50">
-              <button onClick={toggleAll} className="text-gray-400 hover:text-white transition-colors shrink-0">
-                {allSelected ? <CheckSquare size={18} className="text-sky-400" /> : <Square size={18} />}
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3 bg-card/50">
+              <button onClick={toggleAll} className="text-fg-secondary hover:text-fg transition-colors shrink-0">
+                {allSelected ? <CheckSquare size={18} className="text-brand-soft" /> : <Square size={18} />}
               </button>
-              <span className="text-xs text-gray-500 flex-1">
+              <span className="text-xs text-fg-muted flex-1">
                 {filteredTransactions.length} lançamento(s)
               </span>
-              <span className="text-xs font-semibold text-amber-400">
+              <span className="text-xs font-semibold text-warning">
                 {formatCurrency(filteredTransactions.reduce((s, t) => s + t.remainingAmount, 0))} pendente
               </span>
             </div>
-            <div className="divide-y divide-surface-border/60">
+            <div className="divide-y divide-line/60">
               {filteredTransactions.map(renderTxRow)}
             </div>
           </Card>
@@ -994,12 +995,12 @@ export function ReceivablesPage() {
       {viewMode === "by_person" && (
         loading ? (
           <div className="space-y-3">
-            {[...Array(3)].map((_, i) => <div key={i} className="h-20 animate-pulse rounded-xl bg-surface-card" />)}
+            {[...Array(3)].map((_, i) => <div key={i} className="h-20 animate-pulse rounded-xl bg-card" />)}
           </div>
         ) : groupedByPerson.size === 0 ? (
           <Card className="flex flex-col items-center gap-3 py-14">
-            <UserCheck size={36} className="text-gray-600" />
-            <p className="text-sm text-gray-500">
+            <UserCheck size={36} className="text-fg-muted" />
+            <p className="text-sm text-fg-muted">
               {debtorFilter ? `Nenhum resultado para "${debtorFilter}".` : "Nenhum valor a receber pendente."}
             </p>
           </Card>
@@ -1019,7 +1020,7 @@ export function ReceivablesPage() {
                 <Card key={key} padding="none" className="overflow-hidden">
                   {/* Cabeçalho da pessoa */}
                   <button
-                    className="w-full text-left px-4 py-4 hover:bg-surface-hover/30 transition-colors"
+                    className="w-full text-left px-4 py-4 hover:bg-hover/30 transition-colors"
                     onClick={() => setExpandedPerson(isExpanded ? null : key)}
                   >
                     <div className="flex items-center gap-3">
@@ -1029,17 +1030,17 @@ export function ReceivablesPage() {
                         tabIndex={0}
                         onClick={(e) => { e.stopPropagation(); togglePerson(key); }}
                         onKeyDown={(e) => e.key === "Enter" && togglePerson(key)}
-                        className="shrink-0 text-gray-400 hover:text-sky-400 transition-colors"
+                        className="shrink-0 text-fg-secondary hover:text-brand-soft transition-colors"
                       >
                         {personSelected
-                          ? <CheckSquare size={18} className="text-sky-400" />
+                          ? <CheckSquare size={18} className="text-brand-soft" />
                           : personPartial
-                          ? <CheckSquare size={18} className="text-sky-400/50" />
+                          ? <CheckSquare size={18} className="text-fg-muted" />
                           : <Square size={18} />}
                       </span>
 
                       {/* Avatar */}
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warning-muted text-warning">
                         <span className="text-sm font-bold">
                           {personLabel === "Sem devedor" ? "?" : personLabel.charAt(0).toUpperCase()}
                         </span>
@@ -1047,12 +1048,12 @@ export function ReceivablesPage() {
 
                       {/* Info */}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-white truncate">{personLabel}</p>
-                        <p className="text-xs text-gray-500">{txs.length} lançamento(s)</p>
+                        <p className="text-sm font-semibold text-fg truncate">{personLabel}</p>
+                        <p className="text-xs text-fg-muted">{txs.length} lançamento(s)</p>
                         {/* Mini progress */}
                         {paidPct > 0 && (
-                          <div className="mt-1.5 h-1 rounded-full bg-surface-border w-24">
-                            <div className="h-1 rounded-full bg-emerald-500" style={{ width: `${paidPct}%` }} />
+                          <div className="mt-1.5 h-1 rounded-full bg-line w-24">
+                            <div className="h-1 rounded-full bg-positive" style={{ width: `${paidPct}%` }} />
                           </div>
                         )}
                       </div>
@@ -1060,12 +1061,12 @@ export function ReceivablesPage() {
                       {/* Valor + chevron */}
                       <div className="text-right shrink-0 flex items-center gap-2">
                         <div>
-                          <p className="text-sm font-bold text-amber-400 tabular-nums">
+                          <p className="text-sm font-bold text-warning tabular-nums">
                             {formatCurrency(personPending)}
                           </p>
-                          <p className="text-[11px] text-gray-500">pendente</p>
+                          <p className="text-[11px] text-fg-muted">pendente</p>
                         </div>
-                        {isExpanded ? <ChevronUp size={15} className="text-gray-400" /> : <ChevronDown size={15} className="text-gray-400" />}
+                        {isExpanded ? <ChevronUp size={15} className="text-fg-secondary" /> : <ChevronDown size={15} className="text-fg-secondary" />}
                       </div>
                     </div>
                   </button>
@@ -1087,11 +1088,11 @@ export function ReceivablesPage() {
                   {/* Lançamentos expandidos */}
                   {isExpanded && (
                     <>
-                      <div className="border-t border-surface-border divide-y divide-surface-border/60">
+                      <div className="border-t border-line divide-y divide-line/60">
                         {txs.map(renderTxRow)}
                       </div>
                       {personRealTxs.length > 0 && (
-                        <div className="border-t border-surface-border px-4 py-3">
+                        <div className="border-t border-line px-4 py-3">
                           <Button
                             size="sm"
                             onClick={() => openBulkForPerson(key)}
@@ -1115,32 +1116,32 @@ export function ReceivablesPage() {
         {receivingTx && (
           <div className="space-y-4">
             {/* Info da transação */}
-            <div className="rounded-xl bg-surface border border-surface-border p-4 space-y-2">
-              <p className="text-sm font-semibold text-white">{receivingTx.description}</p>
+            <div className="rounded-xl bg-canvas border border-line p-4 space-y-2">
+              <p className="text-sm font-semibold text-fg">{receivingTx.description}</p>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {receivingTx.debtorName && (
                   <div>
-                    <p className="text-gray-500">Devedor</p>
-                    <p className="font-medium text-amber-400">{receivingTx.debtorName}</p>
+                    <p className="text-fg-muted">Devedor</p>
+                    <p className="font-medium text-warning">{receivingTx.debtorName}</p>
                   </div>
                 )}
                 {dueDate(receivingTx) && (
                   <div>
-                    <p className="text-gray-500">Previsão</p>
-                    <p className="font-medium text-sky-400">{formatDate(dueDate(receivingTx)!)}</p>
+                    <p className="text-fg-muted">Previsão</p>
+                    <p className="font-medium text-brand-soft">{formatDate(dueDate(receivingTx)!)}</p>
                   </div>
                 )}
                 <div>
-                  <p className="text-gray-500">Valor total</p>
-                  <p className="font-semibold text-white">{formatCurrency(receivingTx.amount)}</p>
+                  <p className="text-fg-muted">Valor total</p>
+                  <p className="font-semibold text-fg">{formatCurrency(receivingTx.amount)}</p>
                 </div>
                 <div>
-                  <p className="text-gray-500">Pendente</p>
-                  <p className="font-bold text-amber-400">{formatCurrency(receivingTx.remainingAmount)}</p>
+                  <p className="text-fg-muted">Pendente</p>
+                  <p className="font-bold text-warning">{formatCurrency(receivingTx.remainingAmount)}</p>
                 </div>
               </div>
               {receivingTx.receivedAmount > 0 && (
-                <p className="text-xs text-emerald-400">
+                <p className="text-xs text-positive">
                   Já recebido: {formatCurrency(receivingTx.receivedAmount)}
                 </p>
               )}
@@ -1169,19 +1170,19 @@ export function ReceivablesPage() {
       >
         {historyTx && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-surface border border-surface-border p-3 space-y-1">
-              <p className="text-sm font-semibold text-white">{historyTx.description}</p>
+            <div className="rounded-xl bg-canvas border border-line p-3 space-y-1">
+              <p className="text-sm font-semibold text-fg">{historyTx.description}</p>
               {historyTx.debtorName && (
-                <p className="text-xs text-amber-400">{historyTx.debtorName}</p>
+                <p className="text-xs text-warning">{historyTx.debtorName}</p>
               )}
               <div className="flex gap-4 text-xs mt-1">
-                <span className="text-gray-500">Total: <span className="text-white font-medium">{formatCurrency(historyTx.amount)}</span></span>
-                <span className="text-gray-500">Recebido: <span className="text-emerald-400 font-medium">{formatCurrency(historyTx.receivedAmount)}</span></span>
-                <span className="text-gray-500">Pendente: <span className="text-amber-400 font-medium">{formatCurrency(historyTx.remainingAmount)}</span></span>
+                <span className="text-fg-muted">Total: <span className="text-fg font-medium">{formatCurrency(historyTx.amount)}</span></span>
+                <span className="text-fg-muted">Recebido: <span className="text-positive font-medium">{formatCurrency(historyTx.receivedAmount)}</span></span>
+                <span className="text-fg-muted">Pendente: <span className="text-warning font-medium">{formatCurrency(historyTx.remainingAmount)}</span></span>
               </div>
-              <div className="mt-2 h-1.5 rounded-full bg-surface-border">
+              <div className="mt-2 h-1.5 rounded-full bg-line">
                 <div
-                  className="h-1.5 rounded-full bg-emerald-500"
+                  className="h-1.5 rounded-full bg-positive"
                   style={{ width: `${Math.min(100, (historyTx.receivedAmount / historyTx.amount) * 100)}%` }}
                 />
               </div>
@@ -1189,20 +1190,20 @@ export function ReceivablesPage() {
 
             {receiptsLoading ? (
               <div className="space-y-2">
-                {[...Array(3)].map((_, i) => <div key={i} className="h-12 animate-pulse rounded-lg bg-surface-card" />)}
+                {[...Array(3)].map((_, i) => <div key={i} className="h-12 animate-pulse rounded-lg bg-card" />)}
               </div>
             ) : receiptsData?.receipts.length === 0 ? (
-              <p className="text-center text-sm text-gray-500 py-4">Nenhum recebimento registrado.</p>
+              <p className="text-center text-sm text-fg-muted py-4">Nenhum recebimento registrado.</p>
             ) : (
               <div className="space-y-2">
                 {receiptsData?.receipts.map((r) => (
-                  <div key={r.id} className="rounded-lg border border-surface-border bg-surface-card px-3 py-2.5">
+                  <div key={r.id} className="rounded-lg border border-line bg-card px-3 py-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-emerald-400">{formatCurrency(r.amountReceived)}</span>
-                      <span className="text-xs text-gray-400">{formatDate(r.receiptDate)}</span>
+                      <span className="text-sm font-semibold text-positive">{formatCurrency(r.amountReceived)}</span>
+                      <span className="text-xs text-fg-secondary">{formatDate(r.receiptDate)}</span>
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">{r.destinationAccountName}</p>
-                    {r.notes && <p className="text-xs text-gray-600 mt-0.5 italic">{r.notes}</p>}
+                    <p className="text-xs text-fg-muted mt-0.5">{r.destinationAccountName}</p>
+                    {r.notes && <p className="text-xs text-fg-muted mt-0.5 italic">{r.notes}</p>}
                   </div>
                 ))}
               </div>
@@ -1243,30 +1244,30 @@ export function ReceivablesPage() {
       >
         <div className="space-y-4">
           {/* Active period indicator */}
-          <div className="flex items-center gap-2 rounded-lg border border-sky-500/20 bg-sky-500/8 px-3 py-2">
-            <Calendar size={13} className="text-sky-400 shrink-0" />
-            <p className="text-xs text-sky-300">
+          <div className="flex items-center gap-2 rounded-lg border border-brand-soft/20 bg-brand-muted px-3 py-2">
+            <Calendar size={13} className="text-brand-soft shrink-0" />
+            <p className="text-xs text-brand-soft">
               Período: <span className="font-semibold">{currentPeriodLabel}</span>
-              {debtorFilter && <span className="text-sky-400/70"> · filtro "{debtorFilter}"</span>}
+              {debtorFilter && <span className="text-fg-secondary"> · filtro "{debtorFilter}"</span>}
             </p>
           </div>
 
           {/* Selection header */}
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-400">
-              <span className="font-semibold text-white">{pdfSelectedDebtors.size}</span> de{" "}
+            <p className="text-sm text-fg-secondary">
+              <span className="font-semibold text-fg">{pdfSelectedDebtors.size}</span> de{" "}
               {allDebtorsForPdf.size} pessoa(s) selecionada(s)
             </p>
             <div className="flex gap-2">
               <button
-                className="text-xs text-sky-400 hover:text-sky-300 transition-colors"
+                className="text-xs text-brand-soft hover:text-fg transition-colors"
                 onClick={() => setPdfSelectedDebtors(new Set(allDebtorsForPdf.keys()))}
               >
                 Todas
               </button>
-              <span className="text-gray-600">·</span>
+              <span className="text-fg-muted">·</span>
               <button
-                className="text-xs text-gray-500 hover:text-white transition-colors"
+                className="text-xs text-fg-muted hover:text-fg transition-colors"
                 onClick={() => setPdfSelectedDebtors(new Set())}
               >
                 Limpar
@@ -1275,7 +1276,7 @@ export function ReceivablesPage() {
           </div>
 
           {/* Debtor list */}
-          <div className="max-h-64 overflow-y-auto space-y-1 rounded-xl border border-surface-border p-2">
+          <div className="max-h-64 overflow-y-auto space-y-1 rounded-xl border border-line p-2">
             {[...allDebtorsForPdf.entries()].map(([key, txs]) => {
               const label = key === NO_DEBTOR_KEY ? "Sem devedor" : key;
               const pending = txs.reduce((s, t) => s + t.remainingAmount, 0);
@@ -1294,21 +1295,21 @@ export function ReceivablesPage() {
                   className={cn(
                     "w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
                     isSelected
-                      ? "bg-sky-500/10 border border-sky-500/30"
-                      : "border border-transparent hover:bg-surface-hover/30"
+                      ? "bg-brand-muted border border-brand-soft/30"
+                      : "border border-transparent hover:bg-hover/30"
                   )}
                 >
                   {isSelected
-                    ? <CheckSquare size={16} className="text-sky-400 shrink-0" />
-                    : <Square size={16} className="text-gray-500 shrink-0" />}
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold">
+                    ? <CheckSquare size={16} className="text-brand-soft shrink-0" />
+                    : <Square size={16} className="text-fg-muted shrink-0" />}
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-warning-muted text-warning text-xs font-bold">
                     {label.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{label}</p>
-                    <p className="text-xs text-gray-500">{txs.length} lançamento(s)</p>
+                    <p className="text-sm font-medium text-fg truncate">{label}</p>
+                    <p className="text-xs text-fg-secondary">{txs.length} lançamento(s)</p>
                   </div>
-                  <span className="text-xs font-semibold text-amber-400 shrink-0 tabular-nums">
+                  <span className="text-xs font-semibold text-warning shrink-0 tabular-nums">
                     {formatCurrency(pending)}
                   </span>
                 </button>

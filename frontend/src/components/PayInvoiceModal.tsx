@@ -142,20 +142,20 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
     <Modal open={!!invoice} onClose={onClose} title="Pagar fatura" size="sm">
       {invoice && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-surface-border bg-surface p-4">
+          <div className="rounded-xl border border-line bg-canvas p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs text-gray-500">Fatura</p>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-xs text-fg-muted">Fatura</p>
+                <p className="text-sm font-semibold text-fg">
                   {formatMonthYear(invoice.referenceMonth)}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xl font-bold tabular-nums text-white">
+                <p className="text-xl font-bold tabular-nums text-fg">
                   {formatCurrency(invoice.totalAmount)}
                 </p>
                 {invoiceSettled(invoice) > 0 && (
-                  <p className="text-xs text-amber-400">falta {formatCurrency(outstanding)}</p>
+                  <p className="text-xs text-warning">falta {formatCurrency(outstanding)}</p>
                 )}
               </div>
             </div>
@@ -168,14 +168,14 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
               className={cn(
                 "flex flex-col items-start gap-0.5 rounded-xl border px-3 py-2.5 text-left transition-colors",
                 mode === "full"
-                  ? "border-sky-500 bg-sky-500/10"
-                  : "border-surface-border bg-surface hover:border-gray-600"
+                  ? "border-brand-soft bg-brand-muted"
+                  : "border-line bg-canvas hover:border-line-strong"
               )}
             >
-              <span className="flex items-center gap-1.5 text-sm font-medium text-white">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-fg">
                 <DollarSign size={13} /> Pagamento
               </span>
-              <span className="text-[11px] leading-tight text-gray-500">Total ou parcial</span>
+              <span className="text-[11px] leading-tight text-fg-secondary">Total ou parcial</span>
             </button>
             <button
               type="button"
@@ -183,14 +183,14 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
               className={cn(
                 "flex flex-col items-start gap-0.5 rounded-xl border px-3 py-2.5 text-left transition-colors",
                 mode === "installments"
-                  ? "border-violet-500 bg-violet-500/10"
-                  : "border-surface-border bg-surface hover:border-gray-600"
+                  ? "border-brand-soft bg-brand-muted"
+                  : "border-line bg-canvas hover:border-line-strong"
               )}
             >
-              <span className="flex items-center gap-1.5 text-sm font-medium text-white">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-fg">
                 <Layers size={13} /> Parcelar
               </span>
-              <span className="text-[11px] leading-tight text-gray-500">Entrada + parcelas</span>
+              <span className="text-[11px] leading-tight text-fg-secondary">Entrada + parcelas</span>
             </button>
           </div>
 
@@ -242,34 +242,34 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
                   {...form.register("firstInstallmentOffset")}
                 />
 
-                <div className="space-y-1.5 rounded-xl border border-violet-500/25 bg-violet-500/[0.07] p-3 text-xs">
+                <div className="space-y-1.5 rounded-xl border border-brand-soft/25 bg-brand-muted p-3 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-400">Saldo a parcelar</span>
-                    <span className="font-semibold tabular-nums text-white">
+                    <span className="text-fg-secondary">Saldo a parcelar</span>
+                    <span className="font-semibold tabular-nums text-fg">
                       {formatCurrency(Math.max(0, financed))}
                     </span>
                   </div>
                   {count > 0 && installment > 0 && (
                     <>
                       <div className="flex items-center justify-between">
-                        <span className="text-gray-400">
+                        <span className="text-fg-secondary">
                           {count}x de {formatCurrency(installment)}
                         </span>
-                        <span className="font-semibold tabular-nums text-violet-300">
+                        <span className="font-semibold tabular-nums text-brand-soft">
                           {formatCurrency(roundMoney(count * installment))}
                         </span>
                       </div>
                       {interest > 0.01 && (
-                        <div className="flex items-center justify-between border-t border-violet-500/20 pt-1.5">
-                          <span className="text-gray-400">Juros</span>
-                          <span className="font-semibold tabular-nums text-amber-400">
+                        <div className="flex items-center justify-between border-t border-brand-soft/20 pt-1.5">
+                          <span className="text-fg-secondary">Juros</span>
+                          <span className="font-semibold tabular-nums text-warning">
                             {formatCurrency(interest)}
                           </span>
                         </div>
                       )}
                     </>
                   )}
-                  <p className="pt-1 leading-relaxed text-gray-500">
+                  <p className="pt-1 leading-relaxed text-fg-secondary">
                     As parcelas entram nas faturas deste cartão a partir de{" "}
                     {formatMonthYear(addMonths(invoice.referenceMonth, firstOffset))}
                     {count > 1 &&
@@ -279,7 +279,7 @@ export function PayInvoiceModal({ invoice, accounts, defaultAccountId, onClose }
                 </div>
 
                 {financed <= 0 && (
-                  <p className="flex items-start gap-1.5 text-xs text-amber-400">
+                  <p className="flex items-start gap-1.5 text-xs text-warning">
                     <AlertCircle size={13} className="mt-px shrink-0" />
                     O valor pago já cobre a fatura inteira — não sobra nada para parcelar.
                   </p>

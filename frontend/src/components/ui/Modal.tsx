@@ -81,7 +81,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-canvas/75 backdrop-blur-sm"
         onClick={closeOnBackdropClick ? onClose : undefined}
       />
       <div
@@ -91,11 +91,11 @@ export function Modal({
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex flex-col w-full bg-surface-card shadow-2xl outline-none",
+          "relative z-10 flex flex-col w-full bg-card shadow-pop outline-none",
           // Mobile: slide up from bottom, rounded top corners only
           "rounded-t-2xl sm:rounded-2xl",
           // Border only on desktop (cleaner mobile look)
-          "border-0 sm:border sm:border-surface-border",
+          "border-0 sm:border sm:border-line",
           // Max height with scroll
           "max-h-[92vh] sm:max-h-[90vh]",
           {
@@ -107,16 +107,16 @@ export function Modal({
       >
         {/* Drag handle — mobile only */}
         <div className="flex justify-center pt-3 pb-1 sm:hidden shrink-0">
-          <div className="h-1 w-10 rounded-full bg-surface-border" />
+          <div className="h-1 w-10 rounded-full bg-line-strong" />
         </div>
 
         {title && (
-          <div className="flex items-center justify-between border-b border-surface-border px-4 sm:px-6 py-4 shrink-0">
-            <h2 id={titleId} className="text-base font-semibold text-white">{title}</h2>
+          <div className="flex items-center justify-between border-b border-line px-4 sm:px-6 py-4 shrink-0">
+            <h2 id={titleId} className="font-display text-base font-semibold text-fg">{title}</h2>
             <button
               onClick={onClose}
               aria-label="Fechar"
-              className="rounded-lg p-2 text-gray-400 hover:bg-surface-hover hover:text-white transition-colors"
+              className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors"
             >
               <X size={18} />
             </button>

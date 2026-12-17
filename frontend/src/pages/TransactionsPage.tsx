@@ -30,6 +30,7 @@ import {
   cn, formatCurrency, roundMoney, todayISO,
 } from "@/lib/utils";
 import type { Account, Category, CreditCard, Transaction } from "@/types";
+import { tokenRgb } from "@/lib/theme";
 
 // ── Schema ─────────────────────────────────────────────────────────────────
 
@@ -342,8 +343,8 @@ export function TransactionsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Lançamentos</h1>
-          <p className="mt-1 text-sm text-gray-400">{transactions.length} neste mês</p>
+          <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Lançamentos</h1>
+          <p className="mt-1 text-sm text-fg-secondary">{transactions.length} neste mês</p>
         </div>
         <Button onClick={openCreate} className="w-full sm:w-auto">
           <Plus size={16} /> Novo lançamento
@@ -353,43 +354,43 @@ export function TransactionsPage() {
       {/* Navegação de mês + resumo */}
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <button onClick={prevMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+          <button onClick={prevMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
             <ChevronLeft size={16} />
           </button>
-          <span className="text-sm font-semibold capitalize text-white">
+          <span className="text-sm font-semibold capitalize text-fg">
             {formatMonthLabel(navMonth.year, navMonth.month)}
           </span>
-          <button onClick={nextMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:bg-surface-hover hover:text-white transition-colors">
+          <button onClick={nextMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
             <ChevronRight size={16} />
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-2">
-          <div className="flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-card p-3">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/15">
-              <TrendingUp size={13} className="text-emerald-400" />
+          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
+            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-positive-muted">
+              <TrendingUp size={13} className="text-positive" />
             </div>
-            <p className="text-[11px] text-gray-500">Receitas</p>
-            <p className="text-sm font-bold tabular-nums text-emerald-400">{formatCurrency(totalIncome)}</p>
+            <p className="text-[11px] text-fg-muted">Receitas</p>
+            <p className="text-sm font-bold tabular-nums text-positive">{formatCurrency(totalIncome)}</p>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-card p-3">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-red-500/15">
-              <TrendingDown size={13} className="text-red-400" />
+          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
+            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-negative-muted">
+              <TrendingDown size={13} className="text-negative" />
             </div>
-            <p className="text-[11px] text-gray-500">Despesas</p>
-            <p className="text-sm font-bold tabular-nums text-red-400">{formatCurrency(totalExpense)}</p>
+            <p className="text-[11px] text-fg-muted">Despesas</p>
+            <p className="text-sm font-bold tabular-nums text-negative">{formatCurrency(totalExpense)}</p>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl border border-surface-border bg-surface-card p-3">
+          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
             <div className={cn(
               "flex h-6 w-6 items-center justify-center rounded-lg",
-              roundMoney(totalIncome - totalExpense) >= 0 ? "bg-sky-500/15" : "bg-red-500/15"
+              roundMoney(totalIncome - totalExpense) >= 0 ? "bg-brand-muted" : "bg-negative-muted"
             )}>
-              <Minus size={13} className={roundMoney(totalIncome - totalExpense) >= 0 ? "text-sky-400" : "text-red-400"} />
+              <Minus size={13} className={roundMoney(totalIncome - totalExpense) >= 0 ? "text-brand-soft" : "text-negative"} />
             </div>
-            <p className="text-[11px] text-gray-500">Saldo</p>
+            <p className="text-[11px] text-fg-muted">Saldo</p>
             <p className={cn(
               "text-sm font-bold tabular-nums",
-              roundMoney(totalIncome - totalExpense) >= 0 ? "text-sky-400" : "text-red-400"
+              roundMoney(totalIncome - totalExpense) >= 0 ? "text-brand-soft" : "text-negative"
             )}>
               {formatCurrency(roundMoney(totalIncome - totalExpense))}
             </p>
@@ -401,12 +402,12 @@ export function TransactionsPage() {
       <Card padding="sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar lançamentos..."
-              className="h-9 w-full rounded-lg border border-surface-border bg-surface pl-9 pr-3 text-base sm:text-sm text-white placeholder:text-gray-500 focus:border-sky-500 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-base sm:text-sm text-fg placeholder:text-fg-muted focus:border-brand-soft focus:outline-none"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -421,8 +422,8 @@ export function TransactionsPage() {
                 onClick={() => setTypeFilter(tab.value)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                   typeFilter === tab.value
-                    ? "bg-sky-600 text-white"
-                    : "bg-surface text-gray-400 hover:text-white border border-surface-border"
+                    ? "bg-brand text-brand-fg"
+                    : "bg-canvas text-fg-secondary hover:text-fg border border-line"
                 }`}
               >
                 {tab.label}
@@ -435,12 +436,12 @@ export function TransactionsPage() {
       {/* Lista */}
       {loading ? (
         <div className="space-y-2">
-          {[...Array(5)].map((_, i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-surface-card" />)}
+          {[...Array(5)].map((_, i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-card" />)}
         </div>
       ) : transactions.length === 0 ? (
         <Card className="flex flex-col items-center gap-3 py-16">
-          <ArrowLeftRight size={40} className="text-gray-600" />
-          <p className="text-sm text-gray-500">Nenhum lançamento em {formatMonthLabel(navMonth.year, navMonth.month)}.</p>
+          <ArrowLeftRight size={40} className="text-fg-muted" />
+          <p className="text-sm text-fg-muted">Nenhum lançamento em {formatMonthLabel(navMonth.year, navMonth.month)}.</p>
           <Button onClick={openCreate}><Plus size={16} /> Novo lançamento</Button>
         </Card>
       ) : (
@@ -455,18 +456,18 @@ export function TransactionsPage() {
             return (
               <div key={dateKey}>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-xs font-semibold capitalize text-gray-500">
+                  <p className="text-xs font-semibold capitalize text-fg-muted">
                     {formatDayHeader(dateKey)}
                   </p>
-                  <span className={`text-xs font-semibold tabular-nums ${dayTotal >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                  <span className={`text-xs font-semibold tabular-nums ${dayTotal >= 0 ? "text-positive" : "text-negative"}`}>
                     {dayTotal >= 0 ? "+" : ""}{formatCurrency(dayTotal)}
                   </span>
                 </div>
-                <div className="rounded-xl border border-surface-border overflow-hidden divide-y divide-surface-border/60">
+                <div className="rounded-xl border border-line overflow-hidden divide-y divide-line/60">
                   {grouped[dateKey].map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center gap-3 bg-surface-card px-3 py-3.5 sm:px-4 hover:bg-surface-hover/30 transition-colors group"
+                      className="flex items-center gap-3 bg-card px-3 py-3.5 sm:px-4 hover:bg-hover/30 transition-colors group"
                     >
                       {/* Ícone — categoria tem prioridade */}
                       <div
@@ -474,7 +475,7 @@ export function TransactionsPage() {
                         style={
                           t.category
                             ? { background: `${t.category.color}20` }
-                            : { background: "rgba(255,255,255,0.05)" }
+                            : { background: tokenRgb("raised") }
                         }
                       >
                         {t.category?.icon ? (
@@ -482,11 +483,11 @@ export function TransactionsPage() {
                         ) : t.category ? (
                           <Tag size={14} style={{ color: t.category.color }} />
                         ) : t.creditCard ? (
-                          <CreditCardIcon size={14} className="text-sky-400" />
+                          <CreditCardIcon size={14} className="text-brand-soft" />
                         ) : t.recurrence ? (
-                          <RefreshCw size={14} className="text-purple-400" />
+                          <RefreshCw size={14} className="text-brand-soft" />
                         ) : (
-                          <ArrowLeftRight size={14} className="text-gray-400" />
+                          <ArrowLeftRight size={14} className="text-fg-secondary" />
                         )}
                       </div>
 
@@ -495,25 +496,25 @@ export function TransactionsPage() {
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <p className="text-sm font-medium text-white leading-tight truncate">{t.description}</p>
+                              <p className="text-sm font-medium text-fg leading-tight truncate">{t.description}</p>
                               {t.totalInstallments && t.totalInstallments > 1 && (
-                                <span className="rounded bg-surface px-1.5 py-0.5 text-xs text-gray-400 shrink-0">
+                                <span className="rounded bg-canvas px-1.5 py-0.5 text-xs text-fg-secondary shrink-0">
                                   {t.installmentNumber}/{t.totalInstallments}x
                                 </span>
                               )}
                             </div>
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
-                              {t.account && <span className="text-xs text-gray-500">{t.account.name}</span>}
+                              {t.account && <span className="text-xs text-fg-muted">{t.account.name}</span>}
                               {t.transferAccount && (
-                                <span className="text-xs text-gray-500">→ {t.transferAccount.name}</span>
+                                <span className="text-xs text-fg-muted">→ {t.transferAccount.name}</span>
                               )}
                               {t.creditCard && (
-                                <span className="text-xs text-gray-500 flex items-center gap-1">
+                                <span className="text-xs text-fg-muted flex items-center gap-1">
                                   <CreditCardIcon size={10} />{t.creditCard.name}
                                 </span>
                               )}
                               {t.isReceivable && t.debtorName && (
-                                <span className="text-xs text-amber-400">↩ {t.debtorName}</span>
+                                <span className="text-xs text-warning">↩ {t.debtorName}</span>
                               )}
                               {t.category && (
                                 <span
@@ -529,22 +530,22 @@ export function TransactionsPage() {
                           <div className="flex items-center gap-1 shrink-0">
                             <p className={cn(
                               "text-sm font-bold tabular-nums whitespace-nowrap mr-1",
-                              t.transactionType === "income" ? "text-emerald-400"
-                              : t.transactionType === "expense" ? "text-red-400"
-                              : "text-blue-400"
+                              t.transactionType === "income" ? "text-positive"
+                              : t.transactionType === "expense" ? "text-negative"
+                              : "text-info"
                             )}>
                               {t.transactionType === "income" ? "+" : t.transactionType === "expense" ? "−" : ""}
                               {formatCurrency(t.amount)}
                             </p>
                             <button
                               onClick={() => openEdit(t)}
-                              className="rounded-lg p-1.5 text-gray-600 hover:bg-surface-hover hover:text-white transition-colors sm:opacity-0 sm:group-hover:opacity-100"
+                              className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                             >
                               <Pencil size={13} />
                             </button>
                             <button
                               onClick={() => setDeleteId(t.id)}
-                              className="rounded-lg p-1.5 text-gray-600 hover:bg-red-500/10 hover:text-red-400 transition-colors sm:opacity-0 sm:group-hover:opacity-100"
+                              className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                             >
                               <Trash2 size={13} />
                             </button>
@@ -566,17 +567,17 @@ export function TransactionsPage() {
 
           {/* Aviso para parcelados */}
           {editing && editing.totalInstallments && editing.totalInstallments > 1 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+            <div className="rounded-lg border border-warning/30 bg-warning-muted px-3 py-2 text-xs text-warning">
               Parcelado ({editing.installmentNumber}/{editing.totalInstallments}x). Valor e data são exclusivos desta parcela — descrição, categoria, notas e status de recebimento serão aplicados a todas.
             </div>
           )}
 
           {/* Tipo — toggle segmentado */}
-          <div className="flex overflow-hidden rounded-xl border border-surface-border">
+          <div className="flex overflow-hidden rounded-xl border border-line">
             {([
-              { value: "expense",  label: "Despesa",       cls: "text-red-400 bg-red-500/15 border-red-500/40" },
-              { value: "income",   label: "Receita",        cls: "text-emerald-400 bg-emerald-500/15 border-emerald-500/40" },
-              { value: "transfer", label: "Transferência",  cls: "text-blue-400 bg-blue-500/15 border-blue-500/40" },
+              { value: "expense",  label: "Despesa",       cls: "text-negative bg-negative-muted border-negative/40" },
+              { value: "income",   label: "Receita",        cls: "text-positive bg-positive-muted border-positive/40" },
+              { value: "transfer", label: "Transferência",  cls: "text-info bg-info-muted border-info/40" },
             ] as const).map(({ value, label, cls }, i) => {
               const isActive = transactionType === value;
               const disabled = value === "transfer" && isCreditPayment;
@@ -587,10 +588,10 @@ export function TransactionsPage() {
                   disabled={disabled}
                   onClick={() => setType(value)}
                   className={[
-                    "flex-1 py-2.5 text-sm font-medium transition-all focus:outline-none",
-                    i > 0 ? "border-l border-surface-border" : "",
+                    "flex-1 py-2.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
+                    i > 0 ? "border-l border-line" : "",
                     disabled ? "opacity-30 cursor-not-allowed" : "cursor-pointer",
-                    isActive ? cls : "text-gray-500 hover:text-gray-300 hover:bg-surface-hover",
+                    isActive ? cls : "text-fg-muted hover:text-fg-secondary hover:bg-hover",
                   ].join(" ")}
                 >
                   {label}
@@ -661,17 +662,17 @@ export function TransactionsPage() {
 
           {/* Valor a receber */}
           {!isTransfer && (
-            <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 space-y-3">
+            <div className="rounded-lg border border-warning/20 bg-warning-muted p-3 space-y-3">
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   id="isReceivable"
-                  className="h-4 w-4 rounded border-surface-border bg-surface-card accent-sky-500"
+                  className="h-4 w-4 rounded border-line bg-card accent-brand"
                   {...register("isReceivable")}
                 />
-                <label htmlFor="isReceivable" className="text-sm text-gray-300">
+                <label htmlFor="isReceivable" className="text-sm text-fg-secondary">
                   Valor a receber
-                  <span className="ml-1 text-xs text-gray-500">(será reembolsado)</span>
+                  <span className="ml-1 text-xs text-fg-secondary">(será reembolsado)</span>
                 </label>
               </div>
               {isReceivable && (
@@ -696,7 +697,7 @@ export function TransactionsPage() {
 
       {/* Modal de confirmação de exclusão */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir lançamento" size="sm">
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-fg-secondary">
           Tem certeza que deseja excluir este lançamento? O saldo será recalculado.
         </p>
         <div className="mt-4 flex justify-end gap-3">

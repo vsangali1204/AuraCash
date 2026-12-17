@@ -14,18 +14,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex min-w-0 items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed",
+          "inline-flex min-w-0 items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed",
           // loading fica em opacidade cheia (só o spinner indica estado) — disabled "de verdade" escurece
           disabled && !loading && "opacity-50",
           loading && "cursor-wait",
           {
-            "bg-sky-500 text-white shadow-sm shadow-sky-950/50 hover:bg-sky-400 active:translate-y-px active:bg-sky-600":
+            "bg-brand text-brand-fg shadow-glow hover:bg-brand-hover active:translate-y-px active:bg-brand-hover":
               variant === "primary",
-            "bg-surface-card text-gray-300 border border-surface-border hover:bg-surface-hover hover:text-white":
+            "bg-raised text-fg-secondary border border-line hover:bg-hover hover:text-fg":
               variant === "secondary",
-            "bg-red-600/10 text-red-400 border border-red-600/20 hover:bg-red-600/20":
+            "bg-negative-muted text-negative border border-negative/30 hover:bg-negative/20":
               variant === "danger",
-            "text-gray-400 hover:text-white hover:bg-surface-hover":
+            "text-fg-secondary hover:text-fg hover:bg-hover":
               variant === "ghost",
           },
           {
