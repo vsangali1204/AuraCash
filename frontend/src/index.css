@@ -53,9 +53,18 @@
     background: rgb(var(--brand) / 0.35);
   }
 
+  /* Outline + anel por box-shadow: o anel sobrevive a `focus:outline-none`
+     usado nas páginas. Utilitários ring-* (camada superior) o substituem. */
   :focus-visible {
     outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px rgb(var(--canvas)), 0 0 0 4px rgb(var(--focus));
+  }
+
+  input[type="date"]:focus,
+  input[type="date"]:focus-visible {
+    border-color: rgb(var(--focus));
+    box-shadow: 0 0 0 2px rgb(var(--canvas)), 0 0 0 4px rgb(var(--focus));
   }
 
   button, a, input, select, textarea {
@@ -66,8 +75,11 @@
     @apply cursor-pointer;
   }
 
-  * {
-    scrollbar-color: rgb(var(--line)) rgb(var(--canvas));
+  /* Só Firefox: no Chromium 121+ scrollbar-color anularia ::-webkit-scrollbar */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: rgb(var(--line)) rgb(var(--canvas));
+    }
   }
   ::-webkit-scrollbar {
     width: 6px;

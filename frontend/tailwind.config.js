@@ -65,9 +65,9 @@ export default {
         },
       },
       boxShadow: {
-        card: "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -8px rgb(5 4 12 / 0.6)",
+        elevated: "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -8px rgb(5 4 12 / 0.6)",
         pop: "0 24px 64px -12px rgb(5 4 12 / 0.75)",
-        brand: "0 8px 24px -8px rgb(var(--brand) / 0.55)",
+        glow: "0 8px 24px -8px rgb(var(--brand) / 0.55)",
       },
       fontFamily: {
         sans: ['"Manrope Variable"', "ui-sans-serif", "system-ui", "sans-serif"],

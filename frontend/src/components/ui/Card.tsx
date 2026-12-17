@@ -10,7 +10,7 @@ export function Card({ className, padding = "md", interactive = false, children,
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-card shadow-card",
+        "rounded-2xl border border-line bg-card shadow-elevated",
         interactive && "transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-raised",
         {
           "p-3": padding === "sm",

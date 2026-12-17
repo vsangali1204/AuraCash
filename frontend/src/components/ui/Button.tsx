@@ -19,7 +19,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           disabled && !loading && "opacity-50",
           loading && "cursor-wait",
           {
-            "bg-brand text-brand-fg shadow-brand hover:bg-brand-hover active:translate-y-px active:bg-brand-hover":
+            "bg-brand text-brand-fg shadow-glow hover:bg-brand-hover active:translate-y-px active:bg-brand-hover":
               variant === "primary",
             "bg-raised text-fg-secondary border border-line hover:bg-hover hover:text-fg":
               variant === "secondary",
