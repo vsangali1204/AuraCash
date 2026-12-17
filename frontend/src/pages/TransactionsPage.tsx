@@ -587,7 +587,7 @@ export function TransactionsPage() {
                   disabled={disabled}
                   onClick={() => setType(value)}
                   className={[
-                    "flex-1 py-2.5 text-sm font-medium transition-all focus:outline-none",
+                    "flex-1 py-2.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
                     i > 0 ? "border-l border-surface-border" : "",
                     disabled ? "opacity-30 cursor-not-allowed" : "cursor-pointer",
                     isActive ? cls : "text-gray-500 hover:text-gray-300 hover:bg-surface-hover",

@@ -911,7 +911,7 @@ export function ReceivablesPage() {
             onClick={() => setViewMode("list")}
             title="Lista"
             className={cn(
-              "flex items-center gap-1.5 px-3 py-2 text-sm transition-colors",
+              "flex items-center gap-1.5 px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
               viewMode === "list" ? "bg-surface-hover text-white" : "text-gray-400 hover:text-white"
             )}
           >
@@ -922,7 +922,7 @@ export function ReceivablesPage() {
             onClick={() => setViewMode("by_person")}
             title="Por pessoa"
             className={cn(
-              "flex items-center gap-1.5 border-l border-surface-border px-3 py-2 text-sm transition-colors",
+              "flex items-center gap-1.5 border-l border-surface-border px-3 py-2 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
               viewMode === "by_person" ? "bg-surface-hover text-white" : "text-gray-400 hover:text-white"
             )}
           >

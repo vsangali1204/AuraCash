@@ -102,7 +102,7 @@ export function QuickTransactionModal({ open, onClose }: { open: boolean; onClos
       <form onSubmit={handleSubmit(submit)} className="space-y-4">
         <div className="flex overflow-hidden rounded-xl border border-surface-border">
           {(["expense", "income", "transfer"] as const).map((value, i) => (
-            <button key={value} type="button" onClick={() => setType(value)} className={`flex-1 py-2.5 text-sm font-medium ${i ? "border-l border-surface-border" : ""} ${type === value ? "bg-sky-500/15 text-sky-400" : "text-gray-500 hover:text-gray-300"}`}>
+            <button key={value} type="button" onClick={() => setType(value)} className={`flex-1 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft ${i ? "border-l border-surface-border" : ""} ${type === value ? "bg-sky-500/15 text-sky-400" : "text-gray-500 hover:text-gray-300"}`}>
               {{ expense: "Despesa", income: "Receita", transfer: "Transferência" }[value]}
             </button>
           ))}
