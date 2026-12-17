@@ -61,8 +61,8 @@
     box-shadow: 0 0 0 2px rgb(var(--canvas)), 0 0 0 4px rgb(var(--focus));
   }
 
-  input[type="date"]:focus,
-  input[type="date"]:focus-visible {
+  :where(input[type="date"]):focus,
+  :where(input[type="date"]):focus-visible {
     border-color: rgb(var(--focus));
     box-shadow: 0 0 0 2px rgb(var(--canvas)), 0 0 0 4px rgb(var(--focus));
   }
