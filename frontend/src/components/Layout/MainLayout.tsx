@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { Sidebar } from "./Sidebar";
 import { BottomNav } from "./BottomNav";
-import { QuickTransactionModal } from "@/components/QuickTransactionModal";
+import { TransactionModal } from "@/components/transactions/TransactionModal";
 
 export function MainLayout() {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem("auracash-sidebar-collapsed") === "true");
@@ -32,7 +32,7 @@ export function MainLayout() {
         </main>
       </div>
       <BottomNav onNewTransaction={() => setQuickTransactionOpen(true)} />
-      <QuickTransactionModal open={quickTransactionOpen} onClose={() => setQuickTransactionOpen(false)} />
+      <TransactionModal open={quickTransactionOpen} onClose={() => setQuickTransactionOpen(false)} />
     </div>
   );
 }
