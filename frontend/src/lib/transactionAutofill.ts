@@ -47,7 +47,6 @@ export interface Suggestion {
   description: string;
   transactionType: TxType;
   paymentMethod: string;
-  amount: number;
   accountId?: string;
   creditCardId?: string;
   transferAccountId?: string;
@@ -73,7 +72,6 @@ export function buildSuggestions(history: Transaction[]): Suggestion[] {
       description: t.description,
       transactionType: t.transactionType as TxType,
       paymentMethod: t.paymentMethod,
-      amount: t.amount,
       accountId: t.account?.id,
       creditCardId: t.creditCard?.id,
       transferAccountId: t.transferAccount?.id,

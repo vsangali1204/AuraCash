@@ -253,10 +253,8 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
   };
 
   function applySuggestion(s: Suggestion, fromClick: boolean) {
-    if (fromClick) {
-      set("description", s.description);
-      if (!getValues("amount")) set("amount", s.amount);
-    }
+    // O valor nunca é copiado: muda a cada lançamento (valor fixo é caso de recorrência).
+    if (fromClick) set("description", s.description);
     if (s.categoryId && (fromClick || !manual.current.has("categoryId"))) {
       set("categoryId", s.categoryId);
       autoCategory.current = s.categoryId;
@@ -325,7 +323,7 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
     applySuggestion(s, true);
     setShowList(false);
     setHighlight(-1);
-    requestAnimationFrame(() => { amountRef.current?.focus(); amountRef.current?.select(); });
+    requestAnimationFrame(() => amountRef.current?.focus());
   }
 
   // ── Envio ──
@@ -508,10 +506,9 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
                   role="option"
                   aria-selected={i === highlight}
                   onMouseDown={(e) => { e.preventDefault(); pick(s); }}
-                  className={cn("flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-sm", i === highlight ? "bg-hover text-fg" : "text-fg-secondary hover:bg-hover")}
+                  className={cn("flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-sm", i === highlight ? "bg-hover text-fg" : "text-fg-secondary hover:bg-hover")}
                 >
                   <span className="truncate">{s.description}{cat && <span className="ml-2 text-xs text-fg-muted">{cat.name}</span>}</span>
-                  <span className="shrink-0 tabular-nums text-fg-muted">{formatCurrency(s.amount)}</span>
                 </li>
               );
             })}

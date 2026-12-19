@@ -43,14 +43,14 @@ test.describe("lançamento pelo botão + (todas as telas)", () => {
     // ...mas lembra a forma de pagamento usada por último
     await expect(dialog.getByRole("radio", { name: "Dinheiro" })).toHaveAttribute("aria-checked", "true");
 
-    // Sugestão do histórico: escolher preenche valor e categoria e leva o foco ao valor
+    // Sugestão do histórico: escolher preenche categoria e pagamento (não o valor) e leva o foco ao valor
     await dialog.getByLabel("Descrição").pressSequentially("pada");
     const opcao = dialog.getByRole("option", { name: /Padaria do bairro/ });
     await expect(opcao).toBeVisible();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await expect(dialog.getByLabel("Descrição")).toHaveValue("Padaria do bairro");
-    await expect(dialog.getByLabel("Valor (R$)")).toHaveValue("12.5");
+    await expect(dialog.getByLabel("Valor (R$)")).toHaveValue("");
     await expect(dialog.getByLabel("Valor (R$)")).toBeFocused();
     await expect(dialog.getByLabel("Categoria").locator("option:checked")).toHaveText("Alimentação");
 
