@@ -3,7 +3,6 @@ import { useApolloClient, useMutation, useQuery } from "@apollo/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { ChevronDown } from "lucide-react";
 import { z } from "zod";
 
 import { InvoiceMonthSelect, chosenFirstInvoiceMonth } from "@/components/InvoiceMonthSelect";
@@ -22,7 +21,7 @@ import {
   type Suggestion, type TxType,
 } from "@/lib/transactionAutofill";
 import {
-  addMonths, cn, firstInvoiceMonth, formatCurrency, formatMonthYear, roundMoney, todayISO,
+  cn, formatCurrency, roundMoney, todayISO,
 } from "@/lib/utils";
 import type { Account, Category, CreditCard, Transaction } from "@/types";
 
@@ -424,12 +423,8 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
     return cards.length > 0;
   });
 
-  const invoiceOffset = Number(watch("invoiceOffset")) || 0;
-  const invoiceMonth = selectedCard && date ? addMonths(firstInvoiceMonth(date, selectedCard.closingDay), invoiceOffset) : null;
   const installmentValue = installments > 1 && amount > 0 ? roundMoney(amount / installments) : null;
 
-  const hasAdvancedData = !!(editing?.notes || editing?.isReceivable);
-  const [advanced, setAdvanced] = useState(hasAdvancedData);
 
   const today = todayISO();
   const yesterday = yesterdayISO();
@@ -578,18 +573,17 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
 
           {isCredit ? (
             <div className="space-y-2">
-              <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:grid-cols-3">
                 <Select label="Cartão" options={cardOptions} placeholder="Selecione" error={errors.creditCardId?.message} disabled={!!editing} {...trackManual("payment", register("creditCardId"))} />
                 {!editing && type === "expense" && (
                   <Input label="Parcelas" type="number" min={1} max={48} error={errors.totalInstallments?.message} {...register("totalInstallments")} />
                 )}
+                {!editing && selectedCard && date && (
+                  <InvoiceMonthSelect card={selectedCard} date={date} installments={type === "expense" ? installments : 1} {...register("invoiceOffset")} />
+                )}
               </div>
-              {!editing && invoiceMonth && (
-                <p className="text-xs text-fg-muted">
-                  {installmentValue ? `${installments}x de ${formatCurrency(installmentValue)} · 1ª parcela` : "Entra"} na fatura de{" "}
-                  <span className="font-medium text-fg-secondary">{formatMonthYear(invoiceMonth)}</span>
-                  {invoiceOffset === 0 && " (pela data da compra)"}
-                </p>
+              {!editing && installmentValue && (
+                <p className="text-xs text-fg-muted">{installments}x de {formatCurrency(installmentValue)}</p>
               )}
             </div>
           ) : (
@@ -598,42 +592,25 @@ function TransactionForm({ transaction, initialType, initialDate, onDirtyChange,
         </div>
       )}
 
-      <Select label="Categoria" options={categoryOptions} {...trackManual("categoryId", register("categoryId"))} />
-
-      {/* Mais opções */}
-      <div className="rounded-xl border border-line">
-        <button
-          type="button"
-          aria-expanded={advanced}
-          onClick={() => setAdvanced((v) => !v)}
-          className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-fg-secondary hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft"
-        >
-          Mais opções
-          <ChevronDown size={16} className={cn("transition-transform", advanced && "rotate-180")} />
-        </button>
-        {advanced && (
-          <div className="space-y-3 border-t border-line p-3.5">
-            {!editing && isCredit && selectedCard && date && (
-              <InvoiceMonthSelect card={selectedCard} date={date} installments={type === "expense" ? installments : 1} {...register("invoiceOffset")} />
-            )}
-            {!isTransfer && (
-              <div className="space-y-3">
-                <label className="flex items-center gap-2 text-sm text-fg-secondary">
-                  <input type="checkbox" className="h-4 w-4 accent-brand" {...register("isReceivable")} />
-                  Valor a receber <span className="text-xs">(alguém vai me reembolsar)</span>
-                </label>
-                {isReceivable && (
-                  <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
-                    <Input label="Quem deve" placeholder="Ex: João" {...register("debtorName")} />
-                    <Input label="Previsão" type="date" {...register("competenceDate")} />
-                  </div>
-                )}
-              </div>
-            )}
-            <Input label="Observação" placeholder="Opcional" {...register("notes")} />
-          </div>
-        )}
+      <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
+        <Select label="Categoria" options={categoryOptions} {...trackManual("categoryId", register("categoryId"))} />
+        <Input label="Observação" placeholder="Opcional" {...register("notes")} />
       </div>
+
+      {!isTransfer && (
+        <div className="space-y-3">
+          <label className="flex min-h-10 items-center gap-2 text-sm text-fg-secondary">
+            <input type="checkbox" className="h-4 w-4 accent-brand" {...register("isReceivable")} />
+            Alguém vai me reembolsar <span className="text-xs text-fg-muted">(valor a receber)</span>
+          </label>
+          {isReceivable && (
+            <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
+              <Input label="Quem deve" placeholder="Ex: João" {...register("debtorName")} />
+              <Input label="Previsão" type="date" {...register("competenceDate")} />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Celular: botão principal ocupa a linha de cima; desktop: tudo à direita. */}
       <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:justify-end sm:gap-3">
