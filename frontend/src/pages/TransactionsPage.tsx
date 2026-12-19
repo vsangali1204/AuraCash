@@ -1,66 +1,26 @@
 import { useMutation, useQuery } from "@apollo/client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
   Plus, Trash2, Pencil, ArrowLeftRight, Search,
   CreditCard as CreditCardIcon, RefreshCw, ChevronLeft, ChevronRight,
   Tag, TrendingUp, TrendingDown, Minus,
 } from "lucide-react";
-import { z } from "zod";
 
-import { InvoiceMonthSelect, chosenFirstInvoiceMonth } from "@/components/InvoiceMonthSelect";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
-import { Select } from "@/components/ui/Select";
+import { TransactionModal } from "@/components/transactions/TransactionModal";
 import {
   TRANSACTIONS_QUERY,
-  CREATE_TRANSACTION_MUTATION,
-  UPDATE_TRANSACTION_MUTATION,
   DELETE_TRANSACTION_MUTATION,
 } from "@/graphql/queries/transactions";
-import { ACCOUNTS_QUERY } from "@/graphql/queries/accounts";
-import { CATEGORIES_QUERY } from "@/graphql/queries/categories";
-import { CREDIT_CARDS_QUERY } from "@/graphql/queries/creditCards";
 import {
-  cn, formatCurrency, roundMoney, todayISO,
+  cn, formatCurrency, roundMoney,
 } from "@/lib/utils";
-import type { Account, Category, CreditCard, Transaction } from "@/types";
+import type { Transaction } from "@/types";
 import { tokenRgb } from "@/lib/theme";
-
-// ── Schema ─────────────────────────────────────────────────────────────────
-
-const schema = z.object({
-  description: z.string().min(1, "Descrição obrigatória"),
-  amount: z.coerce.number().positive("Valor deve ser positivo"),
-  transactionType: z.string(),
-  paymentMethod: z.string(),
-  date: z.string().min(1, "Data obrigatória"),
-  accountId: z.string().optional(),
-  transferAccountId: z.string().optional(),
-  creditCardId: z.string().optional(),
-  totalInstallments: z.coerce.number().min(1).max(48).optional(),
-  invoiceOffset: z.coerce.number().int().min(0).optional(),
-  categoryId: z.string().optional(),
-  isReceivable: z.boolean().default(false),
-  debtorName: z.string().optional(),
-  competenceDate: z.string().optional(),
-  notes: z.string().optional(),
-});
-
-type FormData = z.infer<typeof schema>;
-
-const PAYMENT_METHOD_OPTIONS = [
-  { value: "debit", label: "Débito" },
-  { value: "pix", label: "PIX" },
-  { value: "cash", label: "Dinheiro" },
-  { value: "transfer", label: "Transferência" },
-  { value: "credit", label: "Crédito" },
-];
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -100,7 +60,6 @@ export function TransactionsPage() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [navMonth, setNavMonth] = useState(currentYearMonth);
-  const descRef = useRef<HTMLInputElement | null>(null);
 
   // Debounce da busca: espera 400ms após o último caractere antes de disparar a query
   useEffect(() => {
@@ -127,84 +86,8 @@ export function TransactionsPage() {
     fetchPolicy: "cache-and-network",
   });
 
-  const { data: accountsData } = useQuery<{ accounts: Account[] }>(ACCOUNTS_QUERY);
-  const { data: categoriesData } = useQuery<{ categories: Category[] }>(CATEGORIES_QUERY);
-  const { data: cardsData } = useQuery<{ creditCards: CreditCard[] }>(CREDIT_CARDS_QUERY);
 
   const transactions = txData?.transactions ?? [];
-  const accounts = accountsData?.accounts ?? [];
-  const categories = categoriesData?.categories ?? [];
-  const cards = cardsData?.creditCards ?? [];
-
-  const accountOptions = accounts.map((a) => ({ value: a.id, label: a.name }));
-  const categoryOptions = [
-    { value: "", label: "Sem categoria" },
-    ...categories.map((c) => ({ value: c.id, label: c.name })),
-  ];
-  const cardOptions = [
-    { value: "", label: "Nenhum" },
-    ...cards.map((c) => ({ value: c.id, label: c.name })),
-  ];
-
-  const {
-    register, handleSubmit, reset, watch, setValue,
-    formState: { errors, isDirty },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      transactionType: "expense",
-      paymentMethod: "pix",
-      date: todayISO(),
-      isReceivable: false,
-      totalInstallments: 1,
-      invoiceOffset: 0,
-      competenceDate: "",
-    },
-  });
-
-  const transactionType = watch("transactionType");
-  const paymentMethod = watch("paymentMethod");
-  const isReceivable = watch("isReceivable");
-  const isCreditPayment = paymentMethod === "credit";
-  const isTransfer = transactionType === "transfer";
-  const selectedCard = cards.find((c) => c.id === watch("creditCardId"));
-  const purchaseDate = watch("date");
-  const installmentsCount = Number(watch("totalInstallments")) || 1;
-
-  // Quando muda para transferência, força paymentMethod = "transfer"
-  useEffect(() => {
-    if (isTransfer && paymentMethod !== "transfer") {
-      setValue("paymentMethod", "transfer");
-    }
-  }, [isTransfer, paymentMethod, setValue]);
-
-  // Crédito não suporta transferência
-  useEffect(() => {
-    if (isCreditPayment && transactionType === "transfer") {
-      setValue("transactionType", "expense");
-    }
-  }, [isCreditPayment, transactionType, setValue]);
-
-  function setType(type: "expense" | "income" | "transfer") {
-    setValue("transactionType", type);
-    if (type === "transfer") {
-      setValue("paymentMethod", "transfer");
-    } else if (paymentMethod === "transfer") {
-      setValue("paymentMethod", "pix");
-    }
-  }
-
-  const [createTransaction, { loading: creating }] = useMutation(CREATE_TRANSACTION_MUTATION, {
-    refetchQueries: "active",
-    onCompleted: () => { toast.success("Lançamento criado!"); closeModal(); },
-    onError: (e) => toast.error(e.message),
-  });
-
-  const [updateTransaction, { loading: updating }] = useMutation(UPDATE_TRANSACTION_MUTATION, {
-    refetchQueries: "active",
-    onCompleted: () => { toast.success("Lançamento atualizado!"); closeModal(); },
-    onError: (e) => toast.error(e.message),
-  });
 
   const [deleteTransaction, { loading: deleting }] = useMutation(DELETE_TRANSACTION_MUTATION, {
     refetchQueries: "active",
@@ -214,26 +97,7 @@ export function TransactionsPage() {
 
   function openCreate() {
     setEditing(null);
-    reset({
-      transactionType: "expense",
-      paymentMethod: "pix",
-      date: todayISO(),
-      description: "",
-      amount: undefined,
-      accountId: accounts[0]?.id ?? "",
-      categoryId: "",
-      creditCardId: "",
-      transferAccountId: "",
-      totalInstallments: 1,
-      invoiceOffset: 0,
-      isReceivable: false,
-      debtorName: "",
-      competenceDate: "",
-      notes: "",
-    });
     setModalOpen(true);
-    // foca na descrição após animação
-    setTimeout(() => descRef.current?.focus(), 100);
   }
 
   // Acesso rápido "+" da Navbar/BottomNav: abre o modal de criação já ao chegar na página
@@ -246,68 +110,12 @@ export function TransactionsPage() {
 
   function openEdit(t: Transaction) {
     setEditing(t);
-    reset({
-      description: t.description,
-      amount: t.amount,
-      transactionType: t.transactionType,
-      paymentMethod: t.paymentMethod,
-      date: t.date,
-      accountId: t.account?.id ?? "",
-      creditCardId: t.creditCard?.id ?? "",
-      transferAccountId: t.transferAccount?.id ?? "",   // ← fix: era ignorado antes
-      categoryId: t.category?.id ?? "",
-      isReceivable: t.isReceivable,
-      debtorName: t.debtorName ?? "",
-      competenceDate: t.competenceDate ?? "",
-      notes: t.notes ?? "",
-      totalInstallments: t.totalInstallments ?? 1,
-    });
     setModalOpen(true);
-    setTimeout(() => descRef.current?.focus(), 100);
   }
 
   function closeModal() {
     setModalOpen(false);
     setEditing(null);
-  }
-
-  function onSubmit(data: FormData) {
-    const shared = {
-      description: data.description,
-      amount: data.amount,
-      transactionType: data.transactionType,
-      paymentMethod: data.paymentMethod,
-      date: data.date,
-      competenceDate: data.competenceDate || null,
-      categoryId: data.categoryId || null,
-      notes: data.notes || null,
-      isReceivable: data.isReceivable,
-      debtorName: data.isReceivable ? (data.debtorName || null) : null,
-    };
-
-    if (editing) {
-      const accountId = data.paymentMethod === "credit" ? null : (data.accountId || null);
-      updateTransaction({
-        variables: { input: { id: editing.id, ...shared, accountId } },
-      });
-    } else {
-      const createInput: Record<string, unknown> = { ...shared };
-      if (data.paymentMethod === "credit") {
-        createInput.creditCardId = data.creditCardId || null;
-        createInput.accountId = null;
-        // Estorno (income) nunca tem parcelas
-        createInput.totalInstallments = data.transactionType === "income" ? 1 : (data.totalInstallments ?? 1);
-        createInput.firstInvoiceMonth = chosenFirstInvoiceMonth(
-          cards.find((c) => c.id === data.creditCardId), data.date, data.invoiceOffset ?? 0,
-        );
-      } else if (data.transactionType === "transfer") {
-        createInput.accountId = data.accountId || null;
-        createInput.transferAccountId = data.transferAccountId || null;
-      } else {
-        createInput.accountId = data.accountId || null;
-      }
-      createTransaction({ variables: { input: createInput } });
-    }
   }
 
   // Navegação de mês
@@ -334,9 +142,6 @@ export function TransactionsPage() {
 
   const totalIncome = roundMoney(transactions.filter(t => t.transactionType === "income").reduce((s, t) => roundMoney(s + t.amount), 0));
   const totalExpense = roundMoney(transactions.filter(t => t.transactionType === "expense").reduce((s, t) => roundMoney(s + t.amount), 0));
-
-  // Ref callback para o campo de descrição
-  const descRegister = register("description");
 
   return (
     <div className="space-y-5">
@@ -539,12 +344,14 @@ export function TransactionsPage() {
                             </p>
                             <button
                               onClick={() => openEdit(t)}
+                              aria-label={`Editar ${t.description}`}
                               className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                             >
                               <Pencil size={13} />
                             </button>
                             <button
                               onClick={() => setDeleteId(t.id)}
+                              aria-label={`Excluir ${t.description}`}
                               className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors sm:opacity-0 sm:group-hover:opacity-100"
                             >
                               <Trash2 size={13} />
@@ -561,139 +368,8 @@ export function TransactionsPage() {
         </div>
       )}
 
-      {/* Modal de criação/edição */}
-      <Modal open={modalOpen} onClose={closeModal} title={editing ? "Editar lançamento" : "Novo lançamento"} size="lg" closeOnBackdropClick={!isDirty}>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-
-          {/* Aviso para parcelados */}
-          {editing && editing.totalInstallments && editing.totalInstallments > 1 && (
-            <div className="rounded-lg border border-warning/30 bg-warning-muted px-3 py-2 text-xs text-warning">
-              Parcelado ({editing.installmentNumber}/{editing.totalInstallments}x). Valor e data são exclusivos desta parcela — descrição, categoria, notas e status de recebimento serão aplicados a todas.
-            </div>
-          )}
-
-          {/* Tipo — toggle segmentado */}
-          <div className="flex overflow-hidden rounded-xl border border-line">
-            {([
-              { value: "expense",  label: "Despesa",       cls: "text-negative bg-negative-muted border-negative/40" },
-              { value: "income",   label: "Receita",        cls: "text-positive bg-positive-muted border-positive/40" },
-              { value: "transfer", label: "Transferência",  cls: "text-info bg-info-muted border-info/40" },
-            ] as const).map(({ value, label, cls }, i) => {
-              const isActive = transactionType === value;
-              const disabled = value === "transfer" && isCreditPayment;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => setType(value)}
-                  className={[
-                    "flex-1 py-2.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-soft",
-                    i > 0 ? "border-l border-line" : "",
-                    disabled ? "opacity-30 cursor-not-allowed" : "cursor-pointer",
-                    isActive ? cls : "text-fg-muted hover:text-fg-secondary hover:bg-hover",
-                  ].join(" ")}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Campos principais */}
-          <Input
-            label="Descrição"
-            placeholder="Ex: Almoço, Conta de luz..."
-            error={errors.description?.message}
-            {...descRegister}
-            ref={(el) => {
-              descRegister.ref(el);
-              descRef.current = el;
-            }}
-          />
-
-          <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-            <Input label="Valor (R$)" type="number" step="0.01" placeholder="0,00" error={errors.amount?.message} {...register("amount")} />
-            <Input label="Data" type="date" error={errors.date?.message} {...register("date")} />
-          </div>
-
-          {/* Método de pagamento */}
-          <Select
-            label="Pagamento"
-            options={isTransfer
-              ? PAYMENT_METHOD_OPTIONS
-              : PAYMENT_METHOD_OPTIONS.filter(o => o.value !== "transfer")}
-            error={errors.paymentMethod?.message}
-            {...register("paymentMethod")}
-            disabled={isTransfer}
-          />
-
-          {/* Campos condicionais */}
-          {isCreditPayment ? (
-            <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-              <Select label="Cartão" options={cardOptions} placeholder="Selecione" error={errors.creditCardId?.message} {...register("creditCardId")} />
-              {!editing && transactionType === "expense" && (
-                <Input label="Parcelas" type="number" min={1} max={48} error={errors.totalInstallments?.message} {...register("totalInstallments")} />
-              )}
-              {!editing && selectedCard && purchaseDate && (
-                <InvoiceMonthSelect
-                  card={selectedCard}
-                  date={purchaseDate}
-                  installments={transactionType === "expense" ? installmentsCount : 1}
-                  {...register("invoiceOffset")}
-                />
-              )}
-            </div>
-          ) : isTransfer ? (
-            <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-              <Select label="Origem" options={accountOptions} placeholder="Selecione" error={errors.accountId?.message} {...register("accountId")} />
-              <Select label="Destino" options={accountOptions} placeholder="Selecione" error={errors.transferAccountId?.message} {...register("transferAccountId")} />
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-              <Select label="Conta" options={accountOptions} placeholder="Conta" error={errors.accountId?.message} {...register("accountId")} />
-              <Select label="Categoria" options={categoryOptions} {...register("categoryId")} />
-            </div>
-          )}
-
-          {(isCreditPayment || isTransfer) && (
-            <Select label="Categoria" options={categoryOptions} {...register("categoryId")} />
-          )}
-
-          {/* Valor a receber */}
-          {!isTransfer && (
-            <div className="rounded-lg border border-warning/20 bg-warning-muted p-3 space-y-3">
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="isReceivable"
-                  className="h-4 w-4 rounded border-line bg-card accent-brand"
-                  {...register("isReceivable")}
-                />
-                <label htmlFor="isReceivable" className="text-sm text-fg-secondary">
-                  Valor a receber
-                  <span className="ml-1 text-xs text-fg-secondary">(será reembolsado)</span>
-                </label>
-              </div>
-              {isReceivable && (
-                <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-                  <Input label="Devedor" placeholder="Ex: João Silva" {...register("debtorName")} />
-                  <Input label="Previsão" type="date" {...register("competenceDate")} />
-                </div>
-              )}
-            </div>
-          )}
-
-          <Input label="Observação" placeholder="Nota adicional (opcional)" {...register("notes")} />
-
-          <div className="flex justify-end gap-3 pt-1">
-            <Button type="button" variant="secondary" onClick={closeModal}>Cancelar</Button>
-            <Button type="submit" loading={creating || updating}>
-              {editing ? "Salvar alterações" : "Criar lançamento"}
-            </Button>
-          </div>
-        </form>
-      </Modal>
+      {/* Modal de criação/edição (mesmo formulário do botão "+") */}
+      <TransactionModal open={modalOpen} onClose={closeModal} transaction={editing} />
 
       {/* Modal de confirmação de exclusão */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Excluir lançamento" size="sm">
