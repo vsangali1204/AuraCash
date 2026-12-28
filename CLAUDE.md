@@ -54,7 +54,7 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 - Nunca fazer merge de PR, nem por `gh`, nem pela API, nem por `git merge` na `main`.
 - Nunca fazer force-push em nenhuma branch.
 - Push na `main`: permitido só na sessão principal, quando o dono pedir, com `npm run check` e `npm run e2e:smoke` passando antes. Os agentes (`dev`, `gerente` etc.) continuam trabalhando por branch e PR.
-- Nunca fazer deploy (servidor próprio, Render, Fly) nem disparar workflows de deploy.
+- Deploy em produção (`deploy cash`, no servidor próprio): permitido só na sessão principal, a pedido do dono e depois do push na `main`. Render e Fly continuam proibidos, assim como disparar workflows de deploy.
 - Nunca criar, ler, alterar ou apagar secrets/variáveis do GitHub, `.env` ou credenciais.
 - Nunca alterar `.github/workflows/` nem `.claude/settings.json` sem pedido explícito do dono.
 - Teste de carga roda **apenas** contra `STAGING_URL`: o staging local `http://localhost:8100` ou um staging remoto. Se ela não estiver definida, ou se parecer produção (`onrender.com`, `fly.dev`, `cash.vsio.com.br`), não rode.
