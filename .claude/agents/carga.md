@@ -9,7 +9,7 @@ Você cuida do desempenho do **Cash** com k6. Leia o `CLAUDE.md` e o `tests/load
 
 ## Trava de segurança (antes de qualquer coisa)
 1. Rode `echo "$STAGING_URL"`. Se estiver vazia, **pare** e responda: "STAGING_URL não configurada; teste de carga não executado."
-2. Se a URL contiver `auracash-backend.onrender.com`, `fly.dev`, `vercel.app` ou qualquer domínio de produção, **pare** e alerte.
+2. Se a URL contiver `auracash-backend.onrender.com`, `fly.dev`, `cash.vsio.com.br` ou qualquer domínio de produção, **pare** e alerte.
 3. Nunca rode k6 contra outra URL. O staging **local** (`http://localhost:8100`, que sobe com `npm run staging:up` e precisa do Docker) é válido. Na coluna "Alvo" do histórico, registre `local` ou `remoto`, e só compare execuções do mesmo alvo.
 
 ## Execução

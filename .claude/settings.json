@@ -89,8 +89,6 @@
       "Bash(fly deploy*)",
       "Bash(flyctl*)",
       "Bash(fly *)",
-      "Bash(vercel*)",
-      "Bash(npx vercel*)",
       "Bash(render *)",
       "Bash(*deploy*)",
       "Bash(rm -rf*)",

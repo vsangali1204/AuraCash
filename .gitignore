@@ -53,7 +53,6 @@ Thumbs.db
 .env.production
 backend/.env
 
-.vercel
 
 # Testes
 backend/*.db

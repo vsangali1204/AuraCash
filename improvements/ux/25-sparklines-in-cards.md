@@ -41,7 +41,7 @@ import { LineChart, Line, ResponsiveContainer } from "recharts";
 </ResponsiveContainer>
 ```
 
-Densidade de informação alta em pouco espaço (estilo Stripe Dashboard, Vercel).
+Densidade de informação alta em pouco espaço (estilo Stripe Dashboard).
 
 ## Backend
 

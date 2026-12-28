@@ -1,6 +1,6 @@
 ╔══════════════════════════════════════════════════════════════════╗
 ║           TUTORIAL DE DEPLOY — AuraCash                         ║
-║   Backend: Render  |  Frontend: Vercel                          ║
+║   Produção: servidor próprio (cash.vsio.com.br)                 ║
 ║   Banco de dados: PostgreSQL 16 (Render Free)                   ║
 ╚══════════════════════════════════════════════════════════════════╝
 
@@ -9,8 +9,7 @@
    com Django 5 (exige PostgreSQL 14+). Por isso usamos o banco
    gratuito do próprio Render, que está na versão 16.
 
-ORDEM: faça o Render PRIMEIRO, pois você vai precisar da URL do
-backend para configurar o Vercel.
+PRODUÇÃO: veja a PARTE 3. As partes 1, 2 e 4 tratam do Render.
 
 ──────────────────────────────────────────────────────────────────
 PARTE 1 — BANCO DE DADOS NO RENDER
@@ -55,7 +54,7 @@ PARTE 2 — BACKEND NO RENDER
    DEBUG               | False
    ALLOWED_HOSTS       | auracash-backend.onrender.com
    DATABASE_URL        | (selecione "From Database" → auracash-db → connectionString)
-   FRONTEND_URL        | https://aura-cash.vercel.app  ← ajuste depois se o nome for diferente
+   FRONTEND_URL        | https://cash.vsio.com.br
 
    SECRET_KEY é gerado automaticamente pelo render.yaml — não precisa preencher.
 
@@ -82,47 +81,17 @@ PARTE 2 — BACKEND NO RENDER
    Deve aparecer o playground do Strawberry GraphQL.
 
 ──────────────────────────────────────────────────────────────────
-PARTE 3 — FRONTEND NA VERCEL
+PARTE 3 — PRODUÇÃO NO SERVIDOR PRÓPRIO
 ──────────────────────────────────────────────────────────────────
 
-1. Acesse https://vercel.com e faça login com sua conta GitHub.
+A aplicação roda em https://cash.vsio.com.br, em servidor próprio.
 
-2. Clique em "Add New..." → "Project".
-
-3. Importe o repositório "AuraCash".
-
-4. Na tela de configuração:
-   - Framework Preset:    Vite  (detectado automaticamente)
-   - Root Directory:      frontend   ← IMPORTANTE: clique em "Edit" e coloque "frontend"
-   - Build Command:       npm run build  (padrão)
-   - Output Directory:    dist  (padrão)
-
-5. Role até "Environment Variables" e adicione:
-
-   Chave           | Valor
-   ——————————————— | ——————————————————————————————————————————————
-   VITE_API_URL    | https://auracash-backend.onrender.com
-
-6. Clique em "Deploy".
-   Aguarde o build terminar (~1 minuto).
-
-7. A Vercel vai gerar uma URL como:
-   https://aura-cash.vercel.app
+1. Envie as alterações para a branch main.
+2. No servidor, execute:
+   deploy cash
 
 ──────────────────────────────────────────────────────────────────
-PARTE 4 — ATUALIZAR CORS NO RENDER (passo obrigatório)
-──────────────────────────────────────────────────────────────────
-
-Após ter a URL final da Vercel, volte ao Render para liberar o CORS:
-
-1. No Render, abra o serviço "auracash-backend".
-2. Vá em "Environment" → edite a variável FRONTEND_URL:
-   - Coloque a URL real gerada pela Vercel.
-     Ex: https://auracash-abc123.vercel.app
-3. Clique em "Save Changes" — o Render vai redeployar automaticamente.
-
-──────────────────────────────────────────────────────────────────
-PARTE 5 — CRIAR SUPERUSUÁRIO (opcional)
+PARTE 4 — CRIAR SUPERUSUÁRIO (opcional)
 ──────────────────────────────────────────────────────────────────
 
 Se quiser acessar o painel admin do Django:
@@ -137,7 +106,7 @@ Se quiser acessar o painel admin do Django:
 RESUMO DE URLS
 ──────────────────────────────────────────────────────────────────
 
-  Aplicação:        https://aura-cash.vercel.app
+  Aplicação:        https://cash.vsio.com.br
   API (GraphQL):    https://auracash-backend.onrender.com/graphql/
   Admin Django:     https://auracash-backend.onrender.com/admin/
 

@@ -29,6 +29,6 @@ services:
       - key: ALLOWED_HOSTS
         sync: false   # preencher com o domínio do Render após o primeiro deploy
       - key: FRONTEND_URL
-        sync: false   # preencher com a URL do Vercel após deploy do frontend
+        sync: false   # preencher com a URL pública do frontend
       - key: REDIS_URL
         sync: false   # opcional — deixar vazio se não usar Celery

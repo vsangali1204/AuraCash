@@ -5,7 +5,7 @@ Gestão financeira pessoal. Monorepo:
 - `backend/`: Django 5 + Strawberry GraphQL + PostgreSQL. Um endpoint `POST /graphql/` com JWT e um `GET /health/`. Apps em `backend/apps/<domínio>/` (models, schema, services).
 - `frontend/`: React 18 + TypeScript + Vite + Tailwind + Apollo Client. Páginas em `src/pages`, queries em `src/graphql/queries`.
 - `improvements/`: backlog de melhorias já mapeadas (P1–P3, features, ux), cada uma com critérios de aceite.
-- Deploy: backend no Render/Fly a partir da `main`, frontend na Vercel. **Não existe staging por padrão.**
+- Produção: servidor próprio em https://cash.vsio.com.br, atualizado com o comando `deploy cash` executado no servidor. **Não existe staging por padrão.**
 
 Idioma do código, dos commits, dos issues e dos PRs: português.
 
@@ -54,10 +54,10 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 - Nunca fazer merge de PR, nem por `gh`, nem pela API, nem por `git merge` na `main`.
 - Nunca fazer force-push em nenhuma branch.
 - Push na `main`: permitido só na sessão principal, quando o dono pedir, com `npm run check` e `npm run e2e:smoke` passando antes. Os agentes (`dev`, `gerente` etc.) continuam trabalhando por branch e PR.
-- Nunca fazer deploy (Render, Fly, Vercel) nem disparar workflows de deploy.
+- Nunca fazer deploy (servidor próprio, Render, Fly) nem disparar workflows de deploy.
 - Nunca criar, ler, alterar ou apagar secrets/variáveis do GitHub, `.env` ou credenciais.
 - Nunca alterar `.github/workflows/` nem `.claude/settings.json` sem pedido explícito do dono.
-- Teste de carga roda **apenas** contra `STAGING_URL`: o staging local `http://localhost:8100` ou um staging remoto. Se ela não estiver definida, ou se parecer produção (`onrender.com`, `fly.dev`, `vercel.app`), não rode.
+- Teste de carga roda **apenas** contra `STAGING_URL`: o staging local `http://localhost:8100` ou um staging remoto. Se ela não estiver definida, ou se parecer produção (`onrender.com`, `fly.dev`, `cash.vsio.com.br`), não rode.
 - Nunca pular, desabilitar ou afrouxar teste para deixar o CI verde.
 
 ### Branches e commits

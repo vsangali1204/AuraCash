@@ -4,7 +4,7 @@ import http from "k6/http";
 import { check, fail, sleep } from "k6";
 
 const BASE = (__ENV.STAGING_URL || "").replace(/\/+$/, "");
-const PROD_PATTERNS = [/auracash-backend\.onrender\.com/i, /\.fly\.dev/i, /vercel\.app/i, /backend-ancient-raindrop/i];
+const PROD_PATTERNS = [/auracash-backend\.onrender\.com/i, /\.fly\.dev/i, /cash\.vsio\.com\.br/i, /backend-ancient-raindrop/i];
 
 if (!BASE) fail("STAGING_URL não definida — teste de carga só roda em staging.");
 if (PROD_PATTERNS.some((re) => re.test(BASE)) && __ENV.ALLOW_HOST !== "staging-confirmado") {
