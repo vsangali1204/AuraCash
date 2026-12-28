@@ -164,14 +164,14 @@ export function AccountsPage() {
                     <button
                       onClick={() => openEdit(account)}
                       aria-label={`Editar ${account.name}`}
-                      className="rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
+                      className="tap-target rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => setDeleteId(account.id)}
                       aria-label={`Excluir ${account.name}`}
-                      className="rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
+                      className="tap-target rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>

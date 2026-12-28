@@ -116,15 +116,17 @@ export function ReportsPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={prevMonth}
-            className="rounded-lg border border-line p-2 text-fg-secondary hover:text-fg transition-colors"
+            aria-label="Mês anterior"
+            className="tap-target rounded-lg border border-line p-2 text-fg-secondary hover:text-fg transition-colors"
           >
             <ChevronLeft size={16} />
           </button>
           <div className="flex flex-1 items-center gap-2">
             <select
               value={month}
+              aria-label="Mês"
               onChange={(e) => setMonth(Number(e.target.value))}
-              className="flex-1 rounded-lg border border-line bg-canvas px-2 py-2 text-sm text-fg focus:border-brand-soft focus:outline-none sm:flex-none sm:px-3"
+              className="flex-1 rounded-lg border border-line bg-canvas px-2 py-2 text-base text-fg focus:border-brand-soft sm:text-sm focus:outline-none sm:flex-none sm:px-3"
             >
               {MONTHS_LABEL.map((m, i) => (
                 <option key={i} value={i + 1}>{m}</option>
@@ -132,8 +134,9 @@ export function ReportsPage() {
             </select>
             <select
               value={year}
+              aria-label="Ano"
               onChange={(e) => setYear(Number(e.target.value))}
-              className="rounded-lg border border-line bg-canvas px-2 py-2 text-sm text-fg focus:border-brand-soft focus:outline-none sm:px-3"
+              className="rounded-lg border border-line bg-canvas px-2 py-2 text-base text-fg focus:border-brand-soft sm:text-sm focus:outline-none sm:px-3"
             >
               {[now.getFullYear() - 2, now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1].map((y) => (
                 <option key={y} value={y}>{y}</option>
@@ -142,7 +145,8 @@ export function ReportsPage() {
           </div>
           <button
             onClick={nextMonth}
-            className="rounded-lg border border-line p-2 text-fg-secondary hover:text-fg transition-colors"
+            aria-label="Próximo mês"
+            className="tap-target rounded-lg border border-line p-2 text-fg-secondary hover:text-fg transition-colors"
           >
             <ChevronRight size={16} />
           </button>

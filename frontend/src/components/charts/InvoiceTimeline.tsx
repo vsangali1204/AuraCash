@@ -1,9 +1,12 @@
-import { cn, formatCurrency, formatMonthYear } from "@/lib/utils";
+import { invoiceStatusConfig } from "@/components/ui/InvoiceStatusBadge";
+import { cn, formatCurrency, formatMonthYear, INVOICE_STATUS_LABELS } from "@/lib/utils";
 import { tokenRgb } from "@/lib/theme";
+import { useCenteredItem } from "@/lib/useCenteredItem";
 
 interface InvoiceTimelinePoint {
   ym: string;
   totalAmount: number;
+  status: string;
 }
 
 interface InvoiceTimelineProps {
@@ -14,11 +17,14 @@ interface InvoiceTimelineProps {
 
 const ITEM_WIDTH = 108;
 const ITEM_GAP = 10;
-const CHART_HEIGHT = 52;
+const CHART_HEIGHT = 44;
 const DOT_MARGIN = 10;
 
-/** Timeline horizontal de faturas: caixa com mês + valor por ponto, ligadas por uma linha (estilo app de banco). */
+/** Timeline horizontal de faturas: caixa com mês + valor por ponto, ligadas por uma linha (estilo app de banco).
+ *  O mês selecionado fica sempre centralizado na faixa. */
 export function InvoiceTimeline({ months, selectedYm, onSelect }: InvoiceTimelineProps) {
+  const { scrollerRef, itemRef } = useCenteredItem<HTMLButtonElement>(`${months[0]?.ym}-${months.length}-${selectedYm}`);
+
   if (months.length === 0) return null;
 
   const amounts = months.map((m) => m.totalAmount);
@@ -39,7 +45,12 @@ export function InvoiceTimeline({ months, selectedYm, onSelect }: InvoiceTimelin
   const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
 
   return (
-    <div className="overflow-x-auto pb-1 snap-x snap-mandatory scroll-px-4">
+    <div
+      ref={scrollerRef}
+      role="group"
+      aria-label="Mês da fatura"
+      className="scrollbar-none -mx-4 overflow-x-auto px-4 py-1 sm:-mx-1 sm:px-1"
+    >
       <div className="relative" style={{ width: totalWidth, height: CHART_HEIGHT }}>
         <svg
           className="pointer-events-none absolute inset-0"
@@ -61,23 +72,29 @@ export function InvoiceTimeline({ months, selectedYm, onSelect }: InvoiceTimelin
           ))}
         </svg>
       </div>
-      <div className="flex gap-2.5">
+      <div className="flex w-max gap-2.5">
         {months.map((m) => {
           const isSelected = m.ym === selectedYm;
           return (
             <button
               key={m.ym}
+              ref={isSelected ? itemRef : undefined}
+              type="button"
+              aria-pressed={isSelected}
               onClick={() => onSelect(m.ym)}
               style={{ width: ITEM_WIDTH }}
               className={cn(
-                "shrink-0 snap-start rounded-xl border px-2 py-2.5 text-center transition-all",
+                // relative: contém o texto sr-only, que senão alarga a página
+                "relative min-h-14 shrink-0 rounded-xl border px-2 py-2 text-center transition-colors",
                 isSelected
                   ? "border-brand-soft/50 bg-brand-muted"
                   : "border-line bg-card hover:border-brand-soft/20"
               )}
             >
-              <p className={cn("text-xs capitalize", isSelected ? "text-brand-soft" : "text-fg-muted")}>
+              <p className={cn("flex items-center justify-center gap-1.5 text-xs", isSelected ? "text-brand-soft" : "text-fg-secondary")}>
+                <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", invoiceStatusConfig(m.status).dot)} />
                 {formatMonthYear(m.ym)}
+                <span className="sr-only">{INVOICE_STATUS_LABELS[m.status] ?? m.status}</span>
               </p>
               <p className={cn("mt-1 text-sm font-bold tabular-nums", isSelected ? "text-fg" : "text-fg-secondary")}>
                 {formatCurrency(m.totalAmount)}

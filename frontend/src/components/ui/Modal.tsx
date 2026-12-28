@@ -97,7 +97,8 @@ export function Modal({
           // Border only on desktop (cleaner mobile look)
           "border-0 sm:border sm:border-line",
           // Max height with scroll
-          "max-h-[92vh] sm:max-h-[90vh]",
+          // dvh acompanha a barra do navegador e evita rodapé cortado no celular
+          "max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] sm:max-h-[90vh]",
           {
             "sm:max-w-sm": size === "sm",
             "sm:max-w-md": size === "md",
@@ -111,18 +112,18 @@ export function Modal({
         </div>
 
         {title && (
-          <div className="flex items-center justify-between border-b border-line px-4 sm:px-6 py-4 shrink-0">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2 sm:px-6 sm:py-4 shrink-0">
             <h2 id={titleId} className="font-display text-base font-semibold text-fg">{title}</h2>
             <button
               onClick={onClose}
               aria-label="Fechar"
-              className="rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors"
+              className="tap-target -mr-2 rounded-lg p-2 text-fg-secondary hover:bg-hover hover:text-fg transition-colors"
             >
               <X size={18} />
             </button>
           </div>
         )}
-        <div className="overflow-y-auto p-4 sm:p-6">{children}</div>
+        <div className="overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6">{children}</div>
       </div>
     </div>
   );

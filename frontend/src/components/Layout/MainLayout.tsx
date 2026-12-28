@@ -15,7 +15,7 @@ export function MainLayout() {
   }, [collapsed]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-canvas">
+    <div className="flex h-screen supports-[height:100dvh]:h-dvh overflow-hidden bg-canvas">
       <Sidebar
         collapsed={collapsed}
         onToggle={() => setCollapsed((v) => !v)}

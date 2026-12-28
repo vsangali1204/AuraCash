@@ -268,7 +268,7 @@ export function RecurrencesPage() {
                     disabled={reprocessing}
                     aria-label="Reprocessar lançamento deste mês"
                     title="Reprocessar lançamento deste mês"
-                    className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                    className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <RotateCcw size={14} />
                   </button>
@@ -276,12 +276,12 @@ export function RecurrencesPage() {
                     onClick={() => toggleRec({ variables: { id: rec.id } })}
                     disabled={toggling}
                     aria-label={rec.isActive ? "Pausar recorrência" : "Retomar recorrência"}
-                    className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                    className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {rec.isActive ? <Pause size={14} /> : <Play size={14} />}
                   </button>
-                  <button onClick={() => openEdit(rec)} aria-label={`Editar ${rec.description}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
-                  <button onClick={() => setDeleteId(rec.id)} aria-label={`Excluir ${rec.description}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
+                  <button onClick={() => openEdit(rec)} aria-label={`Editar ${rec.description}`} className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
+                  <button onClick={() => setDeleteId(rec.id)} aria-label={`Excluir ${rec.description}`} className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
                 </div>
               </div>
 

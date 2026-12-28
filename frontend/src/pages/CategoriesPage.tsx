@@ -234,14 +234,14 @@ export function CategoriesPage() {
                 <button
                   onClick={() => openEdit(cat)}
                   aria-label={`Editar ${cat.name}`}
-                  className="rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
+                  className="tap-target rounded-lg p-2 text-fg-muted hover:bg-hover hover:text-fg transition-colors"
                 >
                   <Pencil size={14} />
                 </button>
                 <button
                   onClick={() => setDeleteId(cat.id)}
                   aria-label={`Excluir ${cat.name}`}
-                  className="rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
+                  className="tap-target rounded-lg p-2 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"
                 >
                   <Trash2 size={14} />
                 </button>

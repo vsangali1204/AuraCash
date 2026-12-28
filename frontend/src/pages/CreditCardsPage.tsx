@@ -21,7 +21,7 @@ import {
 import { INVOICE_TRANSACTIONS_QUERY } from "@/graphql/queries/transactions";
 import { ACCOUNTS_QUERY } from "@/graphql/queries/accounts";
 import {
-  formatCurrency, formatDate, formatMonthYear,
+  cn, formatCurrency, formatDate, formatMonthYear,
   CREDIT_CARD_BRAND_LABELS,
 } from "@/lib/utils";
 import type { Account, CreditCard, Invoice, Transaction } from "@/types";
@@ -125,7 +125,7 @@ export function CreditCardsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">Cartões de Crédito</h1>
-          <p className="mt-1 text-sm text-fg-secondary">{cards.length} cartão(s) cadastrado(s)</p>
+          <p className="mt-1 text-sm text-fg-secondary">{cards.length} {cards.length === 1 ? "cartão cadastrado" : "cartões cadastrados"}</p>
         </div>
         <Button onClick={openCreate} className="w-full sm:w-auto"><Plus size={16} /> Novo cartão</Button>
       </div>
@@ -155,14 +155,14 @@ export function CreditCardsPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-fg">{card.name}</p>
-                        <p className="truncate text-xs text-fg-muted">
+                        <p className="text-xs text-fg-muted sm:truncate">
                           {CREDIT_CARD_BRAND_LABELS[card.brand]} · Fecha dia {card.closingDay} · Vence dia {card.dueDay}
                         </p>
                       </div>
                     </div>
                     <div className="flex shrink-0 gap-1">
-                      <button onClick={() => openEdit(card)} aria-label={`Editar ${card.name}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
-                      <button onClick={() => setDeleteId(card.id)} aria-label={`Excluir ${card.name}`} className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
+                      <button onClick={() => openEdit(card)} aria-label={`Editar ${card.name}`} className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors"><Pencil size={14} /></button>
+                      <button onClick={() => setDeleteId(card.id)} aria-label={`Excluir ${card.name}`} className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors"><Trash2 size={14} /></button>
                     </div>
                   </div>
 
@@ -189,7 +189,7 @@ export function CreditCardsPage() {
                   </div>
 
                   {card.currentInvoice && (
-                    <div className="mt-3 flex items-center justify-between rounded-lg border border-line bg-canvas p-3">
+                    <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-line bg-canvas p-3">
                       <div>
                         <p className="text-xs text-fg-muted">Fatura atual ({formatMonthYear(card.currentInvoice.referenceMonth)})</p>
                         <p className="text-sm font-semibold tabular-nums text-fg">{formatCurrency(card.currentInvoice.totalAmount)}</p>
@@ -308,7 +308,7 @@ function InvoiceRow({ invoice, onPay }: { invoice: Invoice; accountOptions?: {va
             onClick={() => setShowTx((v) => !v)}
             aria-label={showTx ? "Ocultar lançamentos" : "Ver lançamentos"}
             aria-expanded={showTx}
-            className="rounded p-1.5 text-fg-muted hover:text-fg"
+            className="tap-target rounded p-1.5 text-fg-muted hover:text-fg"
           >
             {showTx ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
@@ -323,9 +323,11 @@ function InvoiceRow({ invoice, onPay }: { invoice: Invoice; accountOptions?: {va
           ) : txs.length === 0 ? (
             <p className="text-xs text-fg-muted">Nenhum lançamento.</p>
           ) : txs.map((t) => (
-            <div key={t.id} className="flex items-center justify-between text-xs py-1">
+            <div key={t.id} className="flex items-center justify-between gap-3 text-xs py-1">
               <span className="text-fg-secondary">{t.description}</span>
-              <span className="font-medium tabular-nums text-negative">{formatCurrency(t.amount)}</span>
+              <span className={cn("shrink-0 font-medium tabular-nums", t.transactionType === "income" ? "text-positive" : "text-fg")}>
+                {t.transactionType === "income" && "+"}{formatCurrency(t.amount)}
+              </span>
             </div>
           ))}
         </div>

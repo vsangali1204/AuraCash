@@ -117,6 +117,18 @@
     scrollbar-width: none;
   }
 
+  /* Botão só com ícone: em tela de toque ganha área mínima confortável para o
+     dedo; com mouse mantém o tamanho compacto. */
+  @media (pointer: coarse) {
+    .tap-target {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }

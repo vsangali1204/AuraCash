@@ -49,6 +49,20 @@ export function todayISO() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** Dias de hoje (data local) até uma data ISO; negativo quando já passou. */
+export function daysUntil(dateStr: string): number {
+  return Math.round((Date.parse(dateStr) - Date.parse(todayISO())) / 86_400_000);
+}
+
+/** "Vence em 3 dias", "Vence hoje", "Venceu há 1 dia"... */
+export function dueLabel(dueDate: string): string {
+  const days = daysUntil(dueDate);
+  if (days === 0) return "Vence hoje";
+  if (days === 1) return "Vence amanhã";
+  if (days > 0) return `Vence em ${days} dias`;
+  return `Venceu há ${-days} dia${days === -1 ? "" : "s"}`;
+}
+
 /** Fatura (YYYY-MM-01) que recebe uma compra no cartão — espelha
  * get_first_invoice_month do backend: a partir do dia de fechamento vai para a seguinte. */
 export function firstInvoiceMonth(purchaseDate: string, closingDay: number): string {

@@ -156,7 +156,7 @@ export function DashboardPage() {
           >
             <ChevronLeft size={16} />
           </button>
-          <span className="min-w-[140px] text-center text-sm font-medium text-fg-secondary capitalize">
+          <span className="min-w-[140px] text-center text-sm font-medium text-fg-secondary first-letter:uppercase">
             {monthLabel}
           </span>
           <button

@@ -614,7 +614,7 @@ export function GoalsPage() {
                               onClick={() => movePriority(goal, -1)}
                               disabled={index === 0}
                               aria-label={`Subir prioridade de ${goal.name}`}
-                              className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
+                              className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <ArrowUp size={14} />
                             </button>
@@ -622,7 +622,7 @@ export function GoalsPage() {
                               onClick={() => movePriority(goal, 1)}
                               disabled={index === listedGoals.length - 1}
                               aria-label={`Descer prioridade de ${goal.name}`}
-                              className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
+                              className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-30"
                             >
                               <ArrowDown size={14} />
                             </button>
@@ -632,14 +632,14 @@ export function GoalsPage() {
                           onClick={() => openContribution(goal)}
                           aria-label={`Registrar aporte em ${goal.name}`}
                           title="Registrar aporte"
-                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-positive-muted hover:text-positive"
+                          className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-positive-muted hover:text-positive"
                         >
                           <Coins size={14} />
                         </button>
                         <button
                           onClick={() => openEditGoal(goal)}
                           aria-label={`Editar ${goal.name}`}
-                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
+                          className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
                         >
                           <Pencil size={14} />
                         </button>
@@ -647,14 +647,14 @@ export function GoalsPage() {
                           onClick={() => archiveGoal({ variables: { id: goal.id } })}
                           aria-label={goal.status === "archived" ? `Reativar ${goal.name}` : `Arquivar ${goal.name}`}
                           title={goal.status === "archived" ? "Reativar" : "Arquivar"}
-                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
+                          className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-hover hover:text-fg"
                         >
                           {goal.status === "archived" ? <ArchiveRestore size={14} /> : <Archive size={14} />}
                         </button>
                         <button
                           onClick={() => setDeleteGoalId(goal.id)}
                           aria-label={`Excluir ${goal.name}`}
-                          className="rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
+                          className="tap-target rounded-lg p-1.5 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -751,7 +751,7 @@ export function GoalsPage() {
                                 <button
                                   onClick={() => deleteContribution({ variables: { id: contribution.id } })}
                                   aria-label="Remover aporte"
-                                  className="rounded p-1 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
+                                  className="tap-target rounded p-1 text-fg-muted transition-colors hover:bg-negative-muted hover:text-negative"
                                 >
                                   <Trash2 size={12} />
                                 </button>

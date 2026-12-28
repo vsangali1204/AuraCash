@@ -159,33 +159,33 @@ export function TransactionsPage() {
       {/* Navegação de mês + resumo */}
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <button onClick={prevMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
+          <button onClick={prevMonth} aria-label="Mês anterior" className="tap-target flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
             <ChevronLeft size={16} />
           </button>
-          <span className="text-sm font-semibold capitalize text-fg">
+          <span className="text-sm font-semibold first-letter:uppercase text-fg">
             {formatMonthLabel(navMonth.year, navMonth.month)}
           </span>
-          <button onClick={nextMonth} className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
+          <button onClick={nextMonth} aria-label="Próximo mês" className="tap-target flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:bg-hover hover:text-fg transition-colors">
             <ChevronRight size={16} />
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-2">
-          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
+          <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-line bg-card p-2.5 sm:p-3">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-positive-muted">
               <TrendingUp size={13} className="text-positive" />
             </div>
             <p className="text-[11px] text-fg-muted">Receitas</p>
-            <p className="text-sm font-bold tabular-nums text-positive">{formatCurrency(totalIncome)}</p>
+            <p className="whitespace-nowrap text-[13px] font-bold tracking-tight tabular-nums text-positive sm:text-sm">{formatCurrency(totalIncome)}</p>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
+          <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-line bg-card p-2.5 sm:p-3">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-negative-muted">
               <TrendingDown size={13} className="text-negative" />
             </div>
             <p className="text-[11px] text-fg-muted">Despesas</p>
-            <p className="text-sm font-bold tabular-nums text-negative">{formatCurrency(totalExpense)}</p>
+            <p className="whitespace-nowrap text-[13px] font-bold tracking-tight tabular-nums text-negative sm:text-sm">{formatCurrency(totalExpense)}</p>
           </div>
-          <div className="flex flex-col gap-1 rounded-xl border border-line bg-card p-3">
+          <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-line bg-card p-2.5 sm:p-3">
             <div className={cn(
               "flex h-6 w-6 items-center justify-center rounded-lg",
               roundMoney(totalIncome - totalExpense) >= 0 ? "bg-brand-muted" : "bg-negative-muted"
@@ -194,7 +194,7 @@ export function TransactionsPage() {
             </div>
             <p className="text-[11px] text-fg-muted">Saldo</p>
             <p className={cn(
-              "text-sm font-bold tabular-nums",
+              "whitespace-nowrap text-[13px] font-bold tracking-tight tabular-nums sm:text-sm",
               roundMoney(totalIncome - totalExpense) >= 0 ? "text-brand-soft" : "text-negative"
             )}>
               {formatCurrency(roundMoney(totalIncome - totalExpense))}
@@ -225,7 +225,7 @@ export function TransactionsPage() {
               <button
                 key={tab.value}
                 onClick={() => setTypeFilter(tab.value)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-10 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-0 ${
                   typeFilter === tab.value
                     ? "bg-brand text-brand-fg"
                     : "bg-canvas text-fg-secondary hover:text-fg border border-line"
@@ -261,7 +261,7 @@ export function TransactionsPage() {
             return (
               <div key={dateKey}>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-xs font-semibold capitalize text-fg-muted">
+                  <p className="text-xs font-semibold first-letter:uppercase text-fg-muted">
                     {formatDayHeader(dateKey)}
                   </p>
                   <span className={`text-xs font-semibold tabular-nums ${dayTotal >= 0 ? "text-positive" : "text-negative"}`}>
@@ -301,7 +301,7 @@ export function TransactionsPage() {
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <p className="text-sm font-medium text-fg leading-tight truncate">{t.description}</p>
+                              <p className="text-sm font-medium text-fg leading-tight line-clamp-2 break-words sm:line-clamp-1">{t.description}</p>
                               {t.totalInstallments && t.totalInstallments > 1 && (
                                 <span className="rounded bg-canvas px-1.5 py-0.5 text-xs text-fg-secondary shrink-0">
                                   {t.installmentNumber}/{t.totalInstallments}x
@@ -332,9 +332,9 @@ export function TransactionsPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1 shrink-0">
+                          <div className="flex shrink-0 flex-col items-end sm:flex-row sm:items-center sm:gap-1">
                             <p className={cn(
-                              "text-sm font-bold tabular-nums whitespace-nowrap mr-1",
+                              "text-sm font-bold tabular-nums whitespace-nowrap sm:mr-1",
                               t.transactionType === "income" ? "text-positive"
                               : t.transactionType === "expense" ? "text-negative"
                               : "text-info"
@@ -342,20 +342,23 @@ export function TransactionsPage() {
                               {t.transactionType === "income" ? "+" : t.transactionType === "expense" ? "−" : ""}
                               {formatCurrency(t.amount)}
                             </p>
-                            <button
-                              onClick={() => openEdit(t)}
-                              aria-label={`Editar ${t.description}`}
-                              className="rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors sm:opacity-0 sm:group-hover:opacity-100"
-                            >
-                              <Pencil size={13} />
-                            </button>
-                            <button
-                              onClick={() => setDeleteId(t.id)}
-                              aria-label={`Excluir ${t.description}`}
-                              className="rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors sm:opacity-0 sm:group-hover:opacity-100"
-                            >
-                              <Trash2 size={13} />
-                            </button>
+                            {/* No celular as ações ficam abaixo do valor, liberando largura para a descrição */}
+                            <div className="-mb-2 -mr-2 flex sm:m-0 sm:gap-1">
+                              <button
+                                onClick={() => openEdit(t)}
+                                aria-label={`Editar ${t.description}`}
+                                className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-hover hover:text-fg transition-colors sm:opacity-0 sm:group-hover:opacity-100"
+                              >
+                                <Pencil size={13} />
+                              </button>
+                              <button
+                                onClick={() => setDeleteId(t.id)}
+                                aria-label={`Excluir ${t.description}`}
+                                className="tap-target rounded-lg p-1.5 text-fg-muted hover:bg-negative-muted hover:text-negative transition-colors sm:opacity-0 sm:group-hover:opacity-100"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
