@@ -66,7 +66,7 @@ export function InvoiceTransactions({ transactions, loading, failed, onRetry }: 
   const filters: { value: Filter; label: string; total: number; color: string }[] = [
     { value: "all", label: "Tudo", total: sum(transactions), color: "text-fg" },
     { value: "receivable", label: "A receber", total: sum(receivable), color: "text-warning" },
-    { value: "mine", label: "Total meu", total: sum(mine), color: "text-brand-soft" },
+    { value: "mine", label: "Só meu", total: sum(mine), color: "text-brand-soft" },
   ];
 
   return (
@@ -81,7 +81,7 @@ export function InvoiceTransactions({ transactions, loading, failed, onRetry }: 
       </div>
 
       {receivable.length > 0 && (
-        <div role="group" aria-label="Filtrar lançamentos" className="mb-3 grid grid-cols-3 gap-2">
+        <div role="group" aria-label="Filtrar lançamentos" className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-line bg-card p-1">
           {filters.map((f) => (
             <button
               key={f.value}
@@ -89,8 +89,8 @@ export function InvoiceTransactions({ transactions, loading, failed, onRetry }: 
               onClick={() => setFilter(f.value)}
               aria-pressed={filter === f.value}
               className={cn(
-                "flex min-h-14 min-w-0 flex-col justify-center gap-0.5 rounded-xl border px-2.5 py-2 text-left transition-colors sm:px-3",
-                filter === f.value ? "border-brand-soft/50 bg-brand-muted" : "border-line bg-card hover:border-brand-soft/20"
+                "flex min-h-12 min-w-0 flex-col items-center justify-center rounded-lg px-1 py-1.5 transition-colors",
+                filter === f.value ? "bg-brand-muted" : "hover:bg-hover/50"
               )}
             >
               <span className="text-[11px] text-fg-secondary">{f.label}</span>

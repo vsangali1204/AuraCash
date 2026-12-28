@@ -63,7 +63,7 @@ test.describe("tela de faturas", () => {
 
     // O mês escolhido fica inteiro dentro da faixa, sem precisar arrastar
     const mes = page.getByRole("group", { name: "Mês da fatura" }).getByRole("button", { pressed: true });
-    await expect(mes).toContainText(mesAno(atrasada));
+    await expect(mes).toHaveAccessibleName(new RegExp(mesAno(atrasada)));
     await expect(mes).toBeInViewport({ ratio: 1 });
     const caixa = await mes.boundingBox();
     expect(caixa!.height).toBeGreaterThanOrEqual(44);
@@ -82,12 +82,14 @@ test.describe("tela de faturas", () => {
     const nav = (await page.getByRole("navigation", { name: "Navegação principal" }).boundingBox())!;
     expect(botao.y + botao.height).toBeLessThanOrEqual(nav.y);
 
-    // Resumo geral começa recolhido e abre com um toque
-    const resumo = page.getByRole("button", { name: /Em aberto, todos os cartões/ });
-    await expect(page.getByText("Faturado no mês")).toBeHidden();
-    await resumo.click();
-    await expect(resumo).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText("Faturado no mês")).toBeVisible();
+    // Resumo de todos os cartões começa recolhido, abre com um toque e troca de cartão
+    const resumo = page.getByRole("region", { name: "Todos os cartões" });
+    await expect(resumo.getByText("A receber no mês")).toBeHidden();
+    await resumo.getByRole("button", { expanded: false }).click();
+    await expect(resumo.getByText("A receber no mês")).toBeVisible();
+    await resumo.getByRole("button", { name: /Beta/ }).click();
+    await expect(page.getByRole("heading", { name: "Beta" })).toBeVisible();
+    await expect(page.getByText("Sem fatura neste mês.")).toBeVisible();
   });
 
   test("totais consideram estorno e filtram os lançamentos", async ({ page }) => {
@@ -97,7 +99,7 @@ test.describe("tela de faturas", () => {
     await page.getByRole("button", { name: /Ver fatura/ }).click();
     const lista = page.getByRole("region", { name: "Lançamentos da fatura" });
     await expect(lista.getByRole("button", { name: /Tudo/ })).toContainText("R$ 150,00");
-    await expect(lista.getByRole("button", { name: /Total meu/ })).toContainText("R$ 70,00");
+    await expect(lista.getByRole("button", { name: /Só meu/ })).toContainText("R$ 70,00");
     await expect(lista.getByRole("listitem")).toHaveCount(3);
     await expect(lista.getByRole("listitem").filter({ hasText: "Compra cancelada" })).toContainText("+R$ 30,00");
 
