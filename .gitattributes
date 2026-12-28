@@ -1,0 +1,4 @@
+# Grava sempre com LF, inclusive no Windows: os testes de tokens leem os arquivos esperando LF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
