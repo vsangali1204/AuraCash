@@ -9,6 +9,16 @@ Gestão financeira pessoal. Monorepo:
 
 Idioma do código, dos commits, dos issues e dos PRs: português.
 
+## Fluxo de trabalho
+
+O projeto, por enquanto, é só de uso do dono. Na sessão principal:
+
+- Trabalhar **sempre direto na `main`**. Não criar branch nem PR, nem propor isso.
+- Antes do push, `npm run check` e `npm run e2e:smoke` precisam passar.
+- O Claude **não pode ser autor nem coautor** de commits: nada de `Co-Authored-By` nem de assinatura "Generated with Claude Code".
+
+O fluxo com branch, issue e PR descrito em "Empresa de agentes" vale só quando o dono lançar os agentes.
+
 ## Comandos
 
 Os comandos funcionam no Windows, no macOS e no Linux e devem ser rodados **na raiz** do repositório. São `npm run <tarefa>`, que chama `scripts/tarefas.mjs`. O `make <tarefa>` também funciona no Linux e no macOS.
@@ -53,7 +63,7 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 
 - Nunca fazer merge de PR, nem por `gh`, nem pela API, nem por `git merge` na `main`.
 - Nunca fazer force-push em nenhuma branch.
-- Push na `main`: permitido só na sessão principal, quando o dono pedir, com `npm run check` e `npm run e2e:smoke` passando antes. Os agentes (`dev`, `gerente` etc.) continuam trabalhando por branch e PR.
+- Push na `main`: permitido só na sessão principal, para o trabalho que o dono pediu, com `npm run check` e `npm run e2e:smoke` passando antes. Os agentes (`dev`, `gerente` etc.) continuam trabalhando por branch e PR.
 - Deploy em produção (`deploy cash`, no servidor próprio): permitido só na sessão principal, a pedido do dono e depois do push na `main`. Render e Fly continuam proibidos, assim como disparar workflows de deploy.
 - Nunca criar, ler, alterar ou apagar secrets/variáveis do GitHub, `.env` ou credenciais.
 - Nunca alterar `.github/workflows/` nem `.claude/settings.json` sem pedido explícito do dono.
@@ -61,6 +71,8 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 - Nunca pular, desabilitar ou afrouxar teste para deixar o CI verde.
 
 ### Branches e commits
+
+As regras de branch, issue e PR abaixo valem só para os agentes. O padrão das mensagens de commit vale para todos; o `(#<issue>)` só entra quando houver issue.
 
 - Uma branch por issue, a partir da `main` atualizada (ou da branch-base indicada pelo gerente, quando houver dependência entre issues): `agente/issue-<número>-<slug-curto>` (ex.: `agente/issue-42-validar-valor-fatura`).
 - Um issue por PR. O PR referencia o issue com `Closes #<número>`.
