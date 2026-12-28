@@ -52,7 +52,8 @@ proposta ──(dono aprova)──► aprovado ──(arquiteto)──► pronto
 ### Proibições (valem para todos os agentes)
 
 - Nunca fazer merge de PR, nem por `gh`, nem pela API, nem por `git merge` na `main`.
-- Nunca dar push na `main` nem force-push em nenhuma branch.
+- Nunca fazer force-push em nenhuma branch.
+- Push na `main`: permitido só na sessão principal, quando o dono pedir, com `npm run check` e `npm run e2e:smoke` passando antes. Os agentes (`dev`, `gerente` etc.) continuam trabalhando por branch e PR.
 - Nunca fazer deploy (Render, Fly, Vercel) nem disparar workflows de deploy.
 - Nunca criar, ler, alterar ou apagar secrets/variáveis do GitHub, `.env` ou credenciais.
 - Nunca alterar `.github/workflows/` nem `.claude/settings.json` sem pedido explícito do dono.
